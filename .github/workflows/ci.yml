@@ -1,0 +1,141 @@
+name: Prime and Press CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend quality checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: prime_and_press
+          POSTGRES_USER: prime_press_app
+          POSTGRES_PASSWORD: ci_test_password_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U prime_press_app -d prime_and_press"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+      redis:
+        image: redis:8.2
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    defaults:
+      run:
+        working-directory: apps/api
+
+    env:
+      NODE_ENV: test
+      APP_NAME: Prime & Press
+      HOST: 127.0.0.1
+      PORT: 4000
+      LOG_LEVEL: warn
+      CORS_ORIGINS: http://localhost:5174
+      DB_HOST: 127.0.0.1
+      DB_PORT: 5432
+      DB_NAME: prime_and_press
+      DB_USER: prime_press_app
+      DB_PASSWORD: ci_test_password_only
+      DB_POOL_MAX: 5
+      REDIS_HOST: 127.0.0.1
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ""
+      REDIS_KEY_PREFIX: "prime-and-press:ci:"
+      APP_TIMEZONE: UTC
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/api/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate environment
+        run: npm run check:env
+
+      - name: TypeScript validation
+        run: npm run typecheck
+
+      - name: Automated tests
+        run: npm test
+
+      - name: Production build
+        run: npm run build
+
+      - name: Dependency security audit
+        run: npm audit --audit-level=high
+
+  frontend:
+    name: Frontend quality checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: apps/web-admin
+
+    env:
+      VITE_API_BASE_URL: /api/v1
+      VITE_API_TIMEOUT_MS: 10000
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/web-admin/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: ESLint validation
+        run: npm run lint
+
+      - name: Automated tests
+        run: npm test
+
+      - name: Production build
+        run: npm run build
+
+      - name: Dependency security audit
+        run: npm audit --audit-level=high

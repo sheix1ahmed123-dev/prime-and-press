@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.pfx
+*.p12
+secrets/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Local data and backups
+uploads/
+backups/
+*.dump
+*.backup
+*.sqlite
+*.sqlite3
+*.rdb
+*.aof
+
+# Testing artifacts
+playwright-report/
+test-results/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

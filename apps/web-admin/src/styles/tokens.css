@@ -1,0 +1,35 @@
+@theme {
+  --color-brand: #363636;
+  --color-brand-hover: #262626;
+
+  --color-canvas: #ffffff;
+  --color-surface: #f7f7f5;
+  --color-surface-muted: #e9e9e7;
+
+  --color-border: #e2e2e2;
+  --color-border-strong: #b5b5b5;
+
+  --color-ink: #202020;
+  --color-ink-secondary: #525252;
+  --color-ink-muted: #737373;
+
+  --color-positive: #398054;
+  --color-positive-text: #28663d;
+  --color-positive-soft: #e8f3eb;
+
+  --color-warning: #c28a30;
+  --color-warning-text: #8a601b;
+  --color-warning-soft: #fff3dc;
+
+  --color-danger: #b94a48;
+  --color-danger-text: #a33a38;
+  --color-danger-soft: #fceaea;
+
+  --font-sans: "Segoe UI", Arial, sans-serif;
+
+  --radius-control: 0.5rem;
+  --radius-panel: 0.75rem;
+
+  --shadow-panel: 0 2px 12px rgb(0 0 0 / 0.04);
+  --shadow-elevated: 0 8px 24px rgb(0 0 0 / 0.08);
+}
