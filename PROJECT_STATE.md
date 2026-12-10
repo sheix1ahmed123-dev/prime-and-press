@@ -16,8 +16,8 @@
 ## Current progress
 
 - Last updated: 10 December 2026
-- Current phase: Phase 0 completed; Phase 1 awaiting approval
-- Current step: Phase 1 entry gate
+- Current phase: Phase 1 completed; Phase 2 awaiting entry approval
+- Current step: Phase 2 entry gate
 - Completed Phase 0 steps: 8 of 8
 - Phase 0 progress: 100%
 - Completed phases: 1 of 14
@@ -44,7 +44,7 @@
 | Phase | Scope | Status |
 |---|---|---|
 | 0 | Environment and foundations | Complete |
-| 1 | Requirements and system design | Pending |
+| 1 | Requirements and system design | Complete |
 | 2 | Platform core and authentication | Pending |
 | 3 | Menu and inventory | Pending |
 | 4 | Selling core and offline operations | Pending |
@@ -293,9 +293,9 @@ Phase 1 must establish:
 
 ## Next three actions
 
-1. Approve Phase 0 completion and Phase 1 entry.
-2. Complete Phase 1 business requirements discovery.
-3. Approve system design and module implementation priorities.
+1. Complete module requirements and dependency mapping.
+2. Design user roles and permission matrix.
+3. Design database architecture and business rules.
 
 
 ## Phase 0 final verification
@@ -314,4 +314,336 @@ Phase 1 must establish:
 - GitHub-hosted CI execution: NOT VERIFIED.
 - Docker Compose execution: NOT VERIFIED.
 - Production security and load capacity: NOT VERIFIED.
-- Phase 1 requires explicit entry approval.
+- Phase 1 entry approved by product owner.
+
+
+## Phase 1 progress
+
+- Phase 1 entry: APPROVED
+- Business requirements: APPROVED
+- Completed steps: 6 of 6
+- Phase progress: 100%
+
+### Phase 1 checklist
+
+- [x] 1.1 Business requirements discovery
+- [x] 1.2 Module requirements and dependencies
+- [x] 1.3 User roles and permissions
+- [x] 1.4 Database architecture and business rules
+- [x] 1.5 API and offline synchronization design
+- [x] 1.6 Development schedule and design approval
+
+### Approved business requirements
+
+Source of truth:
+
+docs/architecture/business-requirements.md
+
+- Standalone and hotel restaurant support.
+- Single company-owned branches.
+- Initially one branch and one to two POS terminals.
+- Pakistan initial deployment.
+- PKR initial base currency.
+- International multi-currency architecture.
+- All sales channels.
+- Offline POS, billing, waiter application and KDS.
+- Configurable jurisdiction-specific taxation.
+- Cash and card initially.
+- Configurable delivery integration adapters.
+- CSV and Excel migration support.
+- Initially 5 to 20 staff per branch.
+- Fixed salary initially with extensible payroll.
+- English with multilingual-ready architecture.
+- Paid services require approval.
+- Initial concurrency target: 100 active users.
+- Growth testing target: 500 active users.
+
+### Performance targets
+
+- Standard API p95: <= 300 ms.
+- Internal order processing p95: <= 500 ms.
+- Unexpected server error rate: below 0.1 percent.
+- Duplicate financial transactions: zero.
+- Lost committed transactions: zero.
+- Unauthorized access: zero.
+
+These are approved targets, not measured results.
+
+### Outstanding external decisions
+
+- Applicable tax and fiscal invoicing rules.
+- Payment and delivery provider selection.
+- Hardware compatibility.
+- Production hosting and capacity.
+- External integration verification.
+
+### Next three actions
+
+1. Complete Step 1.3 user roles and permissions.
+2. Complete Step 1.4 database architecture.
+3. Complete Step 1.5 API and offline synchronization.
+
+
+## Phase 1.2 approval record
+
+- Approved: 10 December 2026
+- Module catalog: APPROVED
+- Dependency mapping: APPROVED
+- Implementation order: APPROVED
+- Shared services: APPROVED
+- Total modules mapped: 30 of 30
+- MVP modules: 9
+- Core modules: 15
+- Advanced modules: 6
+- Business modules implemented: 0 of 30
+
+Source of truth:
+
+docs/architecture/module-dependencies.md
+
+All original modules remain in scope.
+
+Detailed module specifications and schemas require
+individual approval before implementation.
+
+No business module implementation or external
+integration verification was performed in this step.
+
+### Next three actions
+
+1. Complete Step 1.3 user roles and permissions.
+2. Complete Step 1.4 database architecture and business rules.
+3. Complete Step 1.5 API and offline synchronization design.
+
+
+## Phase 1.3 approval record
+
+- Approved: 10 December 2026
+- Default roles: 21
+- Granular RBAC: APPROVED
+- Branch-level permissions: APPROVED
+- Customer access separation: APPROVED
+- Authentication security: APPROVED
+- Sensitive operation approvals: APPROVED
+- Default authorization: DENY
+
+Source of truth:
+
+docs/architecture/roles-and-permissions.md
+
+### Approved security architecture
+
+- Configurable staff roles.
+- Resource-level permissions.
+- Company and branch isolation.
+- Separate customer authentication domain.
+- Argon2id password hashing.
+- Short-lived JWT access tokens.
+- Rotating and revocable refresh sessions.
+- Secure HttpOnly browser cookies.
+- CSRF protection.
+- Login rate limiting.
+- Privileged production account MFA.
+- Independent sensitive operation approvals.
+- Branch-scoped offline authorization.
+- Protected audit records.
+
+### Implementation status
+
+- Authentication implementation: PENDING
+- Authorization implementation: PENDING
+- Security regression tests: PENDING
+- Production security verification: NOT VERIFIED
+
+The 12 mandatory security test categories are planned.
+
+Detailed permission assignments, token lifetimes,
+approval thresholds and offline authorization rules
+remain subject to implementation approval.
+
+### Next three actions
+
+1. Complete Step 1.4 database architecture and business rules.
+2. Complete Step 1.5 API and offline synchronization design.
+3. Complete Step 1.6 development schedule and design approval.
+
+
+## Phase 1.4 approval record
+
+- Approved: 10 December 2026
+- Database architecture: APPROVED
+- Module entity outlines: 30 of 30
+- Business rules: APPROVED
+- Individual module schemas approved: 0 of 30
+- Business modules implemented: 0 of 30
+
+### Source of truth
+
+- docs/architecture/database-design.md
+- docs/architecture/business-rules.md
+
+### Approved database decisions
+
+- PostgreSQL modular relational architecture.
+- Prisma ORM.
+- UUID primary identifiers.
+- Integer monetary minor units.
+- Fixed-precision quantities and unit costs.
+- UTC timestamps.
+- Configurable branch timezone.
+- Weighted average inventory valuation.
+- Half-up currency-aware rounding.
+- Configurable 4 AM business-day cutoff.
+- Negative-stock warning and audit.
+- Append-only inventory ledger.
+- Immutable finalized financial records.
+- Double-entry accounting.
+- Transactional outbox and inbox.
+- Concurrency-safe transactions.
+- Idempotent financial operations.
+- Restricted production database roles.
+
+### Outstanding verification
+
+- Applicable tax and fiscal regulations.
+- Statutory payroll requirements.
+- Negative-stock valuation reconciliation.
+- Detailed rounding boundaries.
+- Individual module specifications.
+- Individual module schemas.
+- Offline conflict resolution.
+- Database performance benchmarks.
+- Production security verification.
+
+No database migration was executed in Step 1.4.
+
+### Next three actions
+
+1. Complete Step 1.5 API and offline synchronization design.
+2. Complete Step 1.6 development schedule and design approval.
+3. Obtain Phase 2 entry approval and begin Module 1 specification.
+
+
+## Phase 1.5 approval record
+
+- Approved: 10 December 2026
+- API architecture: APPROVED
+- Offline synchronization architecture: APPROVED
+- Event contracts: APPROVED
+- Conflict resolution: APPROVED
+- Real-time communication: APPROVED
+- Security policies: APPROVED
+- Retry strategy: APPROVED
+- Offline and concurrency test scenarios: 18
+- Offline and concurrency tests executed: 0
+
+### Source of truth
+
+- docs/architecture/api-design.md
+- docs/architecture/offline-sync-design.md
+
+### Approved architecture decisions
+
+- Versioned REST API under /api/v1.
+- OpenAPI and Swagger documentation.
+- Zod request validation.
+- BigInt-safe monetary serialization.
+- Granular RBAC and branch scope enforcement.
+- Socket.IO real-time communication.
+- BullMQ background jobs.
+- Durable PostgreSQL transactional outbox.
+- Idempotent synchronization inbox.
+- Local branch server write authority.
+- Central versioned configuration.
+- Controlled conflict resolution.
+- Exponential retry backoff with jitter.
+- Mutual TLS branch synchronization.
+- Registered branch devices.
+- 15-minute access tokens.
+- Maximum 7-day refresh sessions.
+- Maximum 12-hour offline authorization.
+- Restricted sensitive offline operations.
+- Durable synchronization acknowledgements.
+
+### Implementation status
+
+- Business rules documented: 141
+- Module entity outlines: 30 of 30
+- Individual module schemas approved: 0 of 30
+- Business modules implemented: 0 of 30
+- Authentication implementation: PENDING
+- Offline synchronization implementation: PENDING
+- Real-time implementation: PENDING
+- Production load testing: NOT VERIFIED
+- Production security verification: NOT VERIFIED
+- Offline fiscal requirements: NOT VERIFIED
+- Branch server recovery: NOT VERIFIED
+
+No new packages, database migrations or
+business endpoints were created in Step 1.5.
+
+### Next three actions
+
+1. Complete Step 1.6 development schedule and design approval.
+2. Verify and commit Phase 1 documentation.
+3. Obtain Phase 2 entry approval and begin Module 1 specification.
+
+
+## Phase 1 completion record
+
+- Completion date: 10 December 2026
+- Phase 0: COMPLETE
+- Phase 1: COMPLETE
+- Phase 1 steps completed: 6 of 6
+- Phase 1 progress: 100%
+- Overall phases completed: 2 of 14
+- Remaining phases: 12
+- Current gate: Phase 2 entry approval
+
+### Final design verification
+
+- Architecture documents: 8 of 8 verified.
+- Module responsibilities: 30 of 30 documented.
+- Module entity outlines: 30 of 30 verified.
+- Default user roles: 21 approved.
+- Business rules: 141 of 141 verified.
+- Offline test scenarios: 18 of 18 documented.
+- Duplicate business rule identifiers: 0.
+- Duplicate module identifiers: 0.
+- Development roadmap: APPROVED.
+- Foundation regression: PASS.
+- Production bundle isolation: PASS.
+
+### Implementation status
+
+- Individual module specifications approved: 0 of 30.
+- Individual module schemas approved: 0 of 30.
+- Business modules implemented: 0 of 30.
+- Actual offline tests executed: 0 of 18.
+- Production security: NOT VERIFIED.
+- Production performance: NOT VERIFIED.
+- External integrations: NOT VERIFIED.
+- Production deployment: NOT VERIFIED.
+
+### Approved development constraints
+
+- All 30 modules remain in scope.
+- Specification approval is mandatory.
+- Schema approval is mandatory.
+- Security controls cannot be bypassed.
+- Financial and inventory integrity is mandatory.
+- Actual verification results must be recorded.
+- Deadline: 15 December 2026.
+- Accelerated schedule is not a production guarantee.
+
+### Phase 1 checkpoint
+
+Commit message:
+
+Complete Phase 1: requirements and system architecture
+
+### Next three actions
+
+1. Obtain Phase 2 entry approval.
+2. Prepare and approve Module 1 specification.
+3. Prepare and approve Module 1 database schema.
