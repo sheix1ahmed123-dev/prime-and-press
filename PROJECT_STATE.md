@@ -16,8 +16,8 @@
 ## Current progress
 
 - Last updated: 10 December 2026
-- Current phase: Phase 1 completed; Phase 2 awaiting entry approval
-- Current step: Phase 2 entry gate
+- Current phase: Phase 2 - Platform Core
+- Current step: 2.2 Database schema design and approval
 - Completed Phase 0 steps: 8 of 8
 - Phase 0 progress: 100%
 - Completed phases: 1 of 14
@@ -647,3 +647,706 @@ Complete Phase 1: requirements and system architecture
 1. Obtain Phase 2 entry approval.
 2. Prepare and approve Module 1 specification.
 3. Prepare and approve Module 1 database schema.
+
+
+## Phase 2 progress tracker
+
+- Phase: 2 - Platform Core
+- Entry approval: APPROVED
+- Status: IN PROGRESS
+- Completed steps: 1 of 10
+- Remaining steps: 9
+- Phase progress: 10%
+- Overall phases completed: 2 of 14
+
+### Phase 2 checklist
+
+- [x] 2.1 Module 1 detailed specification
+- [x] 2.2 Database schema design and approval
+- [ ] 2.3 Prisma installation and migrations
+- [ ] 2.4 Company, brand and branch management
+- [ ] 2.5 Secure authentication and sessions
+- [ ] 2.6 Users, roles and permissions
+- [ ] 2.7 System settings and audit logging
+- [ ] 2.8 Protected admin dashboard
+- [ ] 2.9 Integration and security testing
+- [ ] 2.10 Final verification and Git checkpoint
+
+## Phase 2.1 approval record
+
+- Approved: 10 December 2026
+- Module: 01 - Admin and System Settings
+- Specification: APPROVED
+- Source: docs/modules/module-01-admin-settings.md
+- Functional areas: 15
+- Proposed frontend routes: 21
+- Existing cross-module business rules: 141
+- Additional Module 1 business rules: 35
+- Total documented business rule IDs: 176
+- Baseline test scenarios: 48
+- Additional refinement test scenarios: 24
+- Total Module 1 planned test scenarios: 72
+- Executed Module 1 test scenarios: 0
+- Individual module specifications approved: 1 of 30
+- Individual module schemas approved: 0 of 30
+- Business modules implemented: 0 of 30
+- Database migrations: NOT STARTED
+- Production security: NOT VERIFIED
+- Production performance: NOT VERIFIED
+
+### Approved refinements
+
+- Minimum password length increased to 15 characters.
+- Common and compromised password rejection.
+- Secure administrator-assisted account recovery.
+- MFA enrollment, recovery and reset safeguards.
+- PostgreSQL point-in-time recovery support.
+- CSV formula injection protection.
+- Independent sensitive approvals.
+- Concurrent last Super Admin protection.
+- CSRF and session hijacking protection.
+- Migration recovery planning.
+- Background job concurrency limits.
+- File upload validation and storage quotas.
+- Bounded pagination.
+- Authorization cache invalidation.
+
+### Next three actions
+
+1. Design Module 1 database schema.
+2. Obtain explicit database schema approval.
+3. Verify Prisma compatibility and implement approved migrations.
+
+## Phase 2.2 approval record
+
+- Module 01 specification: APPROVED
+- Module 01 schema design: APPROVED
+- Approved table definitions: 43
+- Logical schemas: 6
+- SQL drafts: 12
+- Integrity functions: 4
+- Integrity triggers: 6
+- Security and performance design: APPROVED
+- Isolated validation: AUTHORIZED
+- Application database migration: NOT AUTHORIZED
+- Actual SQL validation: NOT VERIFIED
+- Validation gates documented: 40/40
+- Validation gates executed: 0/40
+- Module 01 tests executed: 0/72
+- Actual business tables: 0
+- Modules implemented: 0/30
+
+## Latest authoritative project checkpoint
+
+This checkpoint supersedes earlier progress summaries.
+
+- Current phase: Phase 2 - Platform Core
+- Current step: 2.3.1 - Prisma installation and configuration
+- Phase 0 completed steps: 8/8
+- Phase 1 completed steps: 6/6
+- Phase 2 completed steps: 2/10
+- Phase 2 remaining steps: 8
+- Phase 2 progress: 20%
+- Overall completed phases: 2/14
+- Module specifications approved: 1/30
+- Module schema designs approved: 1/30
+- Modules implemented: 0/30
+
+### Next three actions
+
+1. Verify Prisma and dependency compatibility.
+2. Install and configure compatible Prisma packages.
+3. Provision an isolated validation database.
+
+### Mandatory restrictions
+
+- Preserve all 30 modules in project scope.
+- Do not execute migrations against prime_and_press
+  without the separate migration approval checkpoint.
+- Keep security and resource limits mandatory.
+- Do not expose credentials or secrets.
+- Do not claim production readiness without evidence.
+
+## Step 2.3.2 verified checkpoint
+
+Recorded: 10 December 2026
+
+### Step 2.3 progress tracker
+
+- [x] 2.3.1 Prisma installation and configuration
+- [x] 2.3.2 Isolated validation database setup
+- [ ] 2.3.3 Database role provisioning
+- [ ] 2.3.4 SQL execution and integrity corrections
+- [ ] 2.3.5 Prisma models and client generation
+- [ ] 2.3.6 Constraint and privilege testing
+- [ ] 2.3.7 Application migration approval
+- [ ] 2.3.8 Migration, seed and final verification
+
+### Verified Prisma foundation
+
+- Prisma CLI: 7.10.1
+- Prisma Client: 7.10.1
+- Prisma PostgreSQL adapter: 7.10.1
+- Exact dependency versions: VERIFIED
+- Node.js: 22.21.0
+- TypeScript: 7.0.2
+- PostgreSQL: 19.0
+- Effect dependency override: 3.22.6
+- Security advisory: GHSA-7589-6fvf-x4pw
+- Full npm audit: 0 reported vulnerabilities
+- Production npm audit: 0 reported vulnerabilities
+- Backend regression tests: 16/16 PASS
+- Backend typecheck: PASS
+- Backend build: PASS
+- Initial Prisma schema validation: PASS
+- Application database configuration guard: PASS
+- Remote database configuration guard: PASS
+- Prisma Client generation: NOT PERFORMED
+- Prisma database connectivity: NOT VERIFIED
+- Effect override compatibility with generated client: NOT VERIFIED
+- Review dependency override during future Prisma upgrades.
+
+### Verified isolated database
+
+- Database: prime_and_press_validation
+- Host: 127.0.0.1
+- Port: 5432
+- Initial owner: postgres
+- Encoding: UTF8
+- Timezone: UTC
+- Connection limit: 10
+- Statement timeout: 5000 ms
+- Lock timeout: 2000 ms
+- Idle transaction timeout: 10000 ms
+- PUBLIC database privileges: REVOKED
+- Application role CONNECT privilege: DENIED
+- Application role CREATE privilege: DENIED
+- Application role TEMPORARY privilege: DENIED
+- Administrator connectivity: VERIFIED
+- Existing business tables: 0
+- Existing logical schema: public
+- Installed extension: plpgsql only
+- Additional extensions installed: NONE
+- Dedicated database roles created: 0/6
+- Application database migrations: NONE
+- Validation database migrations: NONE
+- Approved SQL drafts executed: 0/12
+
+### Security and performance boundaries
+
+- Application database migration remains NOT AUTHORIZED.
+- Only isolated database validation is authorized.
+- No real credentials are recorded in project documentation.
+- Existing application database remains outside the validation migration scope.
+- Database isolation is logical, not physical server isolation.
+- Both databases share PostgreSQL instance resources.
+- Approved combined API/auth connection budget: 5.
+- Approved worker connection budget: 2.
+- Approved worker concurrency: 2.
+- Approved event batch size: 25.
+- Runtime connection budget enforcement: PENDING.
+- Dedicated role privileges and restricted login tests: PENDING.
+- Application security and load testing: PENDING.
+
+## Latest authoritative project checkpoint
+
+This checkpoint supersedes earlier progress summaries.
+
+- Current phase: Phase 2 - Platform Core
+- Current step: 2.3.3 - Database role provisioning
+- Phase 0 completed steps: 8/8
+- Phase 1 completed steps: 6/6
+- Phase 2 completed steps: 2/10
+- Phase 2 remaining steps: 8
+- Phase 2 progress: 20%
+- Step 2.3 completed substeps: 2/8
+- Step 2.3 remaining substeps: 6
+- Step 2.3 progress: 25%
+- Completed phases: 2/14
+- Remaining phases: 12
+- Module specifications approved: 1/30
+- Module schema designs approved: 1/30
+- Approved draft tables: 43/43
+- Actual business tables: 0
+- Modules implemented: 0/30
+- Module 1 planned tests executed: 0/72
+- Mandatory validation gates executed: 0/40
+- Production readiness: NOT VERIFIED
+
+### Next three actions
+
+1. Provision restricted database roles and transfer validation database ownership.
+2. Verify database privileges, role memberships and restricted login boundaries.
+3. Review and execute approved SQL drafts in the isolated database with controlled integrity corrections.
+
+## Step 2.3.3 verified checkpoint
+
+- Date: 2026-12-10
+- Status: COMPLETE
+- Evidence: PostgreSQL terminal outputs supplied and reviewed.
+
+### Database implementation substeps
+
+- [x] 2.3.1 Prisma installation and configuration
+- [x] 2.3.2 Isolated validation database setup
+- [x] 2.3.3 Database role provisioning
+- [ ] 2.3.4 SQL execution and integrity corrections
+- [ ] 2.3.5 Prisma models and client generation
+- [ ] 2.3.6 Constraint and privilege testing
+- [ ] 2.3.7 Application migration approval
+- [ ] 2.3.8 Migration, seed and final verification
+
+### Verified database security configuration
+
+- PostgreSQL version: 19.0
+- Validation database: prime_and_press_validation
+- Validation database owner: prime_press_owner
+- Validation database connection limit: 10
+- Validation database timezone: UTC
+- Statement timeout: 5 seconds
+- Lock timeout: 2 seconds
+- Idle transaction timeout: 10 seconds
+- Restricted database roles created: 6/6
+- SCRAM-SHA-256 passwords configured: 4/4
+- Operational logins enabled: 4/4
+- Owner and backup direct logins: DISABLED
+- Superuser privileges: NONE
+- Database creation privileges: NONE
+- Role creation privileges: NONE
+- Replication privileges: NONE
+- RLS bypass privileges: NONE
+
+### Database role allocation
+
+| Role | Login | Connection limit |
+|---|---|---:|
+| prime_press_owner | Disabled | 0 |
+| prime_press_migrator | Enabled | 1 |
+| prime_press_runtime | Enabled | 4 |
+| prime_press_auth | Enabled | 1 |
+| prime_press_worker | Enabled | 2 |
+| prime_press_backup | Disabled | 1 |
+
+- Combined API and authentication connection budget: 5
+- Worker connection budget: 2
+- Worker concurrency target: 2
+- Application pool configuration and load testing remain pending.
+- Migrator owner membership: SET TRUE, INHERIT FALSE, ADMIN FALSE.
+- Runtime, auth, worker and backup owner memberships: NONE.
+- Operational database CREATE and TEMPORARY privileges: DENIED.
+- Validation database PUBLIC privileges: REVOKED.
+- Existing prime_press_app validation database access: DENIED.
+- Backup database access: PENDING controlled backup configuration.
+
+### Authentication configuration
+
+- Original authentication rules preserved: 6/6
+- Targeted authentication rules added: 9/9
+- Total authentication rules verified: 15/15
+- Authentication parsing errors: 0
+- Original configuration backup: CREATED AND VERIFIED
+- PostgreSQL service restart: NOT PERFORMED
+- PostgreSQL authentication method: SCRAM-SHA-256
+- Configuration SHA256: 202D9E5C51B09292C9892E12C698FF828287781F6CED8C673D71F6EEA7BA78B5
+
+### Executed authentication tests
+
+- Authorized validation database login tests: 4/4 PASS
+- Cross-database authentication rejection tests: 16/16 PASS
+- Disabled owner and backup rejection tests: 2/2 PASS
+- Total authentication tests: 22/22 PASS
+- Migrator SET OWNER eligibility: VERIFIED
+- Runtime, auth and worker SET OWNER eligibility: DENIED
+- Existing Prime and Press database connectivity: PASS
+- X-Guard administrator database connectivity: PASS
+- X-Guard complete backend regression: NOT VERIFIED
+- IPv6 authentication execution tests: NOT VERIFIED
+- Production TLS: NOT VERIFIED
+
+### Password provisioning correction
+
+- Initial interactive password transaction encountered a connection timeout.
+- Subsequent inspection confirmed no passwords had been saved.
+- Password provisioning was repeated using individual autocommitted commands.
+- Four SCRAM-SHA-256 password verifiers were subsequently verified.
+- Database timeout settings were retained.
+- No passwords or password hashes recorded in project documentation.
+
+### Implementation boundaries
+
+- Approved SQL draft files: 12
+- Approved business table designs: 43
+- SQL drafts executed: 0/12
+- Actual business tables created: 0/43
+- Prisma Client generation: PENDING
+- Table-level privilege verification: PENDING
+- Module 1 planned tests executed: 0/72
+- Mandatory schema validation gates executed: 0/40
+- Application database migration remains NOT AUTHORIZED.
+- Production readiness remains NOT VERIFIED.
+- No existing application or X-Guard database schema changes performed.
+
+## Latest authoritative project checkpoint
+
+This checkpoint supersedes earlier progress summaries.
+
+- Current phase: Phase 2 - Platform Core
+- Current step: 2.3.4 - SQL execution and integrity corrections
+- Phase 0 completed steps: 8/8
+- Phase 1 completed steps: 6/6
+- Phase 2 completed steps: 2/10
+- Phase 2 remaining steps: 8
+- Phase 2 progress: 20%
+- Step 2.3 completed substeps: 3/8
+- Step 2.3 remaining substeps: 5
+- Step 2.3 progress: 37.5%
+- Step 2.3.3 completed parts: 5/5
+- Total completed phases: 2/14
+- Remaining phases: 12
+- Approved module specifications: 1/30
+- Approved module schema designs: 1/30
+- Implemented modules: 0/30
+- Database roles created: 6/6
+- Authentication tests passed: 22/22
+- SQL drafts executed: 0/12
+- Actual business tables: 0
+- Production readiness: NOT VERIFIED
+
+### Next three actions
+
+1. Review all approved SQL drafts for executable compatibility.
+2. Execute controlled schema validation using the isolated database.
+3. Correct and verify SQL integrity issues before Prisma model generation.
+
+Application database migration requires separate explicit approval.
+
+## Step 2.3.4 verified checkpoint
+
+- Date: 2026-12-10
+- Status: COMPLETE
+- Evidence: SQL execution and independent database verification outputs supplied and reviewed.
+
+### Database implementation substeps
+
+- [x] 2.3.1 Prisma installation and configuration
+- [x] 2.3.2 Isolated validation database setup
+- [x] 2.3.3 Database role provisioning
+- [x] 2.3.4 SQL execution and integrity corrections
+- [ ] 2.3.5 Prisma models and client generation
+- [ ] 2.3.6 Constraint and privilege testing
+- [ ] 2.3.7 Application migration approval
+- [ ] 2.3.8 Migration, seed and final verification
+
+### SQL execution results
+
+- PostgreSQL version: 19.0
+- Execution database: prime_and_press_validation
+- Login role: prime_press_migrator
+- Effective owner: prime_press_owner
+- Approved SQL hashes verified: 12/12
+- SQL drafts executed: 12/12
+- Execution mode: single connection, single transaction
+- Error handling: ON_ERROR_STOP enabled
+- Transaction execution: PASS
+- SQL execution errors reported: 0
+- Execution-related SQL corrections required: NONE
+- Approved SQL files modified: NONE
+- Application database migration: NOT EXECUTED
+
+### Independently verified database objects
+
+- Persisted logical business schemas: 6/6
+- Persisted business tables: 43/43
+- Integrity functions: 4/4
+- Custom triggers: 6/6
+- Invalid indexes: 0
+- Unvalidated constraints: 0
+- Table ownership: PASS
+- Empty business tables: 43/43
+- Required extension installation: PASS
+- Independent database object verification: PASS
+- Verification transaction: READ ONLY
+- Seed records inserted: NONE
+
+### Security and performance boundaries
+
+- Database role provisioning: COMPLETE
+- Authentication tests passed: 22/22
+- Existing database isolation restrictions retained.
+- API and authentication connection budget: 5
+- Worker connection budget: 2
+- Statement timeout: 5 seconds
+- Lock timeout: 2 seconds
+- Idle transaction timeout: 10 seconds
+- Sequential execution used to limit resource consumption.
+- PostgreSQL 18 compatibility: NOT VERIFIED
+- Production TLS: NOT VERIFIED
+- Representative query plans: NOT VERIFIED
+- Concurrent workload performance: NOT VERIFIED
+- Production readiness: NOT VERIFIED
+
+### Outstanding integrity and security requirements
+
+- Verify actual trigger behavior using controlled test records.
+- Verify terminal authentication states cannot be improperly reactivated.
+- Verify refresh token consumption and rotation integrity.
+- Review broad authentication table UPDATE privileges.
+- Implement operation-specific least-privilege grants.
+- Verify staff and customer identity domain separation.
+- Verify last effective Super Admin protection.
+- Verify independent approval and exact payload binding.
+- Verify branch authority epoch transitions.
+- Enforce certificate rotation policy for new authority epochs.
+- Verify append-only audit protections and TRUNCATE restrictions.
+- Verify effective table-level and function-level privileges.
+- Verify nullable scope and cross-branch foreign key protections.
+- Verify document numbering and tax overlap constraints.
+- Verify durable idempotency and event processing integrity.
+- Verify backup and recovery evidence requirements.
+- Preserve PostgreSQL-specific constraints during Prisma integration.
+- Execute representative query plan and load testing.
+- Resolve identified integrity issues before application migration approval.
+
+### Verification limitations
+
+- Successful SQL execution does not establish functional correctness.
+- Database object existence does not establish trigger behavior.
+- Validated constraints on empty tables do not establish all business rules.
+- Zero invalid indexes does not establish workload performance.
+- Module 1 functional tests executed: 0/72
+- Full mandatory schema validation suite: PENDING
+- Prisma database introspection: PENDING
+- Prisma Client generation: PENDING
+- Application database migration remains NOT AUTHORIZED.
+
+## Latest authoritative project checkpoint
+
+This checkpoint supersedes earlier progress summaries.
+
+- Current phase: Phase 2 - Platform Core
+- Current step: 2.3.5 - Prisma models and client generation
+- Phase 0 completed steps: 8/8
+- Phase 1 completed steps: 6/6
+- Phase 2 completed steps: 2/10
+- Phase 2 remaining steps: 8
+- Phase 2 progress: 20%
+- Step 2.3 completed substeps: 4/8
+- Step 2.3 remaining substeps: 4
+- Step 2.3 progress: 50%
+- Step 2.3.4 completed parts: 5/5
+- Total completed phases: 2/14
+- Remaining phases: 12
+- Approved module specifications: 1/30
+- Approved module schema designs: 1/30
+- Implemented modules: 0/30
+- Database roles created: 6/6
+- Authentication tests passed: 22/22
+- SQL drafts executed: 12/12
+- Actual validation database tables: 43/43
+- Application database migration: NOT EXECUTED
+- Production readiness: NOT VERIFIED
+
+### Next three actions
+
+1. Establish a controlled Prisma connection to the isolated validation database.
+2. Introspect and verify all 43 database models while preserving custom SQL integrity requirements.
+3. Generate Prisma Client and verify TypeScript compatibility.
+
+Application database migration requires separate explicit approval.
+
+---
+
+## Step 2.3.5 verified checkpoint
+
+Status: COMPLETE
+
+### Completed parts
+
+- [x] A - Secure Prisma database connection
+- [x] B - Controlled database introspection
+- [x] C - Model review, correction and validation
+- [x] D - Prisma Client generation
+- [x] E - TypeScript verification and reproducibility
+
+### Verified evidence
+
+- Prisma CLI: 7.10.1
+- Prisma Client: 7.10.1
+- Prisma PostgreSQL adapter: 7.10.1
+- Actual isolated database connection: PASS
+- Introspected database models: 43/43
+- Logical schemas: 6/6
+- Temporary introspection privileges revoked: PASS
+- Original privilege baseline restored: PASS
+- Relationship validation errors resolved: 11/11
+- Prisma schema validation: PASS
+- Validated schema SHA256:
+  A8DC3D6E113C3B847806B7BDB02165E7CD400C2EDF9E1CEEE1DD23831C025171
+- Primary key annotations: 43
+- Relation annotations: 230
+- Unique annotations: 91
+- Index annotations: 76
+- Partial predicates: 51
+- Generated model files: 43/43
+- Total generated files: 51
+- Generated client size: approximately 9.54 MB
+- TypeScript compatibility: PASS
+- Backend regression tests: 16/16 PASS at E.1
+- Clean regeneration regression execution: PASS
+- Backend production build: PASS
+- Compiled Prisma Client import: PASS
+- Dependency audit at E.1: 0 reported vulnerabilities
+- Clean regeneration: PASS
+- Identical regenerated file hashes: 51/51
+- Automatic typecheck lifecycle: PASS
+- Automatic build lifecycle: PASS
+- Generated client Git exclusion: PASS
+- Temporary credential cleanup: PASS
+- Database safety guard preserved: PASS
+- Database schema modifications during generation: NONE
+
+### Implementation decisions
+
+- Original PostgreSQL SQL drafts remain the authoritative
+  database integrity source.
+- Prisma models are the application data-access representation.
+- Eleven reverse relationships were corrected without adding
+  database uniqueness constraints.
+- Historical relationship collections must be handled correctly
+  by the service layer.
+- Database-generated columns must not be assigned by application
+  write operations.
+- Generated Prisma Client is excluded from Git.
+- Cross-platform generation script:
+  apps/api/scripts/generate-prisma.mjs
+- Automatic generation hooks configured for development,
+  typecheck, testing and compilation.
+- CI generation step configured.
+- Existing isolated database safety guard retained.
+- Generation uses a non-secret placeholder URL.
+- Actual credentials must never be committed or printed.
+- Existing dependency security override retained.
+
+### Remaining verification requirements
+
+- Actual Prisma Client database queries: PENDING
+- Functional PostgreSQL constraint tests: PENDING
+- Table-level privilege tests: PENDING
+- Generated-column runtime behavior: PENDING
+- Transaction and concurrency testing: PENDING
+- Complete fresh dependency installation: NOT TESTED
+- Development and watch lifecycle execution: NOT TESTED
+- Hosted GitHub Actions CI: NOT VERIFIED
+- PostgreSQL 18 compatibility: NOT VERIFIED
+- Production TLS and recovery testing: NOT VERIFIED
+- Server load and performance testing: NOT VERIFIED
+- Application database migration: NOT AUTHORIZED
+- Production readiness: NOT VERIFIED
+
+## Latest authoritative project checkpoint
+
+- Phase 0: COMPLETE (8/8)
+- Phase 1: COMPLETE (6/6)
+- Phase 2: IN PROGRESS (2/10)
+- Completed phases: 2/14
+- Remaining phases: 12
+- Step 2.3: IN PROGRESS (5/8)
+- Step 2.3 remaining substeps: 3
+- Step 2.3.5: COMPLETE (5/5)
+- Current step: 2.3.6 - Database constraint and privilege testing
+- Approved SQL drafts: 12/12
+- Executed isolated SQL drafts: 12/12
+- Isolated database tables: 43/43
+- Validated Prisma models: 43/43
+- Generated Prisma model files: 43/43
+- Database authentication tests: 22/22
+- Mandatory schema validation gates: 0/40 executed
+- Module 1 functional tests: 0/72 executed
+- Implemented business modules: 0/30
+- Application migration: NOT AUTHORIZED
+- Production readiness: NOT VERIFIED
+
+### Next three actions
+
+1. Inspect the isolated database constraint and privilege baseline.
+2. Prepare and execute controlled positive and negative database
+   integrity tests using synthetic test data.
+3. Verify restricted-role access and actual Prisma Client queries,
+   including transaction behavior and cleanup.
+
+This checkpoint supersedes earlier progress summaries.
+Historical records remain preserved.
+
+## Step 2.3.6 verified checkpoint
+
+- Date: 2026-12-11
+- Controlled isolated database validation: COMPLETE
+- Parts A-H: completed with documented outstanding findings
+- Database and related checks: 1921 verified
+- Backend regression: 16/16 passed
+- Prisma: 7.10.1
+- PostgreSQL: 19.0
+- Validation schemas: 6/6
+- Validation tables: 43/43 empty
+- Custom triggers: 6/6 enabled
+- Invalid indexes: 0
+- Unvalidated constraints: 0
+- Remaining synthetic records: 0
+- Dependency audit: 0 reported vulnerabilities
+- PF09 rejection evidence: PENDING
+- Mandatory schema gate mapping: PENDING
+- Module 01 acceptance tests: not yet executed
+- Production readiness: NOT VERIFIED
+- Application database migration: NOT AUTHORIZED
+
+Validation report:
+docs/architecture/module-01-validation-report.md
+
+Next three steps:
+
+1. Step 2.3.7 - Migration readiness and approval.
+2. Step 2.3.8 - Controlled migration and seed.
+3. Step 2.4 - Company, brand and branch management.
+
+## Step 2.3 - Database implementation completed
+
+Date: 2026-12-11
+
+- Prisma 7.10.1 installed and client generated.
+- All 15 approved SQL migrations applied.
+- Six business schemas and 43 business tables verified.
+- 19 triggers and 10 trigger functions verified.
+- 2141 previously recorded database verification checks passed.
+- Isolated migration rehearsal passed.
+- Application migration ledger verified.
+- Application schema fingerprint matched.
+- Pre-migration database backup created.
+- Database ownership transferred to restricted owner.
+- Restricted migrator login verified.
+- Initial company, brand, branch and PKR currency seeded.
+- All 21 role definitions seeded.
+- Backend runtime connection verified.
+- PostgreSQL and Redis readiness verified.
+- Backend regression: 16/16 tests passed.
+- Backend build passed.
+- Dependency audit: zero vulnerabilities reported.
+
+Step 2.3 status: COMPLETE for development.
+
+Deferred to Phase 12:
+- Concurrent migration rejection testing.
+- Full backup restoration verification.
+- Final HBA access isolation verification.
+- PostgreSQL 18 compatibility testing.
+- Production security and concurrent load testing.
+
+Remaining Module 1 implementation:
+- Permission catalog and role permission assignments.
+- Secure administrator bootstrap.
+- Company, brand and branch management.
+- Authentication, sessions and RBAC.
+- Settings, audit and protected dashboard.
+
+Next step: 2.4 - Company, Brand and Branch Management.
+
+Production readiness: NOT VERIFIED.

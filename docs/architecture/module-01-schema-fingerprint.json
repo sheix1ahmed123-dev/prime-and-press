@@ -1,0 +1,12 @@
+{
+    "module":  "01-admin-settings",
+    "source_database":  "prime_and_press_validation",
+    "algorithm":  "SHA256",
+    "fingerprint":  "02785ADF47476AB406C70061B04E671A0F7D28FABC1C00D942F324F3DC342D71",
+    "business_tables":  43,
+    "custom_triggers":  19,
+    "migration_count":  15,
+    "captured_at_utc":  "2026-12-11T09:04:27.3204198Z",
+    "postgres_dump_version":  "pg_dump (PostgreSQL) 19.0",
+    "migration_manifest_sha256":  "838F1F9AC29F6E01C9AA25250FD9643A8940CCBD79C7739935712AA262EAA23C"
+}
