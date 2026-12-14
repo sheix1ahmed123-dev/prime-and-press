@@ -113,7 +113,18 @@ export const catalogResources: Resource[] = [
   },
   {
     key: "branch-availability", label: "Availability",
-    group: "Menu", branchScoped: true
+    group: "Menu", branchScoped: true,
+    fields: [
+      reference("variant_id", "Item variant", "variants"),
+      {
+        ...bool("is_available", "Available", false),
+        required: true
+      },
+      {
+        ...text("unavailable_reason", "Unavailable reason"),
+        nullable: true
+      }
+    ]
   },
   {
     key: "recipes", label: "Recipes", group: "Recipes",

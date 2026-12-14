@@ -1,3 +1,4 @@
+import CatalogWorkflowPanel from "./CatalogWorkflowPanel";
 import { CatalogPanel } from "./CatalogPanel";
 import { InvitationPanel } from "./InvitationPanel";
 import { SettingsPanel } from "./SettingsPanel";
@@ -196,6 +197,7 @@ export function DashboardPage() {
         <SettingsPanel />
         <InvitationPanel />
         <CatalogPanel />
+        <CatalogWorkflowPanel />
 
         <section className="mt-6 overflow-hidden rounded-xl border border-border bg-white">
           <h3 className="border-b border-border p-5 font-semibold">

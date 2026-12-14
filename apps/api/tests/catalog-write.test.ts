@@ -7,8 +7,8 @@ import {
 } from "../src/modules/catalog/catalog-write.schemas.js";
 
 describe("Catalog write validation",() => {
-  it("supports 15 controlled write resources",() => {
-    expect(Object.keys(writeDefinitions)).toHaveLength(15);
+  it("supports 16 controlled write resources",() => {
+    expect(Object.keys(writeDefinitions)).toHaveLength(16);
   });
 
   it("accepts a valid category",() => {

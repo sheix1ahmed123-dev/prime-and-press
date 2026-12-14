@@ -1449,3 +1449,109 @@ Production readiness: NOT VERIFIED.
 - Stock posting and direct stock mutations: blocked.
 - Authenticated business transactions: NOT VERIFIED.
 - Phase 3 completion gates: open.
+
+## Phase 3 - Branch availability management
+
+- Migration 024 applied.
+- SHA256: 2C288E1131E81C779E664176AF7398159B73664604AA5B2C9BA5598D788B721D
+- Controlled write resources: 16.
+- Branch availability create/edit: implemented.
+- Availability reason validation: implemented.
+- Branch and variant identity updates: blocked.
+- Backend compilation and frontend build/lint: passed.
+- Authenticated business verification: pending.
+- Remaining specialized workflows: 7.
+
+## Phase 3 - Pricing and unit conversion workflows
+
+- Migration 025: applied.
+- Migration SHA256: 42452B58450165E1E83D09B486DA82390702C4091D71739DF34D4E97B44384FD
+- Registered migrations: 25.
+- Historical menu pricing backend: implemented.
+- Historical supplier pricing backend: implemented.
+- Immutable unit conversion backend: implemented.
+- Workflow contract tests: 15/15 passed.
+- Additional SQL query planning: 7/7 passed.
+- Historical amount overwrite permissions: blocked.
+- Conversion update permissions: blocked.
+- Stock engine execution: blocked.
+- Frontend workflow controls: pending.
+- Actual pricing and conversion transactions: NOT VERIFIED.
+- Concurrent transaction verification: pending.
+
+## Phase 3 - Recipe and modifier workflows
+
+- Migration 026: applied.
+- Migration SHA256: EF6A872BFA1A3E54B5466CAB3692E864FD68A17A397A23F24C75EA170687420F
+- Registered migrations: 26.
+- Recipe draft creation: implemented.
+- Server-side base quantity calculation: implemented.
+- Recipe publication and retirement: implemented.
+- Modifier assignment: implemented.
+- Recipe contract tests: 17/17 passed.
+- Unique catalog validation tests: 72/72 passed.
+- Additional SQL query planning: 6/6 passed.
+- Recipe history protection triggers: enabled.
+- Direct ingredient overwrite: blocked.
+- Direct stock mutations and posting: blocked.
+- Specialized frontend controls: pending.
+- Stock adjustment draft workflow: pending.
+- Authenticated business verification: NOT VERIFIED.
+
+## Phase 3 - Stock drafts and specialized frontend
+
+- Migration 027: applied.
+- SHA256: 1DCD5B8A96FECCBA6B1AA7684420492EBB328EFFACD04A69140A43C7EBE016EF
+- Registered migrations: 27.
+- Controlled CRUD resources: 16.
+- Catalog read APIs: 24.
+- Specialized backend operations: 8.
+- Specialized frontend forms: 8.
+- Unique catalog validation tests: 91/91 passed.
+- Frontend build and lint: passed.
+- Stock draft SQL query planning: 2/2 passed.
+- Stock ledger direct writes: blocked.
+- Approval status manipulation: blocked.
+- Stock posting: disabled.
+- Actual authenticated business transactions: pending.
+- Reference selectors and workflow usability improvements: pending.
+- Independent approval and final accounting valuation: pending.
+
+## Phase 3 - Development checkpoint
+
+Date: 2026-12-14
+
+### Verified
+- Database migrations: 27.
+- Catalog read APIs: 24.
+- Controlled CRUD resources: 16.
+- Specialized backend operations: 8.
+- Specialized frontend forms: 8.
+- Catalog validation tests: 91 passed.
+- Backend compilation: PASS.
+- Frontend build and lint: PASS.
+- Live API health: PASS.
+- PostgreSQL and Redis readiness: PASS.
+- Unauthorized workflow requests: 3/3 rejected.
+- Direct stock posting: disabled.
+
+### Pending completion requirements
+- Authenticated business transaction verification.
+- Browser workflow verification.
+- Independent approval integration.
+- Stock posting and accounting integration.
+- Mutation idempotency.
+- Concurrent transaction verification.
+- Remaining catalog features and commercial UI refinement.
+
+### Next development batch
+Phase 4 selling core:
+- Module 3: Point of Sale.
+- Module 4: Table and Floor Management.
+- Module 6: Waiter and Captain.
+- Module 8: Kitchen Display System.
+- Module 24: Payments and Billing.
+
+All 30 modules remain in scope.
+Phase 2 and Phase 3 completion gates remain open.
+No unverified functionality is declared production-ready.

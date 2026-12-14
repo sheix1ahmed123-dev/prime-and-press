@@ -15,6 +15,33 @@ const currency = z.string().regex(/^[A-Z]{3}$/);
 
 export const writeDefinitions = {
 
+  "branch-availability": {
+    table: "menu.branch_availability",
+    permission: "menu.catalog.write",
+    create: z.object({
+      branch_id: uuid,
+      variant_id: uuid,
+      is_available: z.boolean(),
+      unavailable_reason: z.string().trim().max(500)
+        .nullable().optional()
+    }).strict().refine(
+      v => v.is_available
+        ? !v.unavailable_reason
+        : !!v.unavailable_reason,
+      "Unavailable items require a reason"
+    ),
+    update: z.object({
+      is_available: z.boolean(),
+      unavailable_reason: z.string().trim().max(500).nullable()
+    }).strict().refine(
+      v => v.is_available
+        ? !v.unavailable_reason
+        : !!v.unavailable_reason,
+      "Invalid availability reason"
+    )
+  },
+
+
   "stock-locations": {
     table: "inventory.stock_locations",
     permission: "inventory.catalog.write",
@@ -268,6 +295,7 @@ export const writeDefinitions = {
 export type WriteResource = keyof typeof writeDefinitions;
 
 export const writeResourceSchema = z.enum([
+  "branch-availability",
   "stock-locations",
   "reorder-rules",
   "supplier-addresses",

@@ -1,3 +1,6 @@
+import { StockDraftService } from "../modules/catalog/stock-draft.service.js";
+import { RecipeWorkflowService } from "../modules/catalog/recipe-workflow.service.js";
+import { CatalogWorkflowService } from "../modules/catalog/catalog-workflow.service.js";
 import { Router } from "express";
 import type { Request,Response } from "express";
 import type { Pool } from "pg";
@@ -79,6 +82,107 @@ export function createCatalogRoutes(
       throw error;
     }
   }
+
+
+  const workflow = new CatalogWorkflowService(db,signingKey);
+
+  router.post("/workflows/execute",async (req,res) => {
+    try {
+      const data = await workflow.execute(
+        accessToken(req),
+        req.body,
+        res.locals.requestId
+      );
+
+      return res.status(201).json({
+        success: true,
+        data,
+        requestId: res.locals.requestId
+      });
+
+    } catch (error) {
+      if (error instanceof CatalogWriteError) {
+        return res.status(error.status).json({
+          success: false,
+          error: {
+            code: error.code,
+            message: "Catalog workflow could not be completed."
+          },
+          requestId: res.locals.requestId
+        });
+      }
+
+      throw error;
+    }
+  });
+
+
+  const recipeWorkflow = new RecipeWorkflowService(
+    db,signingKey
+  );
+
+  router.post("/recipes/execute",async (req,res) => {
+    try {
+      const data = await recipeWorkflow.execute(
+        accessToken(req),
+        req.body,
+        res.locals.requestId
+      );
+
+      return res.status(201).json({
+        success: true,
+        data,
+        requestId: res.locals.requestId
+      });
+    } catch (error) {
+      if (error instanceof CatalogWriteError) {
+        return res.status(error.status).json({
+          success: false,
+          error: {
+            code: error.code,
+            message: "Recipe workflow could not be completed."
+          },
+          requestId: res.locals.requestId
+        });
+      }
+
+      throw error;
+    }
+  });
+
+
+  const stockDraft = new StockDraftService(
+    db,signingKey
+  );
+
+  router.post("/stock-adjustments/draft",async (req,res) => {
+    try {
+      const data = await stockDraft.create(
+        accessToken(req),
+        req.body,
+        res.locals.requestId
+      );
+
+      return res.status(201).json({
+        success: true,
+        data,
+        requestId: res.locals.requestId
+      });
+    } catch (error) {
+      if (error instanceof CatalogWriteError) {
+        return res.status(error.status).json({
+          success: false,
+          error: {
+            code: error.code,
+            message: "Stock adjustment draft could not be saved."
+          },
+          requestId: res.locals.requestId
+        });
+      }
+
+      throw error;
+    }
+  });
 
   router.post("/:resource",save);
   router.patch("/:resource/:id",save);
