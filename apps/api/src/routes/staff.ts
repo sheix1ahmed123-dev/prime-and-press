@@ -1,3 +1,4 @@
+import { createFinanceRoutes } from "./finance.js";
 import { createSellingMutationRoutes } from "./selling-mutations.js";
 import { createSellingRoutes } from "./selling.js";
 import { createCatalogRoutes } from "./catalog.js";
@@ -185,7 +186,11 @@ export function createStaffRoutes(
   );
 
   router.use(
-    "/selling/mutations",
+    "/finance",
+    createFinanceRoutes(database, resources.signingKey, accessToken),
+  );
+
+  router.use("/selling/mutations",
     createSellingMutationRoutes(database, resources.signingKey, accessToken),
   );
 

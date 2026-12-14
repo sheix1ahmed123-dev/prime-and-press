@@ -1,0 +1,73 @@
+{
+    "phase":  5,
+    "modules":  [
+                    23,
+                    25
+                ],
+    "database":  "prime_and_press",
+    "status":  "LOGICAL_APPROVED_PHYSICAL_REHEARSED",
+    "specificationApproved":  true,
+    "baselineMigration":  32,
+    "baselineCommit":  "c22267b",
+    "schemas":  {
+                    "finance":  [
+                                    "accounts",
+                                    "fiscal_years",
+                                    "financial_periods",
+                                    "journal_entries",
+                                    "journal_lines",
+                                    "posting_rules",
+                                    "posting_events",
+                                    "account_balances",
+                                    "expense_categories",
+                                    "expenses",
+                                    "receivables",
+                                    "payables",
+                                    "receivable_allocations",
+                                    "payable_allocations",
+                                    "bank_accounts",
+                                    "bank_statement_lines",
+                                    "reconciliations",
+                                    "reconciliation_matches",
+                                    "period_closures"
+                                ],
+                    "analytics":  [
+                                      "daily_sales_metrics",
+                                      "product_sales_metrics",
+                                      "payment_metrics",
+                                      "inventory_metrics",
+                                      "staff_metrics",
+                                      "table_metrics",
+                                      "kitchen_metrics",
+                                      "customer_metrics"
+                                  ],
+                    "reporting":  [
+                                      "report_definitions",
+                                      "saved_reports",
+                                      "report_schedules",
+                                      "report_runs",
+                                      "report_exports",
+                                      "dashboard_preferences",
+                                      "aggregation_checkpoints"
+                                  ]
+                },
+    "controls":  {
+                     "money":  "BIGINT_MINOR_UNITS",
+                     "accounting":  "DOUBLE_ENTRY",
+                     "quantity":  "NUMERIC_20_6",
+                     "timestamps":  "TIMESTAMPTZ_UTC",
+                     "identifiers":  "UUID",
+                     "authorization":  "COMPANY_BRANCH_RBAC",
+                     "postedJournals":  "IMMUTABLE",
+                     "corrections":  "LINKED_REVERSALS",
+                     "idempotency":  "DURABLE_SOURCE_KEYS",
+                     "analytics":  "REBUILDABLE_PROJECTIONS",
+                     "paginationDefault":  25,
+                     "paginationMaximum":  100,
+                     "initialExportConcurrency":  2,
+                     "financialPostingEnabled":  false,
+                     "stockPostingEnabled":  false,
+                     "settlementEnabled":  false,
+                     "aiMlEnabled":  false
+                 }
+}

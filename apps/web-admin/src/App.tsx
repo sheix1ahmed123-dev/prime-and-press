@@ -1,3 +1,4 @@
+import FinanceWorkspace from "./pages/FinanceWorkspace";
 import { SellingWorkspace } from "./pages/SellingWorkspace";
 import { ActivationPage } from "./pages/ActivationPage";
 import {
@@ -16,6 +17,7 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/finance" element={<FinanceWorkspace />} />
         <Route path="/selling" element={<SellingWorkspace />} />
         <Route path="/activate" element={<ActivationPage />} />
 

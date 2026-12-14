@@ -206,7 +206,27 @@ export function DashboardPage() {
   </button>
 </section>
 
-        <ManagementPanel />
+        <section className="rounded-xl border border-neutral-200 bg-white p-6">
+  <div className="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h2 className="text-lg font-semibold text-neutral-800">
+        Finance &amp; Analytics
+      </h2>
+      <p className="mt-1 text-sm text-neutral-500">
+        Accounting records, financial reports and operational analytics.
+      </p>
+    </div>
+    <button
+      type="button"
+      onClick={() => navigate("/finance")}
+      className="rounded-lg bg-neutral-700 px-4 py-3 text-sm font-medium text-white hover:bg-neutral-800"
+    >
+      Open finance workspace
+    </button>
+  </div>
+</section>
+
+<ManagementPanel />
         <SettingsPanel />
         <InvitationPanel />
         <CatalogPanel />
