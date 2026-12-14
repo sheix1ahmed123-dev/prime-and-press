@@ -1,0 +1,528 @@
+BEGIN
+SET
+database_name
+prime_and_press
+(1 row)
+registered_migrations
+31
+(1 row)
+schema_name|table_name|column_name|result
+audit|audit_events|after_data|PASS
+kitchen|ticket_items|preparation_snapshot|PASS
+kitchen|ticket_items|status|PASS
+kitchen|tickets|dispatch_id|PASS
+menu|branch_availability|is_available|PASS
+menu|branch_availability|variant_id|PASS
+menu|branch_prices|amount_minor|PASS
+menu|branch_prices|currency_code|PASS
+menu|branch_prices|effective_from|PASS
+menu|branch_prices|effective_to|PASS
+menu|branch_prices|variant_id|PASS
+menu|item_modifier_groups|group_id|PASS
+menu|item_variants|item_id|PASS
+menu|item_variants|status|PASS
+menu|items|category_id|PASS
+menu|items|track_inventory|PASS
+menu|modifier_groups|min_selections|PASS
+menu|modifier_groups|status|PASS
+recipes|recipe_versions|recipe_id|PASS
+recipes|recipe_versions|status|PASS
+recipes|recipes|status|PASS
+recipes|recipes|variant_id|PASS
+selling|order_item_status_history|reason|PASS
+selling|order_items|instructions|PASS
+selling|order_items|recipe_version_id|PASS
+selling|order_items|version|PASS
+selling|order_status_history|reason|PASS
+selling|orders|order_number|PASS
+selling|orders|total_minor|PASS
+selling|orders|version|PASS
+(30 rows)
+table_schema|table_name|column_name|data_type|character_maximum_length|is_nullable|column_default
+kitchen|ticket_items|id|uuid||NO|gen_random_uuid()
+kitchen|ticket_items|company_id|uuid||NO|
+kitchen|ticket_items|branch_id|uuid||NO|
+kitchen|ticket_items|order_id|uuid||NO|
+kitchen|ticket_items|ticket_id|uuid||NO|
+kitchen|ticket_items|order_item_id|uuid||NO|
+kitchen|ticket_items|quantity|numeric||NO|
+kitchen|ticket_items|preparation_snapshot|jsonb||NO|'{}'::jsonb
+kitchen|ticket_items|status|text||NO|'QUEUED'::text
+kitchen|ticket_items|version|integer||NO|1
+kitchen|tickets|id|uuid||NO|gen_random_uuid()
+kitchen|tickets|company_id|uuid||NO|
+kitchen|tickets|branch_id|uuid||NO|
+kitchen|tickets|order_id|uuid||NO|
+kitchen|tickets|station_id|uuid||NO|
+kitchen|tickets|dispatch_id|uuid||NO|
+kitchen|tickets|status|text||NO|'QUEUED'::text
+kitchen|tickets|version|integer||NO|1
+kitchen|tickets|created_at|timestamp with time zone||NO|now()
+kitchen|tickets|updated_at|timestamp with time zone||NO|now()
+menu|branch_availability|id|uuid||NO|gen_random_uuid()
+menu|branch_availability|company_id|uuid||NO|
+menu|branch_availability|branch_id|uuid||NO|
+menu|branch_availability|variant_id|uuid||NO|
+menu|branch_availability|is_available|boolean||NO|true
+menu|branch_availability|unavailable_reason|character varying|500|YES|
+menu|branch_availability|version|integer||NO|1
+menu|branch_availability|updated_at|timestamp with time zone||NO|now()
+menu|branch_prices|id|uuid||NO|gen_random_uuid()
+menu|branch_prices|company_id|uuid||NO|
+menu|branch_prices|branch_id|uuid||NO|
+menu|branch_prices|variant_id|uuid||NO|
+menu|branch_prices|currency_code|character varying|3|NO|
+menu|branch_prices|amount_minor|bigint||NO|
+menu|branch_prices|effective_from|timestamp with time zone||NO|now()
+menu|branch_prices|effective_to|timestamp with time zone||YES|
+menu|branch_prices|created_at|timestamp with time zone||NO|now()
+menu|item_modifier_groups|id|uuid||NO|gen_random_uuid()
+menu|item_modifier_groups|company_id|uuid||NO|
+menu|item_modifier_groups|item_id|uuid||NO|
+menu|item_modifier_groups|group_id|uuid||NO|
+menu|item_modifier_groups|sort_order|integer||NO|0
+menu|item_variants|id|uuid||NO|gen_random_uuid()
+menu|item_variants|company_id|uuid||NO|
+menu|item_variants|item_id|uuid||NO|
+menu|item_variants|code|character varying|40|NO|
+menu|item_variants|name|character varying|100|NO|
+menu|item_variants|is_default|boolean||NO|false
+menu|item_variants|status|character varying|16|NO|'ACTIVE'::character varying
+menu|item_variants|version|integer||NO|1
+menu|item_variants|created_at|timestamp with time zone||NO|now()
+menu|item_variants|updated_at|timestamp with time zone||NO|now()
+menu|items|id|uuid||NO|gen_random_uuid()
+menu|items|company_id|uuid||NO|
+menu|items|category_id|uuid||NO|
+menu|items|code|character varying|40|NO|
+menu|items|name|character varying|150|NO|
+menu|items|description|text||YES|
+menu|items|preparation_minutes|integer||NO|0
+menu|items|track_inventory|boolean||NO|true
+menu|items|status|character varying|16|NO|'ACTIVE'::character varying
+menu|items|version|integer||NO|1
+menu|items|created_at|timestamp with time zone||NO|now()
+menu|items|updated_at|timestamp with time zone||NO|now()
+menu|modifier_groups|id|uuid||NO|gen_random_uuid()
+menu|modifier_groups|company_id|uuid||NO|
+menu|modifier_groups|name|character varying|120|NO|
+menu|modifier_groups|min_selections|integer||NO|0
+menu|modifier_groups|max_selections|integer||NO|1
+menu|modifier_groups|status|character varying|16|NO|'ACTIVE'::character varying
+menu|modifier_groups|version|integer||NO|1
+menu|modifier_groups|created_at|timestamp with time zone||NO|now()
+menu|modifier_groups|updated_at|timestamp with time zone||NO|now()
+recipes|recipe_versions|id|uuid||NO|gen_random_uuid()
+recipes|recipe_versions|company_id|uuid||NO|
+recipes|recipe_versions|recipe_id|uuid||NO|
+recipes|recipe_versions|version_number|integer||NO|
+recipes|recipe_versions|yield_quantity|numeric||NO|1
+recipes|recipe_versions|instructions|text||YES|
+recipes|recipe_versions|status|character varying|16|NO|'DRAFT'::character varying
+recipes|recipe_versions|published_at|timestamp with time zone||YES|
+recipes|recipe_versions|created_at|timestamp with time zone||NO|now()
+recipes|recipes|id|uuid||NO|gen_random_uuid()
+recipes|recipes|company_id|uuid||NO|
+recipes|recipes|variant_id|uuid||NO|
+recipes|recipes|name|character varying|150|NO|
+recipes|recipes|status|character varying|16|NO|'ACTIVE'::character varying
+recipes|recipes|version|integer||NO|1
+recipes|recipes|created_at|timestamp with time zone||NO|now()
+recipes|recipes|updated_at|timestamp with time zone||NO|now()
+selling|order_items|id|uuid||NO|gen_random_uuid()
+selling|order_items|company_id|uuid||NO|
+selling|order_items|branch_id|uuid||NO|
+selling|order_items|order_id|uuid||NO|
+selling|order_items|variant_id|uuid||NO|
+selling|order_items|recipe_version_id|uuid||YES|
+selling|order_items|item_name|character varying|200|NO|
+selling|order_items|variant_name|character varying|150|NO|
+selling|order_items|quantity|numeric||NO|
+selling|order_items|unit_price_minor|bigint||NO|
+selling|order_items|subtotal_minor|bigint||NO|
+selling|order_items|discount_minor|bigint||NO|0
+selling|order_items|tax_minor|bigint||NO|0
+selling|order_items|total_minor|bigint||NO|
+selling|order_items|instructions|character varying|1000|YES|
+selling|order_items|status|text||NO|'DRAFT'::text
+selling|order_items|version|integer||NO|1
+selling|order_items|created_at|timestamp with time zone||NO|now()
+selling|orders|id|uuid||NO|gen_random_uuid()
+selling|orders|company_id|uuid||NO|
+selling|orders|branch_id|uuid||NO|
+selling|orders|session_id|uuid||YES|
+selling|orders|shift_id|uuid||YES|
+selling|orders|created_by|uuid||NO|
+selling|orders|assigned_waiter_id|uuid||YES|
+selling|orders|order_number|character varying|80|NO|
+selling|orders|channel|text||NO|
+selling|orders|order_type|text||NO|
+selling|orders|status|text||NO|'DRAFT'::text
+selling|orders|payment_status|text||NO|'UNPAID'::text
+selling|orders|currency_code|character varying|3|NO|
+selling|orders|business_date|date||NO|
+selling|orders|subtotal_minor|bigint||NO|0
+selling|orders|discount_minor|bigint||NO|0
+selling|orders|service_charge_minor|bigint||NO|0
+selling|orders|tax_minor|bigint||NO|0
+selling|orders|rounding_minor|bigint||NO|0
+selling|orders|total_minor|bigint||NO|0
+selling|orders|notes|character varying|2000|YES|
+selling|orders|version|integer||NO|1
+selling|orders|created_at|timestamp with time zone||NO|now()
+selling|orders|updated_at|timestamp with time zone||NO|now()
+(132 rows)
+schema_name|table_name|constraint_name|definition
+kitchen|station_routes|station_routes_check|CHECK ((num_nonnulls(item_id, category_id) = 1))
+kitchen|stations|stations_status_check|CHECK ((status = ANY (ARRAY['ACTIVE'::text, 'INACTIVE'::text])))
+kitchen|stations|stations_version_check|CHECK ((version > 0))
+kitchen|ticket_items|ticket_items_preparation_snapshot_check|CHECK ((jsonb_typeof(preparation_snapshot) = 'object'::text))
+kitchen|ticket_items|ticket_items_quantity_check|CHECK ((quantity > (0)::numeric))
+kitchen|ticket_items|ticket_items_status_check|CHECK ((status = ANY (ARRAY['QUEUED'::text, 'PREPARING'::text, 'READY'::text, 'SERVED'::text, 'CANCELLED'::text])))
+kitchen|ticket_items|ticket_items_version_check|CHECK ((version > 0))
+kitchen|tickets|tickets_status_check|CHECK ((status = ANY (ARRAY['QUEUED'::text, 'PREPARING'::text, 'READY'::text, 'SERVED'::text, 'CANCELLED'::text])))
+kitchen|tickets|tickets_version_check|CHECK ((version > 0))
+selling|order_discounts|order_discounts_amount_minor_check|CHECK ((amount_minor > 0))
+selling|order_item_modifiers|order_item_modifiers_quantity_check|CHECK ((quantity > 0))
+selling|order_item_taxes|order_item_taxes_rate_check|CHECK (((rate >= (0)::numeric) AND (rate <= (100)::numeric)))
+selling|order_item_taxes|order_item_taxes_tax_minor_check|CHECK ((tax_minor >= 0))
+selling|order_item_taxes|order_item_taxes_taxable_minor_check|CHECK ((taxable_minor >= 0))
+selling|order_items|order_items_check|CHECK ((discount_minor <= subtotal_minor))
+selling|order_items|order_items_discount_minor_check|CHECK ((discount_minor >= 0))
+selling|order_items|order_items_quantity_check|CHECK ((quantity > (0)::numeric))
+selling|order_items|order_items_status_check|CHECK ((status = ANY (ARRAY['DRAFT'::text, 'SENT'::text, 'PREPARING'::text, 'READY'::text, 'SERVED'::text, 'CANCELLED'::text])))
+selling|order_items|order_items_subtotal_minor_check|CHECK ((subtotal_minor >= 0))
+selling|order_items|order_items_tax_minor_check|CHECK ((tax_minor >= 0))
+selling|order_items|order_items_total_minor_check|CHECK ((total_minor >= 0))
+selling|order_items|order_items_unit_price_minor_check|CHECK ((unit_price_minor >= 0))
+selling|order_items|order_items_version_check|CHECK ((version > 0))
+selling|order_service_events|order_service_events_details_check|CHECK ((jsonb_typeof(details) = 'object'::text))
+selling|order_service_events|order_service_events_event_type_check|CHECK ((event_type = ANY (ARRAY['WAITER_ASSIGNED'::text, 'SERVICE_REQUESTED'::text, 'SERVICE_ACKNOWLEDGED'::text, 'ITEMS_SERVED'::text])))
+selling|orders|orders_channel_check|CHECK ((channel = ANY (ARRAY['POS'::text, 'WAITER'::text, 'QR'::text, 'KIOSK'::text, 'ONLINE'::text, 'CALL_CENTER'::text, 'ROOM_SERVICE'::text])))
+selling|orders|orders_check|CHECK ((discount_minor <= subtotal_minor))
+selling|orders|orders_check1|CHECK (((order_type <> 'DINE_IN'::text) OR (session_id IS NOT NULL)))
+selling|orders|orders_discount_minor_check|CHECK ((discount_minor >= 0))
+selling|orders|orders_order_type_check|CHECK ((order_type = ANY (ARRAY['DINE_IN'::text, 'TAKEAWAY'::text, 'DELIVERY'::text, 'ROOM_SERVICE'::text])))
+selling|orders|orders_payment_status_check|CHECK ((payment_status = ANY (ARRAY['UNPAID'::text, 'PARTIAL'::text, 'PAID'::text, 'PARTIALLY_REFUNDED'::text, 'REFUNDED'::text])))
+selling|orders|orders_service_charge_minor_check|CHECK ((service_charge_minor >= 0))
+selling|orders|orders_status_check|CHECK ((status = ANY (ARRAY['DRAFT'::text, 'CONFIRMED'::text, 'IN_PROGRESS'::text, 'READY'::text, 'SERVED'::text, 'COMPLETED'::text, 'CANCELLED'::text])))
+selling|orders|orders_subtotal_minor_check|CHECK ((subtotal_minor >= 0))
+selling|orders|orders_tax_minor_check|CHECK ((tax_minor >= 0))
+selling|orders|orders_total_minor_check|CHECK ((total_minor >= 0))
+selling|orders|orders_version_check|CHECK ((version > 0))
+(37 rows)
+schema_name|function_name|definition
+kitchen|protect_dispatch_identity|CREATE OR REPLACE FUNCTION kitchen.protect_dispatch_identity()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+BEGIN
+    IF (
+        to_jsonb(NEW) - ARRAY['status','version','updated_at']
+    ) IS DISTINCT FROM (
+        to_jsonb(OLD) - ARRAY['status','version','updated_at']
+    ) THEN
+        RAISE EXCEPTION 'Kitchen dispatch identity is immutable'
+            USING ERRCODE = '23514';
+    END IF;
+
+    RETURN NEW;
+END
+$function$
+
+kitchen|validate_preparation_transition|CREATE OR REPLACE FUNCTION kitchen.validate_preparation_transition()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+BEGIN
+    IF TG_OP = 'INSERT' THEN
+        IF NEW.status <> 'QUEUED' THEN
+            RAISE EXCEPTION 'Kitchen work must start queued'
+                USING ERRCODE = '23514';
+        END IF;
+
+        RETURN NEW;
+    END IF;
+
+    IF NEW.status = OLD.status THEN
+        RETURN NEW;
+    END IF;
+
+    IF NOT (
+        (OLD.status = 'QUEUED'
+         AND NEW.status IN ('PREPARING','CANCELLED'))
+        OR
+        (OLD.status = 'PREPARING'
+         AND NEW.status = 'READY')
+        OR
+        (OLD.status = 'READY'
+         AND NEW.status = 'SERVED')
+    ) THEN
+        RAISE EXCEPTION 'Invalid kitchen state transition'
+            USING ERRCODE = '23514';
+    END IF;
+
+    RETURN NEW;
+END
+$function$
+
+selling|protect_item_children|CREATE OR REPLACE FUNCTION selling.protect_item_children()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+DECLARE
+    target RECORD;
+    item_state TEXT;
+    parent_state TEXT;
+    settlement_state TEXT;
+BEGIN
+    IF TG_OP = 'DELETE' THEN
+        target := OLD;
+    ELSE
+        target := NEW;
+    END IF;
+
+    IF TG_OP = 'UPDATE' AND (
+        NEW.company_id,NEW.branch_id,NEW.order_item_id
+    ) IS DISTINCT FROM (
+        OLD.company_id,OLD.branch_id,OLD.order_item_id
+    ) THEN
+        RAISE EXCEPTION 'Item child identity is immutable'
+            USING ERRCODE = '23514';
+    END IF;
+
+    SELECT i.status,o.status,o.payment_status
+    INTO item_state,parent_state,settlement_state
+    FROM selling.order_items i
+    JOIN selling.orders o
+      ON o.company_id = i.company_id
+     AND o.branch_id = i.branch_id
+     AND o.id = i.order_id
+    WHERE i.company_id = target.company_id
+      AND i.branch_id = target.branch_id
+      AND i.id = target.order_item_id
+    FOR UPDATE OF i,o;
+
+    IF item_state IS DISTINCT FROM 'DRAFT'
+       OR parent_state IN ('COMPLETED','CANCELLED')
+       OR settlement_state IS DISTINCT FROM 'UNPAID' THEN
+        RAISE EXCEPTION 'Item snapshot is locked'
+            USING ERRCODE = '23514';
+    END IF;
+
+    IF TG_OP = 'DELETE' THEN
+        RETURN OLD;
+    END IF;
+
+    RETURN NEW;
+END
+$function$
+
+selling|protect_order_item|CREATE OR REPLACE FUNCTION selling.protect_order_item()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+DECLARE
+    parent_state TEXT;
+    settlement_state TEXT;
+BEGIN
+    IF TG_OP = 'DELETE' THEN
+        RAISE EXCEPTION 'Order items cannot be deleted'
+            USING ERRCODE = '23514';
+    END IF;
+
+    SELECT status,payment_status
+    INTO parent_state,settlement_state
+    FROM selling.orders
+    WHERE company_id = NEW.company_id
+      AND branch_id = NEW.branch_id
+      AND id = NEW.order_id
+    FOR UPDATE;
+
+    IF parent_state IS NULL
+       OR parent_state IN ('COMPLETED','CANCELLED')
+       OR settlement_state <> 'UNPAID' THEN
+        RAISE EXCEPTION 'Order is not editable'
+            USING ERRCODE = '23514';
+    END IF;
+
+    IF TG_OP = 'INSERT' THEN
+        IF NEW.status <> 'DRAFT' THEN
+            RAISE EXCEPTION 'Item must start draft'
+                USING ERRCODE = '23514';
+        END IF;
+
+        RETURN NEW;
+    END IF;
+
+    IF (
+        NEW.id,NEW.company_id,NEW.branch_id,NEW.order_id
+    ) IS DISTINCT FROM (
+        OLD.id,OLD.company_id,OLD.branch_id,OLD.order_id
+    ) THEN
+        RAISE EXCEPTION 'Item identity is immutable'
+            USING ERRCODE = '23514';
+    END IF;
+
+    IF OLD.status <> 'DRAFT' AND (
+        to_jsonb(NEW) - ARRAY['status','version']
+    ) IS DISTINCT FROM (
+        to_jsonb(OLD) - ARRAY['status','version']
+    ) THEN
+        RAISE EXCEPTION 'Sent item snapshot is immutable'
+            USING ERRCODE = '23514';
+    END IF;
+
+    IF NEW.status <> OLD.status AND NOT (
+        (OLD.status = 'DRAFT'
+         AND NEW.status IN ('SENT','CANCELLED'))
+        OR
+        (OLD.status = 'SENT'
+         AND NEW.status = 'PREPARING')
+        OR
+        (OLD.status = 'PREPARING'
+         AND NEW.status = 'READY')
+        OR
+        (OLD.status = 'READY'
+         AND NEW.status = 'SERVED')
+    ) THEN
+        RAISE EXCEPTION 'Invalid item transition'
+            USING ERRCODE = '23514';
+    END IF;
+
+    RETURN NEW;
+END
+$function$
+
+selling|reject_history_mutation|CREATE OR REPLACE FUNCTION selling.reject_history_mutation()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+BEGIN
+    RAISE EXCEPTION 'Historical records are immutable'
+        USING ERRCODE = '23514';
+END
+$function$
+
+selling|validate_branch_currency|CREATE OR REPLACE FUNCTION selling.validate_branch_currency()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+DECLARE
+    branch_currency TEXT;
+BEGIN
+    SELECT currency_code INTO branch_currency
+    FROM organization.branches
+    WHERE company_id = NEW.company_id
+      AND id = NEW.branch_id;
+
+    IF branch_currency IS DISTINCT FROM NEW.currency_code THEN
+        RAISE EXCEPTION 'Branch currency mismatch'
+            USING ERRCODE = '23514';
+    END IF;
+
+    RETURN NEW;
+END
+$function$
+
+selling|validate_order_transition|CREATE OR REPLACE FUNCTION selling.validate_order_transition()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+BEGIN
+    IF TG_OP = 'INSERT' THEN
+        IF NEW.status <> 'DRAFT'
+           OR NEW.payment_status <> 'UNPAID' THEN
+            RAISE EXCEPTION 'Order must start unpaid and draft'
+                USING ERRCODE = '23514';
+        END IF;
+
+        IF NEW.session_id IS NOT NULL THEN
+            PERFORM 1
+            FROM dining.table_sessions
+            WHERE company_id = NEW.company_id
+              AND branch_id = NEW.branch_id
+              AND id = NEW.session_id
+              AND status = 'OPEN'
+            FOR UPDATE;
+
+            IF NOT FOUND THEN
+                RAISE EXCEPTION 'Dining session is not open'
+                    USING ERRCODE = '23514';
+            END IF;
+        END IF;
+
+        RETURN NEW;
+    END IF;
+
+    IF NEW.company_id <> OLD.company_id
+       OR NEW.branch_id <> OLD.branch_id
+       OR NEW.id <> OLD.id
+       OR NEW.currency_code <> OLD.currency_code
+       OR NEW.order_number <> OLD.order_number THEN
+        RAISE EXCEPTION 'Order identity is immutable'
+            USING ERRCODE = '23514';
+    END IF;
+
+    IF OLD.status IN ('COMPLETED','CANCELLED')
+       AND NEW.status <> OLD.status THEN
+        RAISE EXCEPTION 'Terminal order state is immutable'
+            USING ERRCODE = '23514';
+    END IF;
+
+    IF NEW.status <> OLD.status AND NOT (
+        (OLD.status = 'DRAFT'
+         AND NEW.status IN ('CONFIRMED','CANCELLED'))
+        OR
+        (OLD.status = 'CONFIRMED'
+         AND NEW.status IN ('IN_PROGRESS','CANCELLED'))
+        OR
+        (OLD.status = 'IN_PROGRESS'
+         AND NEW.status = 'READY')
+        OR
+        (OLD.status = 'READY'
+         AND NEW.status IN ('SERVED','IN_PROGRESS'))
+        OR
+        (OLD.status = 'SERVED'
+         AND NEW.status = 'COMPLETED')
+    ) THEN
+        RAISE EXCEPTION 'Invalid order state transition'
+            USING ERRCODE = '23514';
+    END IF;
+
+    IF OLD.payment_status IN (
+        'PAID','PARTIALLY_REFUNDED','REFUNDED'
+    ) AND (
+        NEW.subtotal_minor,
+        NEW.discount_minor,
+        NEW.service_charge_minor,
+        NEW.tax_minor,
+        NEW.rounding_minor,
+        NEW.total_minor
+    ) IS DISTINCT FROM (
+        OLD.subtotal_minor,
+        OLD.discount_minor,
+        OLD.service_charge_minor,
+        OLD.tax_minor,
+        OLD.rounding_minor,
+        OLD.total_minor
+    ) THEN
+        RAISE EXCEPTION 'Paid order amounts are immutable'
+            USING ERRCODE = '23514';
+    END IF;
+
+    IF NEW.status = 'COMPLETED'
+       AND NEW.payment_status <> 'PAID' THEN
+        RAISE EXCEPTION 'Order must be settled before completion'
+            USING ERRCODE = '23514';
+    END IF;
+
+    RETURN NEW;
+END
+$function$
+
+(7 rows)
+order_insert_enabled|ticket_insert_enabled|payment_insert_enabled
+f|f|f
+(1 row)
+ROLLBACK

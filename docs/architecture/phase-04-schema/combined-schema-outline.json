@@ -1,0 +1,72 @@
+{
+  "phase": 4,
+  "name": "Selling Core",
+  "modules": [3, 4, 6, 8, 24],
+  "specificationApproved": true,
+  "schemaStatus": "LOGICAL_DESIGN_DRAFT",
+  "baselineMigration": 27,
+  "baselineCommit": "7b9c876",
+  "schemas": {
+    "dining": [
+      "floors",
+      "tables",
+      "table_sessions",
+      "table_session_members",
+      "table_transfers"
+    ],
+    "selling": [
+      "orders",
+      "order_items",
+      "order_item_modifiers",
+      "order_item_taxes",
+      "order_discounts",
+      "order_status_history",
+      "order_item_status_history",
+      "order_service_events"
+    ],
+    "kitchen": [
+      "stations",
+      "station_routes",
+      "tickets",
+      "ticket_items",
+      "ticket_status_history"
+    ],
+    "billing": [
+      "bills",
+      "bill_lines",
+      "bill_taxes",
+      "bill_adjustments",
+      "bill_status_history"
+    ],
+    "payments": [
+      "payment_methods",
+      "payment_attempts",
+      "payments",
+      "payment_allocations",
+      "refunds"
+    ],
+    "pos": [
+      "terminals",
+      "shifts",
+      "cash_movements",
+      "shift_reconciliations"
+    ]
+  },
+  "policies": {
+    "primaryKeys": "UUID",
+    "money": "BIGINT_MINOR_UNITS",
+    "quantity": "NUMERIC_20_6",
+    "timestamps": "TIMESTAMPTZ_UTC",
+    "tenantIsolation": "COMPANY_AND_BRANCH",
+    "concurrency": "ROW_LOCKS_AND_OPTIMISTIC_VERSION",
+    "idempotency": "TRANSACTIONAL",
+    "paidBillMutation": false,
+    "unverifiedCardSuccess": false,
+    "directStockMutation": false,
+    "selfApproval": false,
+    "offlineStrategy": "LOCAL_BRANCH_SERVER",
+    "audit": "TRANSACTIONAL",
+    "events": "DURABLE_OUTBOX",
+    "runtimePermissions": "DENY_BY_DEFAULT"
+  }
+}

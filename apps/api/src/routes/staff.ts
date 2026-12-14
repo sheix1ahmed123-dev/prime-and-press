@@ -1,3 +1,5 @@
+import { createSellingMutationRoutes } from "./selling-mutations.js";
+import { createSellingRoutes } from "./selling.js";
 import { createCatalogRoutes } from "./catalog.js";
 import { ActivationService } from "../modules/auth/activation.service.js";
 import { createHash } from "node:crypto";
@@ -182,7 +184,16 @@ export function createStaffRoutes(
     createCatalogRoutes(database, resources.signingKey, accessToken)
   );
 
-  async function activeIdentity(req: Request) {
+  router.use(
+    "/selling/mutations",
+    createSellingMutationRoutes(database, resources.signingKey, accessToken),
+  );
+
+  router.use(
+  "/selling",
+  createSellingRoutes(database, resources.signingKey, accessToken),
+);
+async function activeIdentity(req: Request) {
     const claims = await verifyAccessToken(
       accessToken(req),
       resources.signingKey

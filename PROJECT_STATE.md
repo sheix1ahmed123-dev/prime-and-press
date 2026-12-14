@@ -1555,3 +1555,246 @@ Phase 4 selling core:
 All 30 modules remain in scope.
 Phase 2 and Phase 3 completion gates remain open.
 No unverified functionality is declared production-ready.
+
+## Phase 4 - Selling Core
+
+- Combined specification: APPROVED.
+- Modules: 3, 4, 6, 8 and 24.
+- Step 4.1: complete.
+- Step 4.2: in progress.
+- Logical database design: drafted.
+- Proposed schemas: 6.
+- Proposed tables: 32.
+- Physical SQL schema: pending.
+- Database migrations: 27, unchanged.
+- All 30 modules retained.
+- Previous completion requirements retained.
+- Stock posting and unverified external payments disabled.
+
+## Phase 4 - Physical schema draft
+
+- Physical SQL draft: saved.
+- Schemas: 6.
+- Tables: 32.
+- Explicit indexes: 30.
+- Logical and physical table identity comparison: PASS.
+- Physical schema SHA256: 42599F0E950FF7D315EC51673E6B0F2A31C8DE5B16130545D4BC60F5817DAA82
+- PostgreSQL execution: NOT VERIFIED.
+- Transactional integrity functions: pending.
+- Existing catalog foreign-key compatibility: pending.
+- Application database: unchanged.
+- Registered migrations: 27.
+- Step 4.2: in progress.
+
+## Phase 4 - Restricted schema rehearsal
+
+- Combined physical schema and integrity candidate saved.
+- PostgreSQL structural rehearsal: PASS.
+- Six schemas and 32 tables: verified.
+- Declared foreign keys: structurally verified.
+- Runtime, auth and worker access: denied.
+- Financial history protection: defined.
+- Dining occupancy protection: defined.
+- Order and kitchen transitions: defined.
+- Payment allocation and refund limits: defined.
+- Rollback verification: PASS.
+- Candidate SHA256: 1A7D0981CFABE3ADEECE6AE1FD590951ADF4A832BF7A29DC5B8D02B3239358AA
+- Registered migrations: 27, unchanged.
+- Functional trigger tests: pending.
+- Transaction engines and approval integration: pending.
+- Schema approval: pending.
+- Application database: unchanged.
+
+## Phase 4 - Extended integrity candidate
+
+- Combined restricted schema rehearsal: PASS.
+- Tables: 32.
+- Sent item snapshot protection: defined.
+- Duplicate billed quantity protection: defined.
+- Payment attempt lifecycle protection: defined.
+- Kitchen dispatch identity protection: defined.
+- Branch currency validation: defined.
+- Runtime access: denied.
+- Functional and concurrency verification: pending.
+- Tax and device foreign-key refinement: pending.
+- Final schema approval: pending.
+- Registered migrations: 27.
+- Application database: unchanged.
+- Candidate SHA256: 4E36C7F83447B2C44BC362208B482FA6B36CF04D6350BC7075849116CBACDB2B
+
+## Phase 4 - Migration 028
+
+- Restricted physical schema: APPROVED.
+- Database backup: completed.
+- Backup archive readability: PASS.
+- Full restore test: pending.
+- Migration 028: applied.
+- Registered migrations: 28.
+- New selling schemas: 6.
+- New selling tables: 32.
+- Final tax and device foreign keys: verified.
+- Runtime access: denied.
+- Stock posting: disabled.
+- Migration SHA256: F94DCF86085639310D552100FF5B8ADF37039BBC2ECE72625F8367508BF5DC73
+- Step 4.2: complete.
+- Step 4.3: in progress.
+- Next: combined selling backend development.
+- All 30 modules retained.
+- Previous pending completion requirements retained.
+
+## Phase 4 - Selling backend foundation
+
+- Authorization import corrected.
+- Readonly branch scope compatibility corrected.
+- Five controlled selling resources implemented.
+- Branch-scoped authorization implemented.
+- Transactional audit implemented.
+- Optimistic version checks implemented.
+- Backend compilation: PASS.
+- Selling contract test suite: PASS.
+- Runtime database permissions: pending.
+- Authenticated integration: pending.
+- Financial settlement and stock posting: disabled.
+- Registered migrations: 28.
+- Step 4.3: in progress.
+
+## Phase 4 - Migration 029
+
+- Controlled selling resource access: enabled.
+- Application permissions: 6.
+- Controlled resources: 5.
+- Initial permission assignment: SUPER_ADMIN only.
+- Backend compilation: previously verified.
+- Selling contract tests: 20/20 PASS.
+- Runtime query planning: 17/17 PASS.
+- Restricted access verification: PASS.
+- Authenticated business transactions: pending.
+- Financial settlement: disabled.
+- Stock posting: disabled.
+- Registered migrations: 29.
+- Migration SHA256: 59D1E0D30BC8659F542818DEAA52A6D3B7D41FA85024C791FC5E7A5BE4603F31
+- Step 4.3: in progress.
+
+## Phase 4 - Operational workflows
+
+- Table opening service: implemented.
+- Single-table transfer service: implemented.
+- Zero-float POS shift opening: implemented.
+- Active session and shift listing: implemented.
+- Serializable transactions and branch checks: implemented.
+- Transactional audit: implemented.
+- Combined selling contract tests: 37/37 PASS.
+- Backend compilation: PASS.
+- Migration 030: applied.
+- Runtime query planning: PASS.
+- Restricted financial access checks: PASS.
+- Authenticated functional verification: pending.
+- Session closing and table merging: pending.
+- Shift closing and reconciliation: pending.
+- Durable idempotent replay and outbox: pending.
+- Financial settlement and stock posting: disabled.
+- Registered migrations: 30.
+- Migration SHA256: 6A0262C8EEB9A834A43A8508448ED0EA4CB903218EDF05B90C73DE3869ED1E42
+- Step 4.3: in progress.
+
+## Phase 4 - Order pricing and kitchen routing
+
+- Order request contract implemented.
+- Exact BigInt minor-unit calculations implemented.
+- Server-side branch price resolution implemented.
+- Active menu and availability checks implemented.
+- Kitchen station routing resolution implemented.
+- Backend compilation: PASS.
+- Pricing and order contract tests: PASS.
+- Actual order persistence: pending.
+- Actual kitchen ticket dispatch: pending.
+- Modifier, recipe and tax integration: pending.
+- Database resolver integration tests: pending.
+- Financial settlement and stock posting: disabled.
+- Registered migrations: 30.
+- Step 4.3: in progress.
+
+## Phase 4 - Order persistence and kitchen dispatch
+
+- Transactional draft order service: implemented.
+- Server-side branch pricing: integrated.
+- Published recipe snapshot resolution: implemented.
+- Required modifier bypass prevention: implemented.
+- POS shift and dining session validation: implemented.
+- Kitchen dispatch service: implemented.
+- Station-based ticket grouping: implemented.
+- Order and item status history: implemented.
+- Transactional audit: implemented.
+- Backend compilation: PASS.
+- Kitchen contract tests: 18/18 PASS.
+- Cumulative Phase 4 contract tests: 83.
+- Order and dispatch runtime permissions: denied.
+- HTTP route activation: pending.
+- Actual database transaction verification: pending.
+- Kitchen preparation execution service: pending.
+- Tax and modifier calculations: pending.
+- Durable idempotent replay and outbox: pending.
+- Financial settlement and stock posting: disabled.
+- Registered migrations: 30.
+- Step 4.3: in progress.
+
+## Phase 4 - Protected selling query APIs
+
+- Order listing and detail APIs: implemented.
+- Kitchen ticket listing and detail APIs: implemented.
+- Station filtering and bounded pagination: implemented.
+- Branch authorization checks: implemented.
+- Backend compilation: PASS.
+- Query contract tests: 12/12 PASS.
+- Cumulative Phase 4 contract tests: 95.
+- Migration 031: applied.
+- Query planning: PASS.
+- Restricted write access verification: PASS.
+- Authenticated API verification: pending.
+- Station-specific staff authorization: pending.
+- Order creation and dispatch activation: pending.
+- Kitchen preparation execution: pending.
+- Financial settlement and stock posting: disabled.
+- Registered migrations: 31.
+- Migration SHA256: E784EF7B08930A9B14B58D4EBEA8728448D0DBA17ECF69CD8DEDB3A631AD49C3
+- Step 4.3: in progress.
+
+## Phase 4 - Kitchen preparation execution
+
+- Database compatibility checks: 30/30 PASS.
+- Owner-role database lifecycle checks: 12/12 PASS.
+- Temporary database fixtures: rolled back.
+- Transactional preparation service: implemented.
+- Multi-station order aggregation: implemented.
+- Optimistic concurrency checks: implemented.
+- Order-first locking: implemented.
+- Ticket and order item history: implemented.
+- Transactional audit: implemented.
+- Backend compilation: PASS.
+- Kitchen aggregation tests: 17/17 PASS.
+- Cumulative Phase 4 contract tests: 112.
+- Registered migrations: 31.
+- Preparation runtime permissions: not enabled.
+- Authenticated mutation routes: not enabled.
+- Financial settlement and stock posting: disabled.
+- Step 4.3: in progress.
+
+## Phase 4 - Restricted selling mutation foundation
+
+- Phase 4 code tests: 112/112 PASS.
+- Owner-role lifecycle: 12/12 PASS.
+- Runtime-role lifecycle: 9/9 PASS.
+- Temporary fixtures and permissions: rollback verified.
+- Migration 032: permanently applied.
+- Registered migrations: 32.
+- Restricted database mutation privileges: enabled.
+- Financial and stock write protection: PASS.
+- Order creation, dispatch and preparation routes: registered.
+- Backend compilation: PASS.
+- HTTP mutation execution: disabled.
+- Authenticated integration and mutation RBAC: pending.
+- Durable mutation idempotency: pending.
+- Tax and modifier calculation: pending.
+- Financial settlement: disabled.
+- Stock posting: disabled.
+- Step 4.3: in progress.
