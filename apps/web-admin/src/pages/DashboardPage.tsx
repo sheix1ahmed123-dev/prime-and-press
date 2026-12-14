@@ -193,6 +193,19 @@ export function DashboardPage() {
           </div>
         </section>
 
+        <section className="mt-6 rounded-xl border border-border bg-white p-5">
+  <h3 className="text-lg font-semibold">Restaurant operations</h3>
+  <p className="mt-2 text-sm text-ink-muted">
+    POS, tables, waiter orders, kitchen display and billing.
+  </p>
+  <button
+    onClick={() => navigate("/selling")}
+    className="mt-4 rounded-lg bg-[#363636] px-5 py-3 text-sm text-white"
+  >
+    Open selling workspace
+  </button>
+</section>
+
         <ManagementPanel />
         <SettingsPanel />
         <InvitationPanel />

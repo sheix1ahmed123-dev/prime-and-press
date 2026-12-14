@@ -1798,3 +1798,36 @@ No unverified functionality is declared production-ready.
 - Financial settlement: disabled.
 - Stock posting: disabled.
 - Step 4.3: in progress.
+
+## Phase 4 - Combined selling workspace
+
+- Backend checkpoint: 75b4fc3.
+- Dedicated authenticated selling workspace: implemented.
+- POS menu and local cart interface: implemented.
+- Floor and table directory: implemented.
+- Waiter order listing: implemented.
+- Kitchen station and ticket board: implemented.
+- Restricted billing review interface: implemented.
+- Shared selling API client: implemented.
+- Responsive white, grey and charcoal styling: implemented.
+- Dashboard navigation: implemented.
+- Frontend build and lint: PASS.
+- Live browser and API integration: pending.
+- Resource pagination: first page only.
+- Table occupancy and session controls: pending.
+- HTTP order mutations: disabled.
+- Financial settlement: disabled.
+- Stock posting: disabled.
+- Step 4.4: in progress, parallel with Step 4.3.
+
+## Phase 4 - Selling workspace connectivity
+
+- Backend health: PASS.
+- PostgreSQL readiness: PASS.
+- Redis readiness: PASS.
+- Selling frontend HTTP 200: PASS.
+- Browser workspace navigation: user-confirmed.
+- Full authenticated functional verification: pending.
+- Financial settlement and stock posting: disabled.
+- Phase 4 completion gate: open.
+- Dependency-based parallel development: continue.
