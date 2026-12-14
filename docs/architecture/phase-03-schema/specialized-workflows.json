@@ -1,0 +1,91 @@
+{
+    "phase":  3,
+    "baselineMigration":  22,
+    "workflows":  [
+                      {
+                          "permission":  "menu.catalog.write",
+                          "table":  "menu.branch_availability",
+                          "resource":  "branch-availability",
+                          "branchScoped":  true,
+                          "strategy":  "versioned-upsert"
+                      },
+                      {
+                          "permission":  "menu.catalog.write",
+                          "table":  "menu.branch_prices",
+                          "resource":  "branch-prices",
+                          "branchScoped":  true,
+                          "strategy":  "close-and-append"
+                      },
+                      {
+                          "permission":  "menu.catalog.write",
+                          "table":  "menu.item_modifier_groups",
+                          "resource":  "item-modifier-groups",
+                          "strategy":  "controlled-assignment"
+                      },
+                      {
+                          "permission":  "inventory.catalog.write",
+                          "table":  "inventory.unit_conversions",
+                          "resource":  "unit-conversions",
+                          "strategy":  "immutable-conversion"
+                      },
+                      {
+                          "permission":  "recipes.catalog.write",
+                          "table":  "recipes.recipe_versions",
+                          "resource":  "recipe-versions",
+                          "strategy":  "draft-and-publish"
+                      },
+                      {
+                          "permission":  "recipes.catalog.write",
+                          "table":  "recipes.recipe_ingredients",
+                          "resource":  "recipe-ingredients",
+                          "strategy":  "server-calculated-base-quantity"
+                      },
+                      {
+                          "branchScoped":  true,
+                          "table":  "inventory.stock_locations",
+                          "resource":  "stock-locations",
+                          "negativeStockPolicy":  "BLOCK",
+                          "strategy":  "versioned-management"
+                      },
+                      {
+                          "table":  "inventory.reorder_rules",
+                          "resource":  "reorder-rules",
+                          "branchScoped":  true,
+                          "strategy":  "versioned-upsert"
+                      },
+                      {
+                          "postingEnabled":  false,
+                          "table":  "inventory.stock_adjustments",
+                          "resource":  "stock-adjustments",
+                          "independentApprovalRequired":  true,
+                          "strategy":  "draft-only"
+                      },
+                      {
+                          "permission":  "suppliers.catalog.write",
+                          "table":  "suppliers.addresses",
+                          "resource":  "supplier-addresses",
+                          "strategy":  "versioned-management"
+                      },
+                      {
+                          "permission":  "suppliers.catalog.write",
+                          "table":  "suppliers.ingredients",
+                          "resource":  "supplier-ingredients",
+                          "strategy":  "versioned-management"
+                      },
+                      {
+                          "permission":  "suppliers.catalog.write",
+                          "table":  "suppliers.price_history",
+                          "resource":  "supplier-prices",
+                          "strategy":  "close-and-append"
+                      }
+                  ],
+    "safeguards":  {
+                       "directStockWrites":  false,
+                       "publishedRecipeModification":  false,
+                       "floatingPointMoney":  false,
+                       "selfApproval":  false,
+                       "transactionalAudit":  true,
+                       "historicalPriceOverwrite":  false,
+                       "stockEngineExecution":  false
+                   }
+}

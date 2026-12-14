@@ -1,0 +1,233 @@
+import { CatalogPanel } from "./CatalogPanel";
+import { InvitationPanel } from "./InvitationPanel";
+import { SettingsPanel } from "./SettingsPanel";
+import { ManagementPanel } from "./ManagementPanel";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+import {
+  Building2,
+  Store,
+  ShieldCheck,
+  LogOut,
+  LayoutDashboard
+} from "lucide-react";
+
+import { authService } from "../services/auth-service";
+
+import type {
+  StaffIdentity,
+  Company,
+  OrganizationItem
+} from "../services/auth-service";
+
+import { ApiError } from "../lib/api-client";
+
+interface DashboardData {
+  identity: StaffIdentity;
+  company: Company;
+  brands: OrganizationItem[];
+  branches: OrganizationItem[];
+}
+
+let pendingDashboard: Promise<DashboardData> | undefined;
+
+function loadDashboard() {
+  pendingDashboard ??= (async () => {
+    const identity = await authService.me();
+    const company = await authService.company();
+    const brands = await authService.brands();
+    const branches = await authService.branches();
+
+    return {
+      identity,
+      company,
+      brands: brands.items,
+      branches: branches.items
+    };
+  })().finally(() => {
+    pendingDashboard = undefined;
+  });
+
+  return pendingDashboard;
+}
+
+export function DashboardPage() {
+  const navigate = useNavigate();
+
+  const [data, setData] = useState<DashboardData>();
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    loadDashboard()
+      .then((result) => {
+        if (!cancelled) setData(result);
+      })
+      .catch((reason: unknown) => {
+        if (cancelled) return;
+
+        if (
+          reason instanceof ApiError &&
+          reason.status === 401
+        ) {
+          navigate("/login", { replace: true });
+        } else {
+          setError("Unable to load your workspace.");
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [navigate]);
+
+  async function logout() {
+    setBusy(true);
+
+    try {
+      await authService.logout();
+      setData(undefined);
+      navigate("/login", { replace: true });
+    } catch {
+      setError("Sign out failed. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (!data) {
+    return (
+      <main className="flex min-h-dvh items-center justify-center bg-surface">
+        <p role="status">
+          {error || "Loading secure workspace..."}
+        </p>
+      </main>
+    );
+  }
+
+  return (
+    <main className="min-h-dvh bg-surface text-ink">
+      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border bg-white px-6 py-4">
+        <div>
+          <h1 className="text-xl font-semibold">
+            Prime &amp; Press
+          </h1>
+          <p className="text-sm text-ink-muted">
+            Administration workspace
+          </p>
+        </div>
+
+        <button
+          onClick={logout}
+          disabled={busy}
+          className="flex items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 text-sm"
+        >
+          <LogOut size={16} />
+          {busy ? "Signing out..." : "Sign out"}
+        </button>
+      </header>
+
+      <div className="mx-auto max-w-7xl p-6">
+        <div className="mb-8">
+          <div className="mb-3 flex items-center gap-2 text-sm text-ink-muted">
+            <LayoutDashboard size={16} />
+            Dashboard
+          </div>
+
+          <h2 className="text-2xl font-semibold">
+            Welcome, {data.identity.displayName}
+          </h2>
+
+          <p className="mt-1 text-sm text-ink-muted">
+            Manage your restaurant organization.
+          </p>
+        </div>
+
+        {error && (
+          <p role="alert" className="mb-4 text-red-700">
+            {error}
+          </p>
+        )}
+
+        <section className="grid gap-4 md:grid-cols-3">
+          <div className="rounded-xl border border-border bg-white p-5">
+            <Building2 size={22} />
+            <p className="mt-4 text-sm text-ink-muted">
+              Company
+            </p>
+            <h3 className="mt-1 text-xl font-semibold">
+              {data.company.name}
+            </h3>
+            <p className="mt-2 text-sm">
+              {data.company.default_currency}
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-border bg-white p-5">
+            <Store size={22} />
+            <p className="mt-4 text-sm text-ink-muted">
+              Brands and branches
+            </p>
+            <p className="mt-1 text-xl font-semibold">
+              {data.brands.length} brands loaded
+            </p>
+            <p className="mt-2 text-sm">
+              {data.branches.length} branches loaded
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-border bg-white p-5">
+            <ShieldCheck size={22} />
+            <p className="mt-4 text-sm text-ink-muted">
+              Session security
+            </p>
+            <p className="mt-1 text-xl font-semibold">
+              {data.identity.mfaVerified
+                ? "MFA verified"
+                : "Authenticated"}
+            </p>
+          </div>
+        </section>
+
+        <ManagementPanel />
+        <SettingsPanel />
+        <InvitationPanel />
+        <CatalogPanel />
+
+        <section className="mt-6 overflow-hidden rounded-xl border border-border bg-white">
+          <h3 className="border-b border-border p-5 font-semibold">
+            Branch directory
+          </h3>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-surface">
+                <tr>
+                  <th className="p-4">Branch</th>
+                  <th className="p-4">Code</th>
+                  <th className="p-4">Status</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {data.branches.map((branch) => (
+                  <tr
+                    key={branch.id}
+                    className="border-t border-border"
+                  >
+                    <td className="p-4">{branch.name}</td>
+                    <td className="p-4">{branch.code}</td>
+                    <td className="p-4">{branch.status}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+}

@@ -1,3 +1,4 @@
+import { ActivationPage } from "./pages/ActivationPage";
 import {
   BrowserRouter,
   Navigate,
@@ -6,6 +7,7 @@ import {
 } from "react-router-dom";
 
 import { LoginPage } from "./pages/LoginPage";
+import { DashboardPage } from "./pages/DashboardPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { ConnectionPage } from "./pages/ConnectionPage";
 
@@ -13,6 +15,7 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/activate" element={<ActivationPage />} />
 
         <Route
           path="/"
@@ -22,6 +25,11 @@ function App() {
         <Route
           path="/login"
           element={<LoginPage />}
+        />
+
+        <Route
+          path="/dashboard"
+          element={<DashboardPage />}
         />
 
         {import.meta.env.DEV && (

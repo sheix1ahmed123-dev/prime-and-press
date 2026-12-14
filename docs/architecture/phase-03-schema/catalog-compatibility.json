@@ -1,0 +1,1399 @@
+{
+    "MigrationCount":  20,
+    "CompatibleResources":  23,
+    "MismatchedResources":  1,
+    "Issues":  [
+                   {
+                       "Table":  "menu.branch_availability",
+                       "Missing":  "reason",
+                       "Actual":  "id, company_id, branch_id, variant_id, is_available, unavailable_reason, version, updated_at"
+                   }
+               ],
+    "DatabaseColumns":  [
+                            {
+                                "table":  "inventory.ingredient_categories",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.ingredient_categories",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.ingredient_categories",
+                                "column":  "name",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "inventory.ingredient_categories",
+                                "column":  "status",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "inventory.ingredient_categories",
+                                "column":  "version",
+                                "type":  "integer"
+                            },
+                            {
+                                "table":  "inventory.ingredient_categories",
+                                "column":  "created_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "inventory.ingredient_categories",
+                                "column":  "updated_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "inventory.ingredients",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.ingredients",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.ingredients",
+                                "column":  "category_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.ingredients",
+                                "column":  "base_unit_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.ingredients",
+                                "column":  "code",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "inventory.ingredients",
+                                "column":  "name",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "inventory.ingredients",
+                                "column":  "description",
+                                "type":  "text"
+                            },
+                            {
+                                "table":  "inventory.ingredients",
+                                "column":  "is_perishable",
+                                "type":  "boolean"
+                            },
+                            {
+                                "table":  "inventory.ingredients",
+                                "column":  "shelf_life_days",
+                                "type":  "integer"
+                            },
+                            {
+                                "table":  "inventory.ingredients",
+                                "column":  "status",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "inventory.ingredients",
+                                "column":  "version",
+                                "type":  "integer"
+                            },
+                            {
+                                "table":  "inventory.ingredients",
+                                "column":  "created_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "inventory.ingredients",
+                                "column":  "updated_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "inventory.reorder_rules",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.reorder_rules",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.reorder_rules",
+                                "column":  "branch_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.reorder_rules",
+                                "column":  "location_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.reorder_rules",
+                                "column":  "ingredient_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.reorder_rules",
+                                "column":  "minimum_quantity",
+                                "type":  "numeric"
+                            },
+                            {
+                                "table":  "inventory.reorder_rules",
+                                "column":  "reorder_quantity",
+                                "type":  "numeric"
+                            },
+                            {
+                                "table":  "inventory.reorder_rules",
+                                "column":  "is_enabled",
+                                "type":  "boolean"
+                            },
+                            {
+                                "table":  "inventory.reorder_rules",
+                                "column":  "version",
+                                "type":  "integer"
+                            },
+                            {
+                                "table":  "inventory.reorder_rules",
+                                "column":  "updated_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "inventory.stock_adjustment_lines",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.stock_adjustment_lines",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.stock_adjustment_lines",
+                                "column":  "adjustment_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.stock_adjustment_lines",
+                                "column":  "ingredient_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.stock_adjustment_lines",
+                                "column":  "quantity_delta",
+                                "type":  "numeric"
+                            },
+                            {
+                                "table":  "inventory.stock_adjustment_lines",
+                                "column":  "unit_cost",
+                                "type":  "numeric"
+                            },
+                            {
+                                "table":  "inventory.stock_adjustments",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.stock_adjustments",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.stock_adjustments",
+                                "column":  "branch_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.stock_adjustments",
+                                "column":  "location_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.stock_adjustments",
+                                "column":  "adjustment_type",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "inventory.stock_adjustments",
+                                "column":  "reason",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "inventory.stock_adjustments",
+                                "column":  "status",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "inventory.stock_adjustments",
+                                "column":  "approval_request_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.stock_adjustments",
+                                "column":  "created_by",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.stock_adjustments",
+                                "column":  "approved_by",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.stock_adjustments",
+                                "column":  "posted_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "inventory.stock_adjustments",
+                                "column":  "version",
+                                "type":  "integer"
+                            },
+                            {
+                                "table":  "inventory.stock_adjustments",
+                                "column":  "created_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "inventory.stock_adjustments",
+                                "column":  "updated_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "inventory.stock_balances",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.stock_balances",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.stock_balances",
+                                "column":  "branch_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.stock_balances",
+                                "column":  "location_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.stock_balances",
+                                "column":  "ingredient_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.stock_balances",
+                                "column":  "quantity",
+                                "type":  "numeric"
+                            },
+                            {
+                                "table":  "inventory.stock_balances",
+                                "column":  "average_unit_cost",
+                                "type":  "numeric"
+                            },
+                            {
+                                "table":  "inventory.stock_balances",
+                                "column":  "currency_code",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "inventory.stock_balances",
+                                "column":  "version",
+                                "type":  "bigint"
+                            },
+                            {
+                                "table":  "inventory.stock_balances",
+                                "column":  "updated_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "inventory.stock_locations",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.stock_locations",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.stock_locations",
+                                "column":  "branch_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.stock_locations",
+                                "column":  "code",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "inventory.stock_locations",
+                                "column":  "name",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "inventory.stock_locations",
+                                "column":  "location_type",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "inventory.stock_locations",
+                                "column":  "negative_stock_policy",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "inventory.stock_locations",
+                                "column":  "status",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "inventory.stock_locations",
+                                "column":  "version",
+                                "type":  "integer"
+                            },
+                            {
+                                "table":  "inventory.stock_locations",
+                                "column":  "created_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "inventory.stock_locations",
+                                "column":  "updated_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "inventory.stock_movements",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.stock_movements",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.stock_movements",
+                                "column":  "branch_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.stock_movements",
+                                "column":  "location_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.stock_movements",
+                                "column":  "ingredient_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.stock_movements",
+                                "column":  "movement_type",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "inventory.stock_movements",
+                                "column":  "quantity_delta",
+                                "type":  "numeric"
+                            },
+                            {
+                                "table":  "inventory.stock_movements",
+                                "column":  "unit_cost",
+                                "type":  "numeric"
+                            },
+                            {
+                                "table":  "inventory.stock_movements",
+                                "column":  "currency_code",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "inventory.stock_movements",
+                                "column":  "source_type",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "inventory.stock_movements",
+                                "column":  "source_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.stock_movements",
+                                "column":  "source_line_key",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "inventory.stock_movements",
+                                "column":  "idempotency_key",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "inventory.stock_movements",
+                                "column":  "reversal_of",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.stock_movements",
+                                "column":  "reason",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "inventory.stock_movements",
+                                "column":  "actor_user_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.stock_movements",
+                                "column":  "business_date",
+                                "type":  "date"
+                            },
+                            {
+                                "table":  "inventory.stock_movements",
+                                "column":  "occurred_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "inventory.unit_conversions",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.unit_conversions",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.unit_conversions",
+                                "column":  "from_unit_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.unit_conversions",
+                                "column":  "to_unit_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.unit_conversions",
+                                "column":  "factor",
+                                "type":  "numeric"
+                            },
+                            {
+                                "table":  "inventory.unit_conversions",
+                                "column":  "created_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "inventory.units",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.units",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "inventory.units",
+                                "column":  "code",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "inventory.units",
+                                "column":  "name",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "inventory.units",
+                                "column":  "dimension",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "inventory.units",
+                                "column":  "status",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "inventory.units",
+                                "column":  "version",
+                                "type":  "integer"
+                            },
+                            {
+                                "table":  "inventory.units",
+                                "column":  "created_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "inventory.units",
+                                "column":  "updated_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "menu.branch_availability",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.branch_availability",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.branch_availability",
+                                "column":  "branch_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.branch_availability",
+                                "column":  "variant_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.branch_availability",
+                                "column":  "is_available",
+                                "type":  "boolean"
+                            },
+                            {
+                                "table":  "menu.branch_availability",
+                                "column":  "unavailable_reason",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "menu.branch_availability",
+                                "column":  "version",
+                                "type":  "integer"
+                            },
+                            {
+                                "table":  "menu.branch_availability",
+                                "column":  "updated_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "menu.branch_prices",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.branch_prices",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.branch_prices",
+                                "column":  "branch_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.branch_prices",
+                                "column":  "variant_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.branch_prices",
+                                "column":  "currency_code",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "menu.branch_prices",
+                                "column":  "amount_minor",
+                                "type":  "bigint"
+                            },
+                            {
+                                "table":  "menu.branch_prices",
+                                "column":  "effective_from",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "menu.branch_prices",
+                                "column":  "effective_to",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "menu.branch_prices",
+                                "column":  "created_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "menu.categories",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.categories",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.categories",
+                                "column":  "parent_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.categories",
+                                "column":  "name",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "menu.categories",
+                                "column":  "code",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "menu.categories",
+                                "column":  "description",
+                                "type":  "text"
+                            },
+                            {
+                                "table":  "menu.categories",
+                                "column":  "sort_order",
+                                "type":  "integer"
+                            },
+                            {
+                                "table":  "menu.categories",
+                                "column":  "status",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "menu.categories",
+                                "column":  "version",
+                                "type":  "integer"
+                            },
+                            {
+                                "table":  "menu.categories",
+                                "column":  "created_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "menu.categories",
+                                "column":  "updated_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "menu.item_media",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.item_media",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.item_media",
+                                "column":  "item_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.item_media",
+                                "column":  "stored_file_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.item_media",
+                                "column":  "alt_text",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "menu.item_media",
+                                "column":  "sort_order",
+                                "type":  "integer"
+                            },
+                            {
+                                "table":  "menu.item_media",
+                                "column":  "is_primary",
+                                "type":  "boolean"
+                            },
+                            {
+                                "table":  "menu.item_media",
+                                "column":  "created_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "menu.item_modifier_groups",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.item_modifier_groups",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.item_modifier_groups",
+                                "column":  "item_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.item_modifier_groups",
+                                "column":  "group_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.item_modifier_groups",
+                                "column":  "sort_order",
+                                "type":  "integer"
+                            },
+                            {
+                                "table":  "menu.item_variants",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.item_variants",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.item_variants",
+                                "column":  "item_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.item_variants",
+                                "column":  "code",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "menu.item_variants",
+                                "column":  "name",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "menu.item_variants",
+                                "column":  "is_default",
+                                "type":  "boolean"
+                            },
+                            {
+                                "table":  "menu.item_variants",
+                                "column":  "status",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "menu.item_variants",
+                                "column":  "version",
+                                "type":  "integer"
+                            },
+                            {
+                                "table":  "menu.item_variants",
+                                "column":  "created_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "menu.item_variants",
+                                "column":  "updated_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "menu.items",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.items",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.items",
+                                "column":  "category_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.items",
+                                "column":  "code",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "menu.items",
+                                "column":  "name",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "menu.items",
+                                "column":  "description",
+                                "type":  "text"
+                            },
+                            {
+                                "table":  "menu.items",
+                                "column":  "preparation_minutes",
+                                "type":  "integer"
+                            },
+                            {
+                                "table":  "menu.items",
+                                "column":  "track_inventory",
+                                "type":  "boolean"
+                            },
+                            {
+                                "table":  "menu.items",
+                                "column":  "status",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "menu.items",
+                                "column":  "version",
+                                "type":  "integer"
+                            },
+                            {
+                                "table":  "menu.items",
+                                "column":  "created_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "menu.items",
+                                "column":  "updated_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "menu.modifier_groups",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.modifier_groups",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.modifier_groups",
+                                "column":  "name",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "menu.modifier_groups",
+                                "column":  "min_selections",
+                                "type":  "integer"
+                            },
+                            {
+                                "table":  "menu.modifier_groups",
+                                "column":  "max_selections",
+                                "type":  "integer"
+                            },
+                            {
+                                "table":  "menu.modifier_groups",
+                                "column":  "status",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "menu.modifier_groups",
+                                "column":  "version",
+                                "type":  "integer"
+                            },
+                            {
+                                "table":  "menu.modifier_groups",
+                                "column":  "created_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "menu.modifier_groups",
+                                "column":  "updated_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "menu.modifier_options",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.modifier_options",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.modifier_options",
+                                "column":  "group_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "menu.modifier_options",
+                                "column":  "name",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "menu.modifier_options",
+                                "column":  "price_delta_minor",
+                                "type":  "bigint"
+                            },
+                            {
+                                "table":  "menu.modifier_options",
+                                "column":  "currency_code",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "menu.modifier_options",
+                                "column":  "status",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "menu.modifier_options",
+                                "column":  "version",
+                                "type":  "integer"
+                            },
+                            {
+                                "table":  "menu.modifier_options",
+                                "column":  "created_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "menu.modifier_options",
+                                "column":  "updated_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "recipes.modifier_ingredients",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "recipes.modifier_ingredients",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "recipes.modifier_ingredients",
+                                "column":  "modifier_option_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "recipes.modifier_ingredients",
+                                "column":  "ingredient_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "recipes.modifier_ingredients",
+                                "column":  "base_quantity",
+                                "type":  "numeric"
+                            },
+                            {
+                                "table":  "recipes.recipe_ingredients",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "recipes.recipe_ingredients",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "recipes.recipe_ingredients",
+                                "column":  "recipe_version_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "recipes.recipe_ingredients",
+                                "column":  "ingredient_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "recipes.recipe_ingredients",
+                                "column":  "unit_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "recipes.recipe_ingredients",
+                                "column":  "quantity",
+                                "type":  "numeric"
+                            },
+                            {
+                                "table":  "recipes.recipe_ingredients",
+                                "column":  "base_quantity",
+                                "type":  "numeric"
+                            },
+                            {
+                                "table":  "recipes.recipe_ingredients",
+                                "column":  "wastage_percent",
+                                "type":  "numeric"
+                            },
+                            {
+                                "table":  "recipes.recipe_versions",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "recipes.recipe_versions",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "recipes.recipe_versions",
+                                "column":  "recipe_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "recipes.recipe_versions",
+                                "column":  "version_number",
+                                "type":  "integer"
+                            },
+                            {
+                                "table":  "recipes.recipe_versions",
+                                "column":  "yield_quantity",
+                                "type":  "numeric"
+                            },
+                            {
+                                "table":  "recipes.recipe_versions",
+                                "column":  "instructions",
+                                "type":  "text"
+                            },
+                            {
+                                "table":  "recipes.recipe_versions",
+                                "column":  "status",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "recipes.recipe_versions",
+                                "column":  "published_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "recipes.recipe_versions",
+                                "column":  "created_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "recipes.recipes",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "recipes.recipes",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "recipes.recipes",
+                                "column":  "variant_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "recipes.recipes",
+                                "column":  "name",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "recipes.recipes",
+                                "column":  "status",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "recipes.recipes",
+                                "column":  "version",
+                                "type":  "integer"
+                            },
+                            {
+                                "table":  "recipes.recipes",
+                                "column":  "created_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "recipes.recipes",
+                                "column":  "updated_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "suppliers.addresses",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "suppliers.addresses",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "suppliers.addresses",
+                                "column":  "supplier_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "suppliers.addresses",
+                                "column":  "address_type",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "suppliers.addresses",
+                                "column":  "address_line",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "suppliers.addresses",
+                                "column":  "city",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "suppliers.addresses",
+                                "column":  "postal_code",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "suppliers.addresses",
+                                "column":  "country_code",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "suppliers.addresses",
+                                "column":  "version",
+                                "type":  "integer"
+                            },
+                            {
+                                "table":  "suppliers.branch_assignments",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "suppliers.branch_assignments",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "suppliers.branch_assignments",
+                                "column":  "supplier_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "suppliers.branch_assignments",
+                                "column":  "branch_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "suppliers.branch_assignments",
+                                "column":  "status",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "suppliers.contacts",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "suppliers.contacts",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "suppliers.contacts",
+                                "column":  "supplier_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "suppliers.contacts",
+                                "column":  "name",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "suppliers.contacts",
+                                "column":  "designation",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "suppliers.contacts",
+                                "column":  "email",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "suppliers.contacts",
+                                "column":  "phone",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "suppliers.contacts",
+                                "column":  "is_primary",
+                                "type":  "boolean"
+                            },
+                            {
+                                "table":  "suppliers.contacts",
+                                "column":  "version",
+                                "type":  "integer"
+                            },
+                            {
+                                "table":  "suppliers.documents",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "suppliers.documents",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "suppliers.documents",
+                                "column":  "supplier_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "suppliers.documents",
+                                "column":  "stored_file_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "suppliers.documents",
+                                "column":  "document_type",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "suppliers.documents",
+                                "column":  "expiry_date",
+                                "type":  "date"
+                            },
+                            {
+                                "table":  "suppliers.documents",
+                                "column":  "created_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "suppliers.ingredients",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "suppliers.ingredients",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "suppliers.ingredients",
+                                "column":  "supplier_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "suppliers.ingredients",
+                                "column":  "ingredient_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "suppliers.ingredients",
+                                "column":  "purchase_unit_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "suppliers.ingredients",
+                                "column":  "supplier_item_code",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "suppliers.ingredients",
+                                "column":  "lead_time_days",
+                                "type":  "integer"
+                            },
+                            {
+                                "table":  "suppliers.ingredients",
+                                "column":  "minimum_order_quantity",
+                                "type":  "numeric"
+                            },
+                            {
+                                "table":  "suppliers.ingredients",
+                                "column":  "status",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "suppliers.ingredients",
+                                "column":  "version",
+                                "type":  "integer"
+                            },
+                            {
+                                "table":  "suppliers.price_history",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "suppliers.price_history",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "suppliers.price_history",
+                                "column":  "supplier_ingredient_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "suppliers.price_history",
+                                "column":  "currency_code",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "suppliers.price_history",
+                                "column":  "unit_price",
+                                "type":  "numeric"
+                            },
+                            {
+                                "table":  "suppliers.price_history",
+                                "column":  "effective_from",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "suppliers.price_history",
+                                "column":  "effective_to",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "suppliers.price_history",
+                                "column":  "created_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "suppliers.suppliers",
+                                "column":  "id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "suppliers.suppliers",
+                                "column":  "company_id",
+                                "type":  "uuid"
+                            },
+                            {
+                                "table":  "suppliers.suppliers",
+                                "column":  "code",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "suppliers.suppliers",
+                                "column":  "name",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "suppliers.suppliers",
+                                "column":  "legal_name",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "suppliers.suppliers",
+                                "column":  "tax_registration_number",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "suppliers.suppliers",
+                                "column":  "email",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "suppliers.suppliers",
+                                "column":  "phone",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "suppliers.suppliers",
+                                "column":  "payment_terms_days",
+                                "type":  "integer"
+                            },
+                            {
+                                "table":  "suppliers.suppliers",
+                                "column":  "status",
+                                "type":  "character varying"
+                            },
+                            {
+                                "table":  "suppliers.suppliers",
+                                "column":  "version",
+                                "type":  "integer"
+                            },
+                            {
+                                "table":  "suppliers.suppliers",
+                                "column":  "created_at",
+                                "type":  "timestamp with time zone"
+                            },
+                            {
+                                "table":  "suppliers.suppliers",
+                                "column":  "updated_at",
+                                "type":  "timestamp with time zone"
+                            }
+                        ]
+}

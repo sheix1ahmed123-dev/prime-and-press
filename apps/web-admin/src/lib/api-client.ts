@@ -82,7 +82,7 @@ export async function apiRequest<T>(
         ...options,
         headers,
         signal: controller.signal,
-        credentials: "omit",
+        credentials: options.credentials ?? "omit",
         cache: "no-store",
         redirect: "error",
       }

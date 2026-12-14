@@ -4,7 +4,20 @@ import { logger } from "./config/logger.js";
 import { closeDatabase } from "./config/database.js";
 import { closeRedis } from "./config/redis.js";
 
-const app = createApp();
+import { createAuthResources } from "./config/auth.js";
+import { createStaffRoutes } from "./routes/staff.js";
+
+// Development integration only.
+// Production activation requires security release approval.
+const authResources = env.NODE_ENV === "development"
+  ? createAuthResources()
+  : undefined;
+
+const app = createApp(
+  authResources
+    ? createStaffRoutes(authResources)
+    : undefined
+);
 
 const server = app.listen(
   env.PORT,
@@ -53,6 +66,7 @@ function shutdown(signal: string) {
     try {
       closeRedis();
       await closeDatabase();
+      await authResources?.close();
     } catch {
       logger.error("Dependency shutdown failed");
       process.exit(1);

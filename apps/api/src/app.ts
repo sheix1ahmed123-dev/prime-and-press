@@ -15,7 +15,7 @@ import {
 import { healthRouter } from "./routes/health.js";
 import { readinessRouter } from "./routes/readiness.js";
 
-export function createApp() {
+export function createApp(staffRouter?: express.Router) {
   const app = express();
 
   app.disable("x-powered-by");
@@ -80,6 +80,10 @@ export function createApp() {
 
   app.use("/api/v1/health", healthRouter);
   app.use("/api/v1/ready", readinessRouter);
+
+  if (staffRouter) {
+    app.use("/api/v1/staff", staffRouter);
+  }
 
   app.use(notFound);
   app.use(errorHandler);

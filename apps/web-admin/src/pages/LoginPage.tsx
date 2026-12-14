@@ -4,6 +4,8 @@ import {
 } from "react";
 
 import { Eye, EyeOff } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { authService } from "../services/auth-service";
 
 import { Brand } from "../components/Brand";
 
@@ -17,13 +19,36 @@ export function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
 
   const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+  const navigate = useNavigate();
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    setMessage(
-      "Authentication is not available yet. Please check back after setup."
-    );
+    if (busy) return;
+
+    const form = event.currentTarget;
+    const values = new FormData(form);
+
+    setBusy(true);
+    setMessage("");
+
+    try {
+      await authService.login(
+        String(values.get("email") ?? ""),
+        String(values.get("password") ?? ""),
+        String(values.get("mfaCode") ?? "")
+      );
+
+      form.reset();
+      navigate("/dashboard", { replace: true });
+    } catch {
+      setMessage(
+        "Sign in failed. Check your credentials and authenticator code, or try again later."
+      );
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -89,6 +114,17 @@ export function LoginPage() {
               </button>
             </div>
 
+            <Input
+              label="Authenticator code"
+              name="mfaCode"
+              type="text"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              placeholder="Enter six-digit code"
+              pattern="[0-9]{6}"
+              maxLength={6}
+            />
+
             {message && (
               <p
                 role="status"
@@ -98,8 +134,8 @@ export function LoginPage() {
               </p>
             )}
 
-            <Button type="submit" fullWidth>
-              Sign in
+            <Button type="submit" fullWidth disabled={busy}>
+              {busy ? "Signing in..." : "Sign in"}
             </Button>
           </form>
 
