@@ -2088,3 +2088,138 @@ All 30 modules retained.
 Next development batch:
 Phase 7 - HR, Payroll, Attendance, Employee Self-Service,
 Training and Compliance.
+
+## Phase 7 - HR and workforce combined schema design
+
+Step 7.1: combined specification APPROVED.
+
+Modules:
+17 - HR and Payroll.
+18 - Attendance and Shift Management.
+19 - Employee Self-Service.
+20 - Training and Compliance.
+
+Logical schema proposed:
+HR: 7 tables.
+Payroll: 11 tables.
+Workforce: 11 tables.
+Employee portal: 4 tables.
+Training: 9 tables.
+
+Total: 42 proposed tables.
+Business and security rules: 89.
+Planned consolidated verification scenarios: 20.
+
+Existing Migration 034 checksum: PASS.
+Existing Git checkpoint: 6e77a82.
+
+Logical design approval: PENDING.
+Physical schema: PENDING.
+Migration 035: NOT APPLIED.
+Database modifications: NONE.
+
+Payroll posting: DISABLED.
+Salary disbursement: DISABLED.
+Biometric integration: NOT VERIFIED.
+Statutory payroll compliance: NOT VERIFIED.
+
+Phase 7 progress: 1/5.
+All 30 modules retained.
+
+## Phase 7 - Physical schema candidate
+
+Logical schema: APPROVED.
+Physical candidate: 50 tables.
+Structural rollback rehearsal: PASS.
+Restricted table access: PASS.
+Existing migration baseline: 34.
+Physical SQL SHA256: 22A1F4C639818A022308C807C62369B44E8A5431916A079616B7157A826FC500.
+
+Physical integrity review: PENDING.
+Behavioral and concurrency verification: PENDING.
+Permanent migration 035: NOT APPLIED.
+
+Payroll posting: DISABLED.
+Salary disbursement: DISABLED.
+Employee self-service access: DISABLED.
+Biometric integration: NOT VERIFIED.
+
+Phase 7 formal progress: 1/5.
+
+## Phase 7 - Refined migration candidate
+
+50 physical tables retained.
+12 separate RBAC permission definitions.
+Refined structural rollback rehearsal: PASS.
+Previous migration files: UNCHANGED.
+Backend build and targeted calculation/policy tests: PASS.
+Refined candidate SHA256: 848C8679017C2806FC85D695327C26AA1E04781ACBE921E1BC7D9AB921E2B156.
+
+Exact monetary calculation foundation: CREATED.
+Overtime calculation foundation: CREATED.
+Attendance and leave calculation foundation: CREATED.
+Employee ownership policy helper: CREATED.
+Restricted API route: CREATED, NOT MOUNTED.
+Operational database-backed APIs: PENDING.
+
+All 50 tables retain restricted write gates.
+Runtime table access: DENIED.
+Automatic role assignments: NONE.
+
+Permanent Migration 035: NOT APPLIED.
+Final physical schema approval: PENDING.
+Behavioral database and concurrency tests: PENDING.
+External device and finance relationship review: PENDING.
+Payroll posting and salary disbursement: DISABLED.
+
+Phase 7 formal progress: 1/5.
+
+## Phase 7 - Restricted implementation
+
+Migration 035: APPLIED.
+Migration SHA256: 0CF044F10095133B54ED54CF271E1ACEB4E9A7715F8DDD3CB4E6A2254A2ECD4F
+Physical tables: 50.
+Administrative read resources: 15.
+Employee self-profile endpoint: IMPLEMENTED.
+Combined workforce frontend: IMPLEMENTED.
+
+Backend and frontend builds: PASS.
+Frontend lint: PASS.
+Targeted tests: 35/35 PASS.
+Unauthenticated routes: 5/5 PASS.
+Database security checks: PASS.
+Previous migrations: UNCHANGED.
+
+Operational workflows: DISABLED.
+Authenticated integration verification: PENDING.
+Git checkpoint: PENDING.
+
+Formal Phase 7 progress: 2/5.
+
+## Phase 7 - Restricted foundation checkpoint
+
+- Modules: 17, 18, 19, 20.
+- Migration 035: APPLIED.
+- Registered migrations: 35.
+- Physical tables: 50.
+- Runtime projections: 15/15 PASS.
+- Database security checks: PASS.
+- Write protection: 50/50 PRESENT.
+- Unauthenticated HTTP checks: 5/5 PASS.
+- Targeted calculation and policy tests: 35/35 PASS.
+- Backend build: PASS.
+- Frontend build and lint: PASS.
+- PostgreSQL and Redis: UP.
+- Frontend availability: HTTP 200.
+- Database backup: PASS.
+- Backup restore: NOT VERIFIED.
+- Authenticated ownership enforcement: NOT FULLY VERIFIED.
+- Operational payroll and workforce writes: DISABLED.
+- External integrations: NOT VERIFIED.
+- Production release: NOT APPROVED.
+
+Restricted foundation steps: 5/5 implemented.
+Formal completion: 2/5.
+Remaining integration and operational release gates retained.
+
+Next: Phase 8 combined development.

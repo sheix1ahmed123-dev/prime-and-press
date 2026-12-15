@@ -1,3 +1,4 @@
+import WorkforceWorkspace from "./pages/WorkforceWorkspace";
 import SupplyChainWorkspace from "./pages/SupplyChainWorkspace";
 import FinanceWorkspace from "./pages/FinanceWorkspace";
 import { SellingWorkspace } from "./pages/SellingWorkspace";
@@ -19,6 +20,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/supply-chain" element={<SupplyChainWorkspace />} />
+        <Route path="/workforce" element={<WorkforceWorkspace />} />
         <Route path="/finance" element={<FinanceWorkspace />} />
         <Route path="/selling" element={<SellingWorkspace />} />
         <Route path="/activate" element={<ActivationPage />} />

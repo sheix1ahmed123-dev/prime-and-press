@@ -1,0 +1,14 @@
+{
+    "phase":  7,
+    "proposedMigration":  "035",
+    "tables":  50,
+    "sha256":  "22A1F4C639818A022308C807C62369B44E8A5431916A079616B7157A826FC500",
+    "structuralRehearsal":  "PASS",
+    "restrictedTableAccess":  "PASS",
+    "rollback":  "PASS",
+    "permanentMigration":  "PENDING",
+    "behavioralVerification":  "PENDING",
+    "physicalReview":  "PENDING",
+    "payrollPostingEnabled":  false,
+    "salaryDisbursementEnabled":  false
+}

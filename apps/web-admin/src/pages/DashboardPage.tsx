@@ -267,6 +267,29 @@ export function DashboardPage() {
   </button>
 </section>
 
+<section style={{
+    padding: "20px",
+    border: "1px solid #e2e2e2",
+    borderRadius: "10px",
+    background: "#fff",
+    marginBottom: "20px"
+}}>
+    <h2 style={{ fontSize: "18px", fontWeight: 600 }}>
+        HR & Workforce
+    </h2>
+    <p style={{ color: "#666", margin: "8px 0" }}>
+        Employees, payroll, attendance, self-service and training.
+    </p>
+    <a href="/workforce" style={{
+        display: "inline-block",
+        padding: "10px 16px",
+        borderRadius: "7px",
+        background: "#363636",
+        color: "#fff"
+    }}>
+        Open workforce workspace
+    </a>
+</section>
 <ManagementPanel />
         <SettingsPanel />
         <InvitationPanel />

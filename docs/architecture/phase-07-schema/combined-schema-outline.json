@@ -1,0 +1,288 @@
+{
+  "phase": 7,
+  "proposedMigration": "035",
+  "modules": [17,18,19,20],
+  "status": "LOGICAL_SCHEMA_PROPOSED",
+  "payrollPostingEnabled": false,
+  "salaryDisbursementEnabled": false,
+  "biometricIntegrationVerified": false,
+  "schemas": {
+    "hr": {
+      "module": 17,
+      "tables": [
+        {
+          "name": "departments",
+          "scope": "COMPANY",
+          "fields": "id,company_id,parent_id,code,name,status,version",
+          "rules": "Unique company code; prevent hierarchy cycles"
+        },
+        {
+          "name": "designations",
+          "scope": "COMPANY",
+          "fields": "id,company_id,department_id,code,name,status,version",
+          "rules": "Department must belong to same company"
+        },
+        {
+          "name": "employees",
+          "scope": "COMPANY",
+          "fields": "id,company_id,user_id,employee_number,display_name,employment_status,hire_date,termination_date,version",
+          "rules": "Unique employee number and user mapping; no automatic login privileges"
+        },
+        {
+          "name": "employee_assignments",
+          "scope": "BRANCH",
+          "fields": "id,company_id,branch_id,employee_id,department_id,designation_id,manager_employee_id,effective_from,effective_to,status,version",
+          "rules": "Effective-dated assignment; prevent invalid manager hierarchy"
+        },
+        {
+          "name": "employment_contracts",
+          "scope": "EMPLOYEE",
+          "fields": "id,company_id,employee_id,contract_number,employment_type,start_date,end_date,stored_file_id,status,version",
+          "rules": "Private document; immutable approved contract"
+        },
+        {
+          "name": "employee_documents",
+          "scope": "EMPLOYEE",
+          "fields": "id,company_id,employee_id,document_type,stored_file_id,issued_on,expires_on,verification_status,version",
+          "rules": "Private storage; authorized document access only"
+        },
+        {
+          "name": "employee_status_history",
+          "scope": "EMPLOYEE",
+          "fields": "id,company_id,employee_id,previous_status,new_status,effective_at,actor_user_id,reason,created_at",
+          "rules": "Append-only employment history"
+        }
+      ]
+    },
+    "payroll": {
+      "module": 17,
+      "tables": [
+        {
+          "name": "salary_structures",
+          "scope": "EMPLOYEE",
+          "fields": "id,company_id,employee_id,currency_code,base_salary_minor,pay_frequency,effective_from,effective_to,status,approval_request_id,version",
+          "rules": "No overlapping approved salary periods; restricted compensation access"
+        },
+        {
+          "name": "salary_components",
+          "scope": "COMPANY",
+          "fields": "id,company_id,code,name,component_type,calculation_type,tax_treatment,status,version",
+          "rules": "Explicit earning or deduction; no invented statutory rates"
+        },
+        {
+          "name": "employee_salary_components",
+          "scope": "EMPLOYEE",
+          "fields": "id,company_id,employee_id,salary_structure_id,component_id,fixed_minor,rate,effective_from,effective_to,version",
+          "rules": "Exact amounts or rates; prevent duplicate effective components"
+        },
+        {
+          "name": "payroll_periods",
+          "scope": "COMPANY",
+          "fields": "id,company_id,code,start_date,end_date,payment_date,status,version",
+          "rules": "No overlapping payroll periods within payroll calendar"
+        },
+        {
+          "name": "payroll_runs",
+          "scope": "BRANCH",
+          "fields": "id,company_id,branch_id,period_id,currency_code,status,approval_request_id,created_by,idempotency_key,version",
+          "rules": "Prevent duplicate active runs; approved snapshots immutable"
+        },
+        {
+          "name": "payroll_run_employees",
+          "scope": "BRANCH_EMPLOYEE",
+          "fields": "id,company_id,branch_id,run_id,employee_id,salary_structure_id,base_minor,gross_minor,deduction_minor,net_minor,status,version",
+          "rules": "One employee per regular payroll period; exact monetary totals"
+        },
+        {
+          "name": "payroll_run_lines",
+          "scope": "BRANCH_EMPLOYEE",
+          "fields": "id,company_id,branch_id,run_employee_id,employee_id,component_id,component_type,quantity,rate,amount_minor,source_type,source_id",
+          "rules": "Immutable calculation evidence after approval"
+        },
+        {
+          "name": "payroll_adjustments",
+          "scope": "EMPLOYEE",
+          "fields": "id,company_id,employee_id,period_id,component_id,amount_minor,reason,status,approval_request_id,version",
+          "rules": "Authorized adjustments only; no direct approved payroll edits"
+        },
+        {
+          "name": "payslips",
+          "scope": "BRANCH_EMPLOYEE",
+          "fields": "id,company_id,branch_id,employee_id,run_employee_id,payslip_number,stored_file_id,published_at,status,version",
+          "rules": "Private employee-owned documents; publication requires verified approval"
+        },
+        {
+          "name": "salary_disbursements",
+          "scope": "BRANCH_EMPLOYEE",
+          "fields": "id,company_id,branch_id,employee_id,run_employee_id,currency_code,amount_minor,provider_reference,status,idempotency_key,version",
+          "rules": "External payment confirmation required; execution disabled"
+        },
+        {
+          "name": "payroll_posting_events",
+          "scope": "BRANCH",
+          "fields": "id,company_id,branch_id,run_id,source_event_id,journal_entry_id,payload_digest,status,created_at",
+          "rules": "Exactly-once finance posting; execution disabled"
+        }
+      ]
+    },
+    "workforce": {
+      "module": 18,
+      "tables": [
+        {
+          "name": "shift_templates",
+          "scope": "BRANCH",
+          "fields": "id,company_id,branch_id,code,name,start_local_time,end_local_time,end_day_offset,break_minutes,status,version",
+          "rules": "Explicit overnight shift support"
+        },
+        {
+          "name": "shift_assignments",
+          "scope": "BRANCH_EMPLOYEE",
+          "fields": "id,company_id,branch_id,employee_id,template_id,business_date,starts_at,ends_at,status,version",
+          "rules": "Prevent overlapping active employee shifts"
+        },
+        {
+          "name": "attendance_events",
+          "scope": "BRANCH_EMPLOYEE",
+          "fields": "id,company_id,branch_id,employee_id,shift_assignment_id,event_type,occurred_at,received_at,source_type,device_id,idempotency_key",
+          "rules": "Immutable clock events; duplicate source event prevention"
+        },
+        {
+          "name": "attendance_records",
+          "scope": "BRANCH_EMPLOYEE",
+          "fields": "id,company_id,branch_id,employee_id,shift_assignment_id,clock_in_at,clock_out_at,worked_minutes,break_minutes,status,version",
+          "rules": "Derived attendance; no negative duration"
+        },
+        {
+          "name": "attendance_breaks",
+          "scope": "BRANCH_EMPLOYEE",
+          "fields": "id,company_id,branch_id,employee_id,attendance_record_id,starts_at,ends_at,status,version",
+          "rules": "Break must fall inside attendance interval; no overlap"
+        },
+        {
+          "name": "attendance_corrections",
+          "scope": "BRANCH_EMPLOYEE",
+          "fields": "id,company_id,branch_id,employee_id,attendance_record_id,requested_by,proposed_clock_in,proposed_clock_out,reason,status,approval_request_id,version",
+          "rules": "Preserve original events; approval-bound correction"
+        },
+        {
+          "name": "overtime_requests",
+          "scope": "BRANCH_EMPLOYEE",
+          "fields": "id,company_id,branch_id,employee_id,attendance_record_id,requested_minutes,approved_minutes,status,approval_request_id,version",
+          "rules": "Approved overtime cannot exceed eligible verified duration"
+        },
+        {
+          "name": "leave_types",
+          "scope": "COMPANY",
+          "fields": "id,company_id,code,name,is_paid,annual_entitlement_minutes,status,version",
+          "rules": "Configurable leave policy; no hardcoded statutory entitlement"
+        },
+        {
+          "name": "leave_requests",
+          "scope": "EMPLOYEE",
+          "fields": "id,company_id,employee_id,leave_type_id,starts_at,ends_at,requested_minutes,reason,status,approval_request_id,version",
+          "rules": "No overlapping approved leave; no self approval"
+        },
+        {
+          "name": "leave_ledger",
+          "scope": "EMPLOYEE",
+          "fields": "id,company_id,employee_id,leave_type_id,quantity_delta_minutes,source_type,source_id,idempotency_key,occurred_at",
+          "rules": "Append-only leave balance ledger"
+        },
+        {
+          "name": "attendance_devices",
+          "scope": "BRANCH",
+          "fields": "id,company_id,branch_id,registered_device_id,provider_code,external_device_reference,status,version",
+          "rules": "No raw biometric templates or provider secrets"
+        }
+      ]
+    },
+    "employee_portal": {
+      "module": 19,
+      "tables": [
+        {
+          "name": "employee_requests",
+          "scope": "EMPLOYEE",
+          "fields": "id,company_id,employee_id,request_type,subject,status,submitted_at,resolved_at,version",
+          "rules": "Employee-owned requests; authorized resolution"
+        },
+        {
+          "name": "profile_change_requests",
+          "scope": "EMPLOYEE",
+          "fields": "id,company_id,employee_id,field_code,proposed_value,status,approval_request_id,version",
+          "rules": "Allowlisted profile fields; no role or salary changes"
+        },
+        {
+          "name": "employee_request_history",
+          "scope": "EMPLOYEE",
+          "fields": "id,company_id,employee_id,request_id,actor_user_id,previous_status,new_status,occurred_at",
+          "rules": "Append-only request history"
+        },
+        {
+          "name": "document_acknowledgements",
+          "scope": "EMPLOYEE",
+          "fields": "id,company_id,employee_id,stored_file_id,document_version,acknowledged_at",
+          "rules": "Acknowledgement bound to exact document version"
+        }
+      ]
+    },
+    "training": {
+      "module": 20,
+      "tables": [
+        {
+          "name": "courses",
+          "scope": "COMPANY",
+          "fields": "id,company_id,code,title,description,status,version",
+          "rules": "Unique company course code"
+        },
+        {
+          "name": "course_versions",
+          "scope": "COMPANY",
+          "fields": "id,company_id,course_id,version_number,passing_score,validity_days,status,published_at",
+          "rules": "Published content immutable"
+        },
+        {
+          "name": "course_materials",
+          "scope": "COMPANY",
+          "fields": "id,company_id,course_version_id,stored_file_id,title,sequence_number,status",
+          "rules": "Authorized private material access"
+        },
+        {
+          "name": "training_assignments",
+          "scope": "EMPLOYEE",
+          "fields": "id,company_id,employee_id,course_version_id,assigned_by,due_at,status,version",
+          "rules": "Assignment tied to exact published course version"
+        },
+        {
+          "name": "assessment_attempts",
+          "scope": "EMPLOYEE",
+          "fields": "id,company_id,employee_id,assignment_id,attempt_number,started_at,submitted_at,score,status,version",
+          "rules": "Bounded score; unique attempt sequence"
+        },
+        {
+          "name": "training_completions",
+          "scope": "EMPLOYEE",
+          "fields": "id,company_id,employee_id,assignment_id,assessment_attempt_id,completed_at,result",
+          "rules": "Verified passing evidence; append-only completion"
+        },
+        {
+          "name": "certifications",
+          "scope": "EMPLOYEE",
+          "fields": "id,company_id,employee_id,completion_id,certificate_number,issued_at,expires_at,stored_file_id,status,version",
+          "rules": "Certificate ownership and expiry validation"
+        },
+        {
+          "name": "compliance_requirements",
+          "scope": "COMPANY",
+          "fields": "id,company_id,designation_id,course_id,code,renewal_days,is_mandatory,status,version",
+          "rules": "Configurable requirements; no unsupported legal claims"
+        },
+        {
+          "name": "employee_compliance_records",
+          "scope": "EMPLOYEE",
+          "fields": "id,company_id,employee_id,requirement_id,certification_id,evaluated_at,expires_at,status,version",
+          "rules": "Derived evidence; unknown is not compliant"
+        }
+      ]
+    }
+  }
+}

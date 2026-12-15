@@ -1,0 +1,21 @@
+{
+    "phase":  7,
+    "migration":  "035",
+    "tables":  50,
+    "permissionDefinitions":  12,
+    "originalCandidateSha256":  "22A1F4C639818A022308C807C62369B44E8A5431916A079616B7157A826FC500",
+    "refinedCandidateSha256":  "848C8679017C2806FC85D695327C26AA1E04781ACBE921E1BC7D9AB921E2B156",
+    "previousMigrationFilesUnchanged":  true,
+    "structuralRehearsal":  "PASS",
+    "targetedBackendTests":  "PASS",
+    "backendBuild":  "PASS",
+    "permanentMigration":  "NOT_APPLIED",
+    "schemaApproval":  "PENDING",
+    "runtimeTableAccess":  "DENIED",
+    "runtimeWrites":  "DISABLED",
+    "automaticRoleAssignments":  0,
+    "behavioralDatabaseVerification":  "PENDING",
+    "concurrencyVerification":  "PENDING",
+    "payrollPosting":  "DISABLED",
+    "salaryDisbursement":  "DISABLED"
+}
