@@ -10,3 +10,5 @@
 # Preserve registered migration checksums byte-for-byte.
 apps/api/migrations/*.sql -text !eol
 docs/architecture/schema-drafts/*.sql -text !eol
+
+docs/architecture/module-01-migration-manifest.json -text !eol
