@@ -2435,3 +2435,143 @@ Outstanding operational work is documented in:
 docs/architecture/phase-09-schema/phase-09-completion-report.md
 
 Next development phase: Phase 10.
+
+## Phase 10 - Control Modules Specification Checkpoint
+
+Date: 15 December 2026
+
+Modules:
+- 22: Feedback and Reviews
+- 26: Quality, Hygiene and Safety
+- 27: Asset and Maintenance
+
+Combined specification approved and documented.
+Database compatibility inspection completed.
+Logical and physical schema approval pending.
+Migration 040 not created or applied.
+
+Phase 10 progress: 1/5 (20%).
+Next step: 10.2 Combined Database Schema.
+
+## Phase 10 - Step 10.2 Completion Checkpoint
+
+Migration 040 applied and registered.
+Restricted database foundation verified.
+
+- Schemas: 3
+- Tables: 33
+- Constraints: 783
+- Foreign keys: 149
+- Indexes: 181
+- Permissions: 21
+- Insert and truncate protection checks: 66/66
+- Selected constraint behavior checks: 6/6
+- Existing data preserved.
+- Operational writes disabled.
+- Runtime access denied.
+- Backup restoration and full operational verification pending.
+
+Phase 10 progress: 2/5 (40%).
+Next step: 10.3 Combined Backend.
+
+## Phase 10 - Restricted Backend Preparation
+
+- 24 restricted read resources implemented.
+- 12 existing read permissions integrated.
+- Existing staff authentication and RBAC reused.
+- Explicit company and branch scope enforcement.
+- Restricted field projections and bounded pagination.
+- Migration 041 prepared but not applied.
+- Automatic role assignments disabled.
+- TypeScript and targeted backend tests passed.
+- Authenticated API verification pending.
+- Operational writes remain disabled.
+
+Phase 10 progress: 2/5 (40%).
+Current step: 10.3 Combined Backend.
+Next batch: Migration 041 application and API verification.
+
+## Phase 10 - Restricted Runtime Access Checkpoint
+
+- Migration 041 applied and registered.
+- 24 runtime read projections verified.
+- Exact column-level privileges verified.
+- All 33 tables checked for unauthorized table-level privileges.
+- Sensitive column and restricted table access denied.
+- Runtime insert, update and delete denied.
+- 66 operational protection gates preserved.
+- Ten immutable history triggers preserved.
+- Existing database records and permissions preserved.
+- Existing role permissions unchanged.
+- API health HTTP 200.
+- 24 unauthenticated endpoints returned HTTP 401.
+- Backup created and readable; restoration not verified.
+- Role provisioning and authenticated API verification pending.
+- Operational writes remain disabled.
+
+Phase 10 progress: 2/5 (40%).
+Current step: 10.3 Combined Backend.
+
+## Phase 10 - Restricted Role Provisioning Checkpoint
+
+- Migration 042 applied and registered.
+- Twelve restricted read permissions provisioned for active STAFF SUPER_ADMIN roles.
+- Existing roles and role grants preserved.
+- Existing permission catalog unchanged.
+- No new controlled write permissions assigned.
+- No new permissions assigned to other roles.
+- All 66 operational protection gates preserved.
+- Authenticated permission denial verified: 24/24 HTTP 403 before provisioning.
+- Backup created and readable; restoration not verified.
+- Authorized API verification pending.
+- Operational writes remain disabled.
+
+Phase 10 progress: 2/5 (40%).
+Current step: 10.3 Combined Backend.
+
+## Phase 10 - Combined Frontend Implementation Checkpoint
+
+- Migration 042 registry and checksum verified.
+- Twelve active restricted SUPER_ADMIN read permissions verified.
+- Restricted backend verification complete.
+- Authorized endpoints: 24/24 HTTP 200.
+- Negative API checks: 6/6.
+- Step 10.3 restricted backend complete.
+- Control Modules Workspace implemented.
+- Modules 22, 26 and 27 integrated.
+- Twenty-four restricted frontend resources configured.
+- Dashboard navigation and route integrated.
+- White and light-grey responsive styling implemented.
+- Branch selection, pagination, loading, empty and error states implemented.
+- Frontend typecheck, targeted lint and build passed.
+- Browser verification pending.
+- Populated-data and responsive visual verification pending.
+- Operational writes remain disabled.
+
+Phase 10 progress: 3/5 (60%).
+Current step: 10.4 Combined Frontend.
+
+## Phase 10 - Final Restricted Foundation Checkpoint
+
+Status: RESTRICTED FOUNDATION COMPLETE.
+
+- Modules 22, 26 and 27 implemented.
+- Migrations 040, 041 and 042 applied and verified.
+- Migration registry count: 42.
+- Thirty-three database tables.
+- Twenty-one permissions.
+- Twelve restricted read permissions.
+- Sixty-six operational write and truncate protection gates.
+- Ten immutable history triggers.
+- Targeted backend tests: 116/116.
+- Authorized API endpoints: 24/24.
+- Negative API checks: 6/6.
+- Frontend resource rendering: 24/24.
+- Frontend typecheck, targeted lint and final build passed.
+- Browser title correction implemented.
+- Operational writes remain disabled.
+- Full operational readiness and outstanding verification remain pending.
+
+Phase 10 restricted foundation progress: 5/5 (100%).
+
+Next phase: Phase 11 - External Integrations.

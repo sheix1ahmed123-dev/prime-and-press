@@ -335,6 +335,29 @@ export function DashboardPage() {
     Open Enterprise Operations
   </button>
 </section>
+<section style={{
+  background: "#fff",
+  border: "1px solid #dedede",
+  borderRadius: "10px",
+  padding: "20px",
+  marginBottom: "20px"
+}}>
+  <h2 style={{ fontWeight: 600 }}>Control Modules</h2>
+  <p style={{ color: "#666", margin: "8px 0 16px" }}>
+    Feedback and reviews, quality assurance, hygiene,
+    safety, asset management and maintenance.
+  </p>
+  <a href="/control-modules" style={{
+    display: "inline-block",
+    background: "#363636",
+    color: "#fff",
+    borderRadius: "7px",
+    padding: "10px 16px",
+    textDecoration: "none"
+  }}>
+    Open Control Modules
+  </a>
+</section>
 <ManagementPanel />
         <SettingsPanel />
         <InvitationPanel />

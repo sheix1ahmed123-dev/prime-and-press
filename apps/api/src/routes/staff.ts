@@ -1,3 +1,4 @@
+import { createControlModulesRoutes } from "./control-modules.js";
 import { createEnterpriseOperationsRoutes } from "./enterprise-operations.js";
 import { createCustomerChannelsRoutes } from "./customer-channels.js";
 import { createWorkforceRoutes } from "./workforce.js";
@@ -196,6 +197,7 @@ export function createStaffRoutes(
 
   router.use("/customer-channels", createCustomerChannelsRoutes(database, resources.signingKey, accessToken));
   router.use("/enterprise-operations", createEnterpriseOperationsRoutes(database, resources.signingKey, accessToken));
+  router.use("/control-modules", createControlModulesRoutes(database, resources.signingKey, accessToken));
   router.use("/workforce", createWorkforceRoutes(database, resources.signingKey, accessToken));
     router.use("/supply-chain", createSupplyChainRoutes(database, resources.signingKey, accessToken));
 

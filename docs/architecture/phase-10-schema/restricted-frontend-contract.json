@@ -1,0 +1,33 @@
+{
+    "phase":  10,
+    "modules":  [
+                    22,
+                    26,
+                    27
+                ],
+    "route":  "/control-modules",
+    "resourceCount":  24,
+    "theme":  "WHITE_LIGHT_GREY",
+    "responsiveLayoutImplemented":  true,
+    "dashboardNavigation":  "IMPLEMENTED",
+    "explicitBranchSelection":  true,
+    "paginationImplemented":  true,
+    "loadingStateImplemented":  true,
+    "emptyStateImplemented":  true,
+    "errorStateImplemented":  true,
+    "operationalWrites":  "DISABLED",
+    "backendVerification":  "PASS",
+    "frontendTypecheck":  "PASS",
+    "targetedLint":  "PASS",
+    "frontendBuild":  "PASS",
+    "populatedDataVerification":  "PENDING",
+    "responsiveVisualVerification":  "PENDING",
+    "browserVerification":  "RESOURCE_RENDERING_PASS",
+    "browserResourcesVerified":  24,
+    "browserModulesVerified":  3,
+    "browserTitleCorrection":  "IMPLEMENTED_BUILD_PASS",
+    "branchSwitchingVerification":  "PENDING",
+    "refreshBehaviorVerification":  "PENDING",
+    "multiPageVerification":  "PENDING",
+    "finalBuild":  "PASS"
+}

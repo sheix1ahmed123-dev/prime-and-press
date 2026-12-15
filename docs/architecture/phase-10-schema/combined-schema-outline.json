@@ -1,0 +1,37 @@
+{
+    "phase":  10,
+    "name":  "Control Modules",
+    "specificationStatus":  "APPROVED",
+    "modules":  [
+                    22,
+                    26,
+                    27
+                ],
+    "proposedSchemas":  [
+                            "feedback",
+                            "quality",
+                            "maintenance"
+                        ],
+    "schemaApproval":  "APPROVED",
+    "nextMigration":  40,
+    "migrationApplied":  true,
+    "companyIsolationRequired":  true,
+    "branchIsolationRequired":  true,
+    "aiEnabled":  false,
+    "previousCheckpoint":  "4a8aa01",
+    "steps":  [
+                  "Combined specification",
+                  "Logical and physical database schema",
+                  "Backend implementation",
+                  "Combined frontend",
+                  "Final integration and commit"
+              ],
+    "proposedTableCount":  33,
+    "proposedPermissionCount":  21,
+    "physicalSchemaStatus":  "RESTRICTED_FOUNDATION_VERIFIED",
+    "phaseStatus":  "RESTRICTED_FOUNDATION_COMPLETE",
+    "completedSteps":  5,
+    "totalSteps":  5,
+    "operationalVerification":  "PENDING",
+    "nextPhase":  11
+}
