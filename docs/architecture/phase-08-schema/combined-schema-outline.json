@@ -1,0 +1,108 @@
+{
+    "phase":  8,
+    "status":  "PROPOSED_PHYSICAL_DESIGN_PENDING",
+    "specificationApproved":  true,
+    "moduleCount":  6,
+    "schemaCount":  6,
+    "tableCount":  58,
+    "schemas":  {
+                    "crm":  {
+                                "module":  21,
+                                "name":  "CRM and Loyalty",
+                                "tables":  [
+                                               "customers",
+                                               "customer_addresses",
+                                               "customer_consents",
+                                               "customer_preferences",
+                                               "customer_tags",
+                                               "customer_tag_assignments",
+                                               "loyalty_programs",
+                                               "loyalty_tiers",
+                                               "loyalty_accounts",
+                                               "loyalty_transactions",
+                                               "loyalty_rewards",
+                                               "loyalty_redemptions"
+                                           ]
+                            },
+                    "marketing":  {
+                                      "module":  28,
+                                      "name":  "Marketing and Promotions",
+                                      "tables":  [
+                                                     "campaigns",
+                                                     "promotions",
+                                                     "promotion_versions",
+                                                     "promotion_conditions",
+                                                     "promotion_actions",
+                                                     "promotion_branches",
+                                                     "promotion_products",
+                                                     "coupons",
+                                                     "promotion_redemptions",
+                                                     "campaign_deliveries"
+                                                 ]
+                                  },
+                    "self_ordering":  {
+                                          "module":  7,
+                                          "name":  "QR Self-Ordering and Kiosk",
+                                          "tables":  [
+                                                         "qr_codes",
+                                                         "kiosk_devices",
+                                                         "ordering_sessions",
+                                                         "carts",
+                                                         "cart_items",
+                                                         "cart_item_modifiers",
+                                                         "order_submissions",
+                                                         "session_events"
+                                                     ]
+                                      },
+                    "delivery":  {
+                                     "module":  11,
+                                     "name":  "Online Ordering and Delivery",
+                                     "tables":  [
+                                                    "ordering_channels",
+                                                    "delivery_zones",
+                                                    "delivery_zone_rules",
+                                                    "delivery_fee_rules",
+                                                    "delivery_slots",
+                                                    "delivery_orders",
+                                                    "delivery_address_snapshots",
+                                                    "delivery_riders",
+                                                    "rider_assignments",
+                                                    "delivery_status_history",
+                                                    "delivery_provider_configs",
+                                                    "delivery_provider_events"
+                                                ]
+                                 },
+                    "call_center":  {
+                                        "module":  12,
+                                        "name":  "Call Center",
+                                        "tables":  [
+                                                       "agent_profiles",
+                                                       "call_interactions",
+                                                       "call_order_links",
+                                                       "support_cases",
+                                                       "support_case_events",
+                                                       "follow_up_tasks"
+                                                   ]
+                                    },
+                    "reservations":  {
+                                         "module":  5,
+                                         "name":  "Reservation and Banquet",
+                                         "tables":  [
+                                                        "reservations",
+                                                        "reservation_tables",
+                                                        "reservation_status_history",
+                                                        "waiting_list",
+                                                        "banquet_spaces",
+                                                        "banquet_packages",
+                                                        "banquet_package_items",
+                                                        "banquet_bookings",
+                                                        "banquet_quotations",
+                                                        "booking_deposits"
+                                                    ]
+                                     }
+                },
+    "migration":  "036-phase-08-customers-channels.sql",
+    "operationalWritesEnabled":  false,
+    "publicOrderingEnabled":  false,
+    "externalIntegrationsVerified":  false
+}

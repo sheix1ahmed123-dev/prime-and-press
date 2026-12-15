@@ -290,6 +290,29 @@ export function DashboardPage() {
         Open workforce workspace
     </a>
 </section>
+<section style={{
+  background: "#fff",
+  border: "1px solid #e2e2e2",
+  borderRadius: "12px",
+  padding: "20px",
+  marginBottom: "20px"
+}}>
+  <h2 style={{ fontWeight: 600 }}>Customers & Channels</h2>
+  <p style={{ color: "#666", margin: "8px 0 16px" }}>
+    CRM, loyalty, marketing, QR ordering, delivery,
+    call center, reservations and banquet.
+  </p>
+  <a href="/customer-channels" style={{
+    display: "inline-block",
+    background: "#363636",
+    color: "#fff",
+    borderRadius: "7px",
+    padding: "10px 16px",
+    textDecoration: "none"
+  }}>
+    Open Customers & Channels
+  </a>
+</section>
 <ManagementPanel />
         <SettingsPanel />
         <InvitationPanel />

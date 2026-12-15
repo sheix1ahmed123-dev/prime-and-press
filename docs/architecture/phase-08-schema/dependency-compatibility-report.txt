@@ -1,0 +1,498 @@
+Pager usage is off.
+BEGIN
+SET
+  database_name
+-----------------
+ prime_and_press
+(1 row)
+
+ registered_migrations
+-----------------------
+                    35
+(1 row)
+
+        migration_name         |                         checksum_sha256
+-------------------------------+------------------------------------------------------------------
+ 035-phase-07-hr-workforce.sql | 0cf044f10095133b54ed54cf271e1aceb4e9a7715f8ddd3cb4e6a2254a2ecd4f
+(1 row)
+
+  extname   | extversion
+------------+------------
+ btree_gist | 1.9
+ plpgsql    | 1.0
+(2 rows)
+
+ schema_name  |      table_name      |          column_name           |        data_type         | not_null
+--------------+----------------------+--------------------------------+--------------------------+----------
+ access       | permissions          | id                             | uuid                     | t
+ access       | permissions          | code                           | character varying(128)   | t
+ access       | permissions          | module_code                    | smallint                 | t
+ access       | permissions          | name                           | character varying(150)   | t
+ access       | permissions          | description                    | text                     | f
+ access       | permissions          | identity_domain                | character varying(16)    | t
+ access       | permissions          | is_sensitive                   | boolean                  | t
+ access       | permissions          | requires_approval              | boolean                  | t
+ access       | permissions          | status                         | character varying(16)    | t
+ access       | permissions          | created_at                     | timestamp with time zone | t
+ access       | permissions          | updated_at                     | timestamp with time zone | t
+ access       | permissions          | created_by                     | uuid                     | f
+ access       | role_permissions     | id                             | uuid                     | t
+ access       | role_permissions     | company_id                     | uuid                     | t
+ access       | role_permissions     | role_id                        | uuid                     | t
+ access       | role_permissions     | permission_id                  | uuid                     | t
+ access       | role_permissions     | granted_at                     | timestamp with time zone | t
+ access       | role_permissions     | revoked_at                     | timestamp with time zone | f
+ access       | role_permissions     | revoked_by                     | uuid                     | f
+ access       | role_permissions     | created_at                     | timestamp with time zone | t
+ access       | role_permissions     | updated_at                     | timestamp with time zone | t
+ access       | role_permissions     | created_by                     | uuid                     | f
+ access       | role_permissions     | identity_domain                | character varying(16)    | t
+ access       | roles                | id                             | uuid                     | t
+ access       | roles                | company_id                     | uuid                     | t
+ access       | roles                | code                           | character varying(64)    | t
+ access       | roles                | name                           | character varying(100)   | t
+ access       | roles                | description                    | text                     | f
+ access       | roles                | identity_domain                | character varying(16)    | t
+ access       | roles                | is_system                      | boolean                  | t
+ access       | roles                | is_privileged                  | boolean                  | t
+ access       | roles                | status                         | character varying(16)    | t
+ access       | roles                | version                        | integer                  | t
+ access       | roles                | created_at                     | timestamp with time zone | t
+ access       | roles                | updated_at                     | timestamp with time zone | t
+ access       | roles                | created_by                     | uuid                     | f
+ billing      | bills                | id                             | uuid                     | t
+ billing      | bills                | company_id                     | uuid                     | t
+ billing      | bills                | branch_id                      | uuid                     | t
+ billing      | bills                | order_id                       | uuid                     | t
+ billing      | bills                | bill_number                    | character varying(80)    | t
+ billing      | bills                | currency_code                  | character varying(3)     | t
+ billing      | bills                | business_date                  | date                     | t
+ billing      | bills                | status                         | text                     | t
+ billing      | bills                | subtotal_minor                 | bigint                   | t
+ billing      | bills                | discount_minor                 | bigint                   | t
+ billing      | bills                | service_charge_minor           | bigint                   | t
+ billing      | bills                | tax_minor                      | bigint                   | t
+ billing      | bills                | rounding_minor                 | bigint                   | t
+ billing      | bills                | total_minor                    | bigint                   | t
+ billing      | bills                | created_by                     | uuid                     | t
+ billing      | bills                | finalized_at                   | timestamp with time zone | f
+ billing      | bills                | created_at                     | timestamp with time zone | t
+ billing      | bills                | version                        | integer                  | t
+ dining       | table_sessions       | id                             | uuid                     | t
+ dining       | table_sessions       | company_id                     | uuid                     | t
+ dining       | table_sessions       | branch_id                      | uuid                     | t
+ dining       | table_sessions       | opened_by                      | uuid                     | t
+ dining       | table_sessions       | guest_count                    | integer                  | t
+ dining       | table_sessions       | status                         | text                     | t
+ dining       | table_sessions       | opened_at                      | timestamp with time zone | t
+ dining       | table_sessions       | closed_at                      | timestamp with time zone | f
+ dining       | table_sessions       | version                        | integer                  | t
+ dining       | tables               | id                             | uuid                     | t
+ dining       | tables               | company_id                     | uuid                     | t
+ dining       | tables               | branch_id                      | uuid                     | t
+ dining       | tables               | floor_id                       | uuid                     | t
+ dining       | tables               | code                           | character varying(40)    | t
+ dining       | tables               | name                           | character varying(100)   | t
+ dining       | tables               | capacity                       | integer                  | t
+ dining       | tables               | position_x                     | numeric(10,2)            | t
+ dining       | tables               | position_y                     | numeric(10,2)            | t
+ dining       | tables               | status                         | text                     | t
+ dining       | tables               | version                        | integer                  | t
+ finance      | journal_entries      | id                             | uuid                     | t
+ finance      | journal_entries      | company_id                     | uuid                     | t
+ finance      | journal_entries      | branch_id                      | uuid                     | t
+ finance      | journal_entries      | period_id                      | uuid                     | t
+ finance      | journal_entries      | journal_number                 | character varying(80)    | t
+ finance      | journal_entries      | business_date                  | date                     | t
+ finance      | journal_entries      | currency_code                  | character varying(3)     | t
+ finance      | journal_entries      | description                    | character varying(500)   | t
+ finance      | journal_entries      | source_type                    | character varying(60)    | t
+ finance      | journal_entries      | source_id                      | uuid                     | t
+ finance      | journal_entries      | source_event                   | character varying(60)    | t
+ finance      | journal_entries      | reversal_of                    | uuid                     | f
+ finance      | journal_entries      | approval_request_id            | uuid                     | f
+ finance      | journal_entries      | created_by                     | uuid                     | t
+ finance      | journal_entries      | posted_by                      | uuid                     | f
+ finance      | journal_entries      | status                         | character varying(12)    | t
+ finance      | journal_entries      | posted_at                      | timestamp with time zone | f
+ finance      | journal_entries      | version                        | bigint                   | t
+ finance      | journal_entries      | created_at                     | timestamp with time zone | t
+ hr           | employee_assignments | branch_id                      | uuid                     | t
+ hr           | employee_assignments | company_id                     | uuid                     | t
+ hr           | employee_assignments | department_id                  | uuid                     | t
+ hr           | employee_assignments | designation_id                 | uuid                     | t
+ hr           | employee_assignments | effective_from                 | date                     | t
+ hr           | employee_assignments | effective_to                   | date                     | f
+ hr           | employee_assignments | employee_id                    | uuid                     | t
+ hr           | employee_assignments | id                             | uuid                     | t
+ hr           | employee_assignments | manager_employee_id            | uuid                     | f
+ hr           | employee_assignments | status                         | character varying(200)   | t
+ hr           | employee_assignments | version                        | bigint                   | t
+ hr           | employees            | company_id                     | uuid                     | t
+ hr           | employees            | display_name                   | character varying(200)   | t
+ hr           | employees            | employee_number                | character varying(200)   | t
+ hr           | employees            | employment_status              | character varying(200)   | t
+ hr           | employees            | hire_date                      | date                     | t
+ hr           | employees            | id                             | uuid                     | t
+ hr           | employees            | termination_date               | date                     | f
+ hr           | employees            | user_id                        | uuid                     | f
+ hr           | employees            | version                        | bigint                   | t
+ identity     | devices              | id                             | uuid                     | t
+ identity     | devices              | company_id                     | uuid                     | t
+ identity     | devices              | branch_id                      | uuid                     | f
+ identity     | devices              | device_code                    | character varying(64)    | t
+ identity     | devices              | name                           | character varying(150)   | t
+ identity     | devices              | device_type                    | character varying(32)    | t
+ identity     | devices              | status                         | character varying(16)    | t
+ identity     | devices              | registered_at                  | timestamp with time zone | f
+ identity     | devices              | last_seen_at                   | timestamp with time zone | f
+ identity     | devices              | revoked_at                     | timestamp with time zone | f
+ identity     | devices              | version                        | integer                  | t
+ identity     | devices              | created_at                     | timestamp with time zone | t
+ identity     | devices              | updated_at                     | timestamp with time zone | t
+ identity     | devices              | created_by                     | uuid                     | f
+ identity     | users                | id                             | uuid                     | t
+ identity     | users                | company_id                     | uuid                     | t
+ identity     | users                | email                          | character varying(254)   | t
+ identity     | users                | normalized_email               | character varying(254)   | t
+ identity     | users                | display_name                   | character varying(150)   | t
+ identity     | users                | phone                          | character varying(32)    | f
+ identity     | users                | status                         | character varying(16)    | t
+ identity     | users                | auth_version                   | integer                  | t
+ identity     | users                | version                        | integer                  | t
+ identity     | users                | activated_at                   | timestamp with time zone | f
+ identity     | users                | deactivated_at                 | timestamp with time zone | f
+ identity     | users                | created_at                     | timestamp with time zone | t
+ identity     | users                | updated_at                     | timestamp with time zone | t
+ identity     | users                | created_by                     | uuid                     | f
+ menu         | branch_availability  | id                             | uuid                     | t
+ menu         | branch_availability  | company_id                     | uuid                     | t
+ menu         | branch_availability  | branch_id                      | uuid                     | t
+ menu         | branch_availability  | variant_id                     | uuid                     | t
+ menu         | branch_availability  | is_available                   | boolean                  | t
+ menu         | branch_availability  | unavailable_reason             | character varying(500)   | f
+ menu         | branch_availability  | version                        | integer                  | t
+ menu         | branch_availability  | updated_at                     | timestamp with time zone | t
+ menu         | branch_prices        | id                             | uuid                     | t
+ menu         | branch_prices        | company_id                     | uuid                     | t
+ menu         | branch_prices        | branch_id                      | uuid                     | t
+ menu         | branch_prices        | variant_id                     | uuid                     | t
+ menu         | branch_prices        | currency_code                  | character varying(3)     | t
+ menu         | branch_prices        | amount_minor                   | bigint                   | t
+ menu         | branch_prices        | effective_from                 | timestamp with time zone | t
+ menu         | branch_prices        | effective_to                   | timestamp with time zone | f
+ menu         | branch_prices        | created_at                     | timestamp with time zone | t
+ menu         | item_variants        | id                             | uuid                     | t
+ menu         | item_variants        | company_id                     | uuid                     | t
+ menu         | item_variants        | item_id                        | uuid                     | t
+ menu         | item_variants        | code                           | character varying(40)    | t
+ menu         | item_variants        | name                           | character varying(100)   | t
+ menu         | item_variants        | is_default                     | boolean                  | t
+ menu         | item_variants        | status                         | character varying(16)    | t
+ menu         | item_variants        | version                        | integer                  | t
+ menu         | item_variants        | created_at                     | timestamp with time zone | t
+ menu         | item_variants        | updated_at                     | timestamp with time zone | t
+ menu         | items                | id                             | uuid                     | t
+ menu         | items                | company_id                     | uuid                     | t
+ menu         | items                | category_id                    | uuid                     | t
+ menu         | items                | code                           | character varying(40)    | t
+ menu         | items                | name                           | character varying(150)   | t
+ menu         | items                | description                    | text                     | f
+ menu         | items                | preparation_minutes            | integer                  | t
+ menu         | items                | track_inventory                | boolean                  | t
+ menu         | items                | status                         | character varying(16)    | t
+ menu         | items                | version                        | integer                  | t
+ menu         | items                | created_at                     | timestamp with time zone | t
+ menu         | items                | updated_at                     | timestamp with time zone | t
+ menu         | modifier_groups      | id                             | uuid                     | t
+ menu         | modifier_groups      | company_id                     | uuid                     | t
+ menu         | modifier_groups      | name                           | character varying(120)   | t
+ menu         | modifier_groups      | min_selections                 | integer                  | t
+ menu         | modifier_groups      | max_selections                 | integer                  | t
+ menu         | modifier_groups      | status                         | character varying(16)    | t
+ menu         | modifier_groups      | version                        | integer                  | t
+ menu         | modifier_groups      | created_at                     | timestamp with time zone | t
+ menu         | modifier_groups      | updated_at                     | timestamp with time zone | t
+ menu         | modifier_options     | id                             | uuid                     | t
+ menu         | modifier_options     | company_id                     | uuid                     | t
+ menu         | modifier_options     | group_id                       | uuid                     | t
+ menu         | modifier_options     | name                           | character varying(120)   | t
+ menu         | modifier_options     | price_delta_minor              | bigint                   | t
+ menu         | modifier_options     | currency_code                  | character varying(3)     | t
+ menu         | modifier_options     | status                         | character varying(16)    | t
+ menu         | modifier_options     | version                        | integer                  | t
+ menu         | modifier_options     | created_at                     | timestamp with time zone | t
+ menu         | modifier_options     | updated_at                     | timestamp with time zone | t
+ organization | branches             | id                             | uuid                     | t
+ organization | branches             | company_id                     | uuid                     | t
+ organization | branches             | brand_id                       | uuid                     | t
+ organization | branches             | code                           | character varying(32)    | t
+ organization | branches             | name                           | character varying(150)   | t
+ organization | branches             | address                        | text                     | f
+ organization | branches             | city                           | character varying(100)   | f
+ organization | branches             | country_code                   | character varying(2)     | t
+ organization | branches             | timezone                       | character varying(100)   | t
+ organization | branches             | currency_code                  | character varying(3)     | t
+ organization | branches             | business_day_cutoff            | time without time zone   | t
+ organization | branches             | status                         | character varying(16)    | t
+ organization | branches             | version                        | integer                  | t
+ organization | branches             | created_at                     | timestamp with time zone | t
+ organization | branches             | updated_at                     | timestamp with time zone | t
+ organization | branches             | created_by                     | uuid                     | f
+ organization | brands               | id                             | uuid                     | t
+ organization | brands               | company_id                     | uuid                     | t
+ organization | brands               | name                           | character varying(150)   | t
+ organization | brands               | code                           | character varying(32)    | t
+ organization | brands               | logo_file_id                   | uuid                     | f
+ organization | brands               | status                         | character varying(16)    | t
+ organization | brands               | version                        | integer                  | t
+ organization | brands               | created_at                     | timestamp with time zone | t
+ organization | brands               | updated_at                     | timestamp with time zone | t
+ organization | brands               | created_by                     | uuid                     | f
+ organization | companies            | id                             | uuid                     | t
+ organization | companies            | name                           | character varying(150)   | t
+ organization | companies            | legal_name                     | character varying(200)   | f
+ organization | companies            | code                           | character varying(32)    | t
+ organization | companies            | country_code                   | character varying(2)     | t
+ organization | companies            | default_currency               | character varying(3)     | t
+ organization | companies            | status                         | character varying(16)    | t
+ organization | companies            | version                        | integer                  | t
+ organization | companies            | created_at                     | timestamp with time zone | t
+ organization | companies            | updated_at                     | timestamp with time zone | t
+ organization | companies            | created_by                     | uuid                     | f
+ payments     | payment_methods      | id                             | uuid                     | t
+ payments     | payment_methods      | company_id                     | uuid                     | t
+ payments     | payment_methods      | code                           | character varying(40)    | t
+ payments     | payment_methods      | name                           | character varying(100)   | t
+ payments     | payment_methods      | method_type                    | text                     | t
+ payments     | payment_methods      | requires_external_confirmation | boolean                  | t
+ payments     | payment_methods      | is_enabled                     | boolean                  | t
+ payments     | payment_methods      | version                        | integer                  | t
+ payments     | payments             | id                             | uuid                     | t
+ payments     | payments             | company_id                     | uuid                     | t
+ payments     | payments             | branch_id                      | uuid                     | t
+ payments     | payments             | attempt_id                     | uuid                     | t
+ payments     | payments             | method_id                      | uuid                     | t
+ payments     | payments             | currency_code                  | character varying(3)     | t
+ payments     | payments             | amount_minor                   | bigint                   | t
+ payments     | payments             | tendered_minor                 | bigint                   | f
+ payments     | payments             | change_minor                   | bigint                   | t
+ payments     | payments             | confirmation_reference         | character varying(200)   | t
+ payments     | payments             | confirmed_at                   | timestamp with time zone | t
+ payments     | payments             | confirmed_by                   | uuid                     | t
+ payments     | refunds              | id                             | uuid                     | t
+ payments     | refunds              | company_id                     | uuid                     | t
+ payments     | refunds              | branch_id                      | uuid                     | t
+ payments     | refunds              | payment_id                     | uuid                     | t
+ payments     | refunds              | currency_code                  | character varying(3)     | t
+ payments     | refunds              | amount_minor                   | bigint                   | t
+ payments     | refunds              | reason                         | character varying(500)   | t
+ payments     | refunds              | approval_request_id            | uuid                     | t
+ payments     | refunds              | requested_by                   | uuid                     | t
+ payments     | refunds              | approved_by                    | uuid                     | t
+ payments     | refunds              | idempotency_key                | character varying(128)   | t
+ payments     | refunds              | status                         | text                     | t
+ payments     | refunds              | provider_reference             | character varying(200)   | f
+ payments     | refunds              | created_at                     | timestamp with time zone | t
+ payments     | refunds              | confirmed_at                   | timestamp with time zone | f
+ selling      | order_items          | id                             | uuid                     | t
+ selling      | order_items          | company_id                     | uuid                     | t
+ selling      | order_items          | branch_id                      | uuid                     | t
+ selling      | order_items          | order_id                       | uuid                     | t
+ selling      | order_items          | variant_id                     | uuid                     | t
+ selling      | order_items          | recipe_version_id              | uuid                     | f
+ selling      | order_items          | item_name                      | character varying(200)   | t
+ selling      | order_items          | variant_name                   | character varying(150)   | t
+ selling      | order_items          | quantity                       | numeric(20,6)            | t
+ selling      | order_items          | unit_price_minor               | bigint                   | t
+ selling      | order_items          | subtotal_minor                 | bigint                   | t
+ selling      | order_items          | discount_minor                 | bigint                   | t
+ selling      | order_items          | tax_minor                      | bigint                   | t
+ selling      | order_items          | total_minor                    | bigint                   | t
+ selling      | order_items          | instructions                   | character varying(1000)  | f
+ selling      | order_items          | status                         | text                     | t
+ selling      | order_items          | version                        | integer                  | t
+ selling      | order_items          | created_at                     | timestamp with time zone | t
+ selling      | orders               | id                             | uuid                     | t
+ selling      | orders               | company_id                     | uuid                     | t
+ selling      | orders               | branch_id                      | uuid                     | t
+ selling      | orders               | session_id                     | uuid                     | f
+ selling      | orders               | shift_id                       | uuid                     | f
+ selling      | orders               | created_by                     | uuid                     | t
+ selling      | orders               | assigned_waiter_id             | uuid                     | f
+ selling      | orders               | order_number                   | character varying(80)    | t
+ selling      | orders               | channel                        | text                     | t
+ selling      | orders               | order_type                     | text                     | t
+ selling      | orders               | status                         | text                     | t
+ selling      | orders               | payment_status                 | text                     | t
+ selling      | orders               | currency_code                  | character varying(3)     | t
+ selling      | orders               | business_date                  | date                     | t
+ selling      | orders               | subtotal_minor                 | bigint                   | t
+ selling      | orders               | discount_minor                 | bigint                   | t
+ selling      | orders               | service_charge_minor           | bigint                   | t
+ selling      | orders               | tax_minor                      | bigint                   | t
+ selling      | orders               | rounding_minor                 | bigint                   | t
+ selling      | orders               | total_minor                    | bigint                   | t
+ selling      | orders               | notes                          | character varying(2000)  | f
+ selling      | orders               | version                        | integer                  | t
+ selling      | orders               | created_at                     | timestamp with time zone | t
+ selling      | orders               | updated_at                     | timestamp with time zone | t
+(313 rows)
+
+ schema_name  |      table_name      |                         constraint_name                         |                         definition
+--------------+----------------------+-----------------------------------------------------------------+------------------------------------------------------------
+ billing      | bills                | bills_company_id_branch_id_bill_number_key                      | UNIQUE (company_id, branch_id, bill_number)
+ billing      | bills                | bills_company_id_branch_id_id_currency_code_key                 | UNIQUE (company_id, branch_id, id, currency_code)
+ billing      | bills                | bills_company_id_branch_id_id_key                               | UNIQUE (company_id, branch_id, id)
+ billing      | bills                | bills_company_id_branch_id_order_id_id_key                      | UNIQUE (company_id, branch_id, order_id, id)
+ billing      | bills                | bills_pkey                                                      | PRIMARY KEY (id)
+ dining       | table_sessions       | table_sessions_company_id_branch_id_id_key                      | UNIQUE (company_id, branch_id, id)
+ dining       | table_sessions       | table_sessions_pkey                                             | PRIMARY KEY (id)
+ dining       | tables               | tables_company_id_branch_id_code_key                            | UNIQUE (company_id, branch_id, code)
+ dining       | tables               | tables_company_id_branch_id_id_key                              | UNIQUE (company_id, branch_id, id)
+ dining       | tables               | tables_pkey                                                     | PRIMARY KEY (id)
+ finance      | journal_entries      | journal_entries_company_id_branch_id_id_key                     | UNIQUE (company_id, branch_id, id)
+ finance      | journal_entries      | journal_entries_company_id_branch_id_journal_number_key         | UNIQUE (company_id, branch_id, journal_number)
+ finance      | journal_entries      | journal_entries_company_id_id_key                               | UNIQUE (company_id, id)
+ finance      | journal_entries      | journal_entries_company_id_source_type_source_id_source_eve_key | UNIQUE (company_id, source_type, source_id, source_event)
+ finance      | journal_entries      | journal_entries_pkey                                            | PRIMARY KEY (id)
+ hr           | employee_assignments | employee_assignments_company_id_branch_id_employee_id_id_key    | UNIQUE (company_id, branch_id, employee_id, id)
+ hr           | employee_assignments | employee_assignments_company_id_branch_id_id_key                | UNIQUE (company_id, branch_id, id)
+ hr           | employee_assignments | employee_assignments_company_id_employee_id_id_key              | UNIQUE (company_id, employee_id, id)
+ hr           | employee_assignments | employee_assignments_company_id_id_key                          | UNIQUE (company_id, id)
+ hr           | employee_assignments | employee_assignments_pkey                                       | PRIMARY KEY (id)
+ hr           | employees            | employees_company_id_employee_number_key                        | UNIQUE (company_id, employee_number)
+ hr           | employees            | employees_company_id_id_key                                     | UNIQUE (company_id, id)
+ hr           | employees            | employees_company_id_user_id_key                                | UNIQUE (company_id, user_id)
+ hr           | employees            | employees_pkey                                                  | PRIMARY KEY (id)
+ identity     | devices              | devices_branch_id_unique                                        | UNIQUE (company_id, branch_id, id)
+ identity     | devices              | devices_company_code_unique                                     | UNIQUE (company_id, device_code)
+ identity     | devices              | devices_company_id_unique                                       | UNIQUE (company_id, id)
+ identity     | devices              | devices_pkey                                                    | PRIMARY KEY (id)
+ identity     | users                | users_company_email_unique                                      | UNIQUE (company_id, normalized_email)
+ identity     | users                | users_company_id_unique                                         | UNIQUE (company_id, id)
+ identity     | users                | users_pkey                                                      | PRIMARY KEY (id)
+ menu         | branch_availability  | branch_availability_company_id_branch_id_variant_id_key         | UNIQUE (company_id, branch_id, variant_id)
+ menu         | branch_availability  | branch_availability_pkey                                        | PRIMARY KEY (id)
+ menu         | branch_prices        | branch_prices_company_id_branch_id_variant_id_effective_fro_key | UNIQUE (company_id, branch_id, variant_id, effective_from)
+ menu         | branch_prices        | branch_prices_company_id_id_key                                 | UNIQUE (company_id, id)
+ menu         | branch_prices        | branch_prices_pkey                                              | PRIMARY KEY (id)
+ menu         | item_variants        | item_variants_company_id_id_key                                 | UNIQUE (company_id, id)
+ menu         | item_variants        | item_variants_company_id_item_id_code_key                       | UNIQUE (company_id, item_id, code)
+ menu         | item_variants        | item_variants_company_id_item_id_id_key                         | UNIQUE (company_id, item_id, id)
+ menu         | item_variants        | item_variants_pkey                                              | PRIMARY KEY (id)
+ menu         | items                | items_company_id_code_key                                       | UNIQUE (company_id, code)
+ menu         | items                | items_company_id_id_key                                         | UNIQUE (company_id, id)
+ menu         | items                | items_pkey                                                      | PRIMARY KEY (id)
+ menu         | modifier_groups      | modifier_groups_company_id_id_key                               | UNIQUE (company_id, id)
+ menu         | modifier_groups      | modifier_groups_pkey                                            | PRIMARY KEY (id)
+ menu         | modifier_options     | modifier_options_company_id_group_id_name_key                   | UNIQUE (company_id, group_id, name)
+ menu         | modifier_options     | modifier_options_company_id_id_key                              | UNIQUE (company_id, id)
+ menu         | modifier_options     | modifier_options_pkey                                           | PRIMARY KEY (id)
+ organization | branches             | branches_company_code_unique                                    | UNIQUE (company_id, code)
+ organization | branches             | branches_company_id_unique                                      | UNIQUE (company_id, id)
+ organization | branches             | branches_pkey                                                   | PRIMARY KEY (id)
+ organization | brands               | brands_company_code_unique                                      | UNIQUE (company_id, code)
+ organization | brands               | brands_company_id_unique                                        | UNIQUE (company_id, id)
+ organization | brands               | brands_pkey                                                     | PRIMARY KEY (id)
+ organization | companies            | companies_code_unique                                           | UNIQUE (code)
+ organization | companies            | companies_pkey                                                  | PRIMARY KEY (id)
+ payments     | payment_methods      | payment_methods_company_id_code_key                             | UNIQUE (company_id, code)
+ payments     | payment_methods      | payment_methods_company_id_id_key                               | UNIQUE (company_id, id)
+ payments     | payment_methods      | payment_methods_pkey                                            | PRIMARY KEY (id)
+ payments     | payments             | payments_company_id_branch_id_attempt_id_key                    | UNIQUE (company_id, branch_id, attempt_id)
+ payments     | payments             | payments_company_id_branch_id_id_currency_code_key              | UNIQUE (company_id, branch_id, id, currency_code)
+ payments     | payments             | payments_company_id_branch_id_id_key                            | UNIQUE (company_id, branch_id, id)
+ payments     | payments             | payments_company_id_method_id_confirmation_reference_key        | UNIQUE (company_id, method_id, confirmation_reference)
+ payments     | payments             | payments_pkey                                                   | PRIMARY KEY (id)
+ payments     | refunds              | refunds_company_id_branch_id_id_key                             | UNIQUE (company_id, branch_id, id)
+ payments     | refunds              | refunds_company_id_branch_id_idempotency_key_key                | UNIQUE (company_id, branch_id, idempotency_key)
+ payments     | refunds              | refunds_pkey                                                    | PRIMARY KEY (id)
+ selling      | order_items          | order_items_company_id_branch_id_id_key                         | UNIQUE (company_id, branch_id, id)
+ selling      | order_items          | order_items_company_id_branch_id_order_id_id_key                | UNIQUE (company_id, branch_id, order_id, id)
+ selling      | order_items          | order_items_pkey                                                | PRIMARY KEY (id)
+ selling      | orders               | orders_company_id_branch_id_id_key                              | UNIQUE (company_id, branch_id, id)
+ selling      | orders               | orders_company_id_branch_id_order_number_key                    | UNIQUE (company_id, branch_id, order_number)
+ selling      | orders               | orders_pkey                                                     | PRIMARY KEY (id)
+ selling      | orders               | selling_order_currency_identity                                 | UNIQUE (company_id, branch_id, id, currency_code)
+(74 rows)
+
+  schemaname  |   tablename    |                        indexname                         |                                                                                            indexdef
+--------------+----------------+----------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ dining       | table_sessions | dining_open_sessions_idx                                 | CREATE INDEX dining_open_sessions_idx ON dining.table_sessions USING btree (company_id, branch_id, opened_at) WHERE (status = 'OPEN'::text)
+ dining       | table_sessions | table_sessions_company_id_branch_id_id_key               | CREATE UNIQUE INDEX table_sessions_company_id_branch_id_id_key ON dining.table_sessions USING btree (company_id, branch_id, id)
+ dining       | table_sessions | table_sessions_pkey                                      | CREATE UNIQUE INDEX table_sessions_pkey ON dining.table_sessions USING btree (id)
+ dining       | tables         | dining_floor_tables_idx                                  | CREATE INDEX dining_floor_tables_idx ON dining.tables USING btree (company_id, branch_id, floor_id)
+ dining       | tables         | tables_company_id_branch_id_code_key                     | CREATE UNIQUE INDEX tables_company_id_branch_id_code_key ON dining.tables USING btree (company_id, branch_id, code)
+ dining       | tables         | tables_company_id_branch_id_id_key                       | CREATE UNIQUE INDEX tables_company_id_branch_id_id_key ON dining.tables USING btree (company_id, branch_id, id)
+ dining       | tables         | tables_pkey                                              | CREATE UNIQUE INDEX tables_pkey ON dining.tables USING btree (id)
+ hr           | employees      | employees_company_id_employee_number_key                 | CREATE UNIQUE INDEX employees_company_id_employee_number_key ON hr.employees USING btree (company_id, employee_number)
+ hr           | employees      | employees_company_id_id_key                              | CREATE UNIQUE INDEX employees_company_id_id_key ON hr.employees USING btree (company_id, id)
+ hr           | employees      | employees_company_id_user_id_key                         | CREATE UNIQUE INDEX employees_company_id_user_id_key ON hr.employees USING btree (company_id, user_id)
+ hr           | employees      | employees_pkey                                           | CREATE UNIQUE INDEX employees_pkey ON hr.employees USING btree (id)
+ identity     | users          | users_company_email_unique                               | CREATE UNIQUE INDEX users_company_email_unique ON identity.users USING btree (company_id, normalized_email)
+ identity     | users          | users_company_id_unique                                  | CREATE UNIQUE INDEX users_company_id_unique ON identity.users USING btree (company_id, id)
+ identity     | users          | users_company_status_idx                                 | CREATE INDEX users_company_status_idx ON identity.users USING btree (company_id, status)
+ identity     | users          | users_pkey                                               | CREATE UNIQUE INDEX users_pkey ON identity.users USING btree (id)
+ menu         | item_variants  | item_variants_company_id_id_key                          | CREATE UNIQUE INDEX item_variants_company_id_id_key ON menu.item_variants USING btree (company_id, id)
+ menu         | item_variants  | item_variants_company_id_item_id_code_key                | CREATE UNIQUE INDEX item_variants_company_id_item_id_code_key ON menu.item_variants USING btree (company_id, item_id, code)
+ menu         | item_variants  | item_variants_company_id_item_id_id_key                  | CREATE UNIQUE INDEX item_variants_company_id_item_id_id_key ON menu.item_variants USING btree (company_id, item_id, id)
+ menu         | item_variants  | item_variants_pkey                                       | CREATE UNIQUE INDEX item_variants_pkey ON menu.item_variants USING btree (id)
+ menu         | item_variants  | menu_one_default_variant                                 | CREATE UNIQUE INDEX menu_one_default_variant ON menu.item_variants USING btree (company_id, item_id) WHERE (is_default AND ((status)::text = 'ACTIVE'::text))
+ menu         | item_variants  | menu_variants_item_idx                                   | CREATE INDEX menu_variants_item_idx ON menu.item_variants USING btree (company_id, item_id, status)
+ menu         | items          | items_company_id_code_key                                | CREATE UNIQUE INDEX items_company_id_code_key ON menu.items USING btree (company_id, code)
+ menu         | items          | items_company_id_id_key                                  | CREATE UNIQUE INDEX items_company_id_id_key ON menu.items USING btree (company_id, id)
+ menu         | items          | items_pkey                                               | CREATE UNIQUE INDEX items_pkey ON menu.items USING btree (id)
+ menu         | items          | menu_items_category_idx                                  | CREATE INDEX menu_items_category_idx ON menu.items USING btree (company_id, category_id, status, name, id)
+ menu         | items          | menu_items_directory_idx                                 | CREATE INDEX menu_items_directory_idx ON menu.items USING btree (company_id, status, name, id)
+ organization | branches       | branches_company_brand_idx                               | CREATE INDEX branches_company_brand_idx ON organization.branches USING btree (company_id, brand_id)
+ organization | branches       | branches_company_code_unique                             | CREATE UNIQUE INDEX branches_company_code_unique ON organization.branches USING btree (company_id, code)
+ organization | branches       | branches_company_id_unique                               | CREATE UNIQUE INDEX branches_company_id_unique ON organization.branches USING btree (company_id, id)
+ organization | branches       | branches_company_status_idx                              | CREATE INDEX branches_company_status_idx ON organization.branches USING btree (company_id, status)
+ organization | branches       | branches_currency_idx                                    | CREATE INDEX branches_currency_idx ON organization.branches USING btree (currency_code)
+ organization | branches       | branches_pkey                                            | CREATE UNIQUE INDEX branches_pkey ON organization.branches USING btree (id)
+ payments     | payments       | payments_company_id_branch_id_attempt_id_key             | CREATE UNIQUE INDEX payments_company_id_branch_id_attempt_id_key ON payments.payments USING btree (company_id, branch_id, attempt_id)
+ payments     | payments       | payments_company_id_branch_id_id_currency_code_key       | CREATE UNIQUE INDEX payments_company_id_branch_id_id_currency_code_key ON payments.payments USING btree (company_id, branch_id, id, currency_code)
+ payments     | payments       | payments_company_id_branch_id_id_key                     | CREATE UNIQUE INDEX payments_company_id_branch_id_id_key ON payments.payments USING btree (company_id, branch_id, id)
+ payments     | payments       | payments_company_id_method_id_confirmation_reference_key | CREATE UNIQUE INDEX payments_company_id_method_id_confirmation_reference_key ON payments.payments USING btree (company_id, method_id, confirmation_reference)
+ payments     | payments       | payments_pkey                                            | CREATE UNIQUE INDEX payments_pkey ON payments.payments USING btree (id)
+ selling      | orders         | orders_company_id_branch_id_id_key                       | CREATE UNIQUE INDEX orders_company_id_branch_id_id_key ON selling.orders USING btree (company_id, branch_id, id)
+ selling      | orders         | orders_company_id_branch_id_order_number_key             | CREATE UNIQUE INDEX orders_company_id_branch_id_order_number_key ON selling.orders USING btree (company_id, branch_id, order_number)
+ selling      | orders         | orders_pkey                                              | CREATE UNIQUE INDEX orders_pkey ON selling.orders USING btree (id)
+ selling      | orders         | selling_active_order_queue_idx                           | CREATE INDEX selling_active_order_queue_idx ON selling.orders USING btree (company_id, branch_id, created_at DESC, id DESC) WHERE (status <> ALL (ARRAY['COMPLETED'::text, 'CANCELLED'::text]))
+ selling      | orders         | selling_order_currency_identity                          | CREATE UNIQUE INDEX selling_order_currency_identity ON selling.orders USING btree (company_id, branch_id, id, currency_code)
+ selling      | orders         | selling_orders_business_date_idx                         | CREATE INDEX selling_orders_business_date_idx ON selling.orders USING btree (company_id, branch_id, business_date, created_at)
+ selling      | orders         | selling_orders_session_idx                               | CREATE INDEX selling_orders_session_idx ON selling.orders USING btree (company_id, branch_id, session_id)
+ selling      | orders         | selling_orders_status_idx                                | CREATE INDEX selling_orders_status_idx ON selling.orders USING btree (company_id, branch_id, status, created_at)
+(45 rows)
+
+ table_schema |       table_name
+--------------+-------------------------
+ identity     | branch_servers
+ identity     | devices
+ identity     | login_attempts
+ identity     | mfa_authenticators
+ identity     | mfa_recovery_codes
+ identity     | password_reset_tokens
+ identity     | refresh_tokens
+ identity     | sessions
+ identity     | user_credentials
+ identity     | user_invitations
+ identity     | users
+ organization | branches
+ organization | brands
+ organization | companies
+ platform     | backup_jobs
+ platform     | file_access_grants
+ platform     | idempotency_records
+ platform     | inbox_events
+ platform     | job_runs
+ platform     | notification_deliveries
+ platform     | notifications
+ platform     | outbox_events
+ platform     | recovery_verifications
+ platform     | restore_requests
+ platform     | stored_files
+(25 rows)
+
+ROLLBACK

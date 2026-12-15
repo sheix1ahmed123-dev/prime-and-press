@@ -1,0 +1,60 @@
+import { Router } from "express";
+import type { Request } from "express";
+import type { Pool } from "pg";
+import {
+  CustomerChannelsService,
+  ChannelError
+} from "../modules/customer-channels/customer-channels.service.js";
+
+export function createCustomerChannelsRoutes(
+  db: Pool,
+  signingKey: Uint8Array,
+  accessToken: (request: Request) => string
+) {
+  const router = Router();
+  const service = new CustomerChannelsService(db, signingKey);
+
+  router.use((_req, res, next) => {
+    res.setHeader("Cache-Control", "no-store");
+    next();
+  });
+
+  router.get("/:resource", async (req, res, next) => {
+    try {
+      const token = accessToken(req);
+
+      const data = await service.list(
+        token,
+        String(req.params.resource),
+        req.query
+      );
+
+      res.json({ success: true, data });
+    } catch (error) {
+      if (error instanceof ChannelError) {
+        res.status(error.status).json({
+          success: false,
+          error: {
+            code: error.code,
+            message: error.message
+          }
+        });
+        return;
+      }
+
+      next(error);
+    }
+  });
+
+  router.use((_req, res) => {
+    res.status(503).json({
+      success: false,
+      error: {
+        code: "OPERATION_DISABLED",
+        message: "Customer channel operations are not enabled."
+      }
+    });
+  });
+
+  return router;
+}

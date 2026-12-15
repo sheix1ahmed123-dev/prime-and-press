@@ -1,3 +1,4 @@
+import CustomerChannelsWorkspace from "./pages/CustomerChannelsWorkspace";
 import WorkforceWorkspace from "./pages/WorkforceWorkspace";
 import SupplyChainWorkspace from "./pages/SupplyChainWorkspace";
 import FinanceWorkspace from "./pages/FinanceWorkspace";
@@ -52,6 +53,7 @@ function App() {
           element={<NotFoundPage />}
         />
 
+      <Route path="/customer-channels" element={<CustomerChannelsWorkspace />} />
       </Routes>
     </BrowserRouter>
   );

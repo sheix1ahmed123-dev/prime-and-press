@@ -1,0 +1,25 @@
+{
+    "phase":  8,
+    "modules":  [
+                    21,
+                    28,
+                    7,
+                    11,
+                    12,
+                    5
+                ],
+    "schemaCount":  6,
+    "tableCount":  59,
+    "candidateFile":  "036-phase-08-customers-channels.candidate.sql",
+    "sha256":  "CAB2B6C4F502CC445F3780D63B3096D2D05FE7C5BD5447C0FC518A5521BA4202",
+    "structuralRehearsal":  "PASS",
+    "behavioralChecksPassed":  8,
+    "apiResources":  22,
+    "ownerProjectionChecks":  "PASS",
+    "runtimeProjectionChecks":  "PENDING",
+    "concurrencyVerification":  "PENDING",
+    "runtimeAccess":  "DENIED",
+    "operationalWrites":  "DISABLED",
+    "physicalApproval":  "PENDING",
+    "permanentMigrationApplied":  false
+}

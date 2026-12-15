@@ -2223,3 +2223,94 @@ Formal completion: 2/5.
 Remaining integration and operational release gates retained.
 
 Next: Phase 8 combined development.
+
+## Phase 8 - Customers and Channels
+
+Combined module specification: APPROVED.
+Modules: 21, 28, 7, 11, 12, 5.
+Logical schema proposal: PREPARED.
+Proposed schemas: 6.
+Proposed tables: 58.
+Combined business rules: 95.
+Essential verification scenarios: 33 planned.
+Dependency inspection: EXECUTED.
+Physical SQL: PENDING.
+Physical schema approval: PENDING.
+Migration 036: NOT APPLIED.
+Operational writes: DISABLED.
+External integrations: NOT VERIFIED.
+
+Formal Phase 8 progress: 1/5.
+
+## Phase 8 - Physical schema rehearsal
+
+Combined physical schema: PREPARED.
+Physical tables: 59.
+Schemas: 6.
+Customer-order mapping: ADDED.
+Physical SHA256: 5D83E1C062ED7C4C438C87CD1E30855017B8305B169EE08092AEC6ABA29387FC
+Structural rollback rehearsal: PASS.
+Booking exclusion constraints: 2 present.
+Write gates: 59 present.
+Immutable history triggers: 10 present.
+Restricted permissions: 17 defined.
+Runtime privileges: DENIED.
+Behavioral and concurrency tests: PENDING.
+Physical schema approval: PENDING.
+Migration 036: NOT APPLIED.
+
+Formal Phase 8 progress: 1/5.
+
+## Phase 8 - Refined physical candidate
+
+Physical tables: 59.
+Refined candidate SHA256: CAB2B6C4F502CC445F3780D63B3096D2D05FE7C5BD5447C0FC518A5521BA4202
+Structural rehearsal: PASS.
+Essential behavioral checks: 8/8 PASS.
+Restricted API resources: 22.
+Owner projection checks: 22/22 PASS.
+Runtime privileges: DENIED.
+Operational writes: DISABLED.
+Concurrency verification: PENDING.
+Physical approval: PENDING.
+Migration 036: NOT APPLIED.
+
+Formal Phase 8 progress: 1/5.
+
+## Phase 8 - Restricted implementation
+
+Physical schema: APPROVED.
+Migration 036: APPLIED.
+Migration SHA256: C1EE043CA4D1C27D44C417622A86E1AC19BBEFDEBD39CF61E6F17F80A52017EE
+Registered migrations: 36.
+Physical tables: 59.
+Restricted API resources: 22.
+Database runtime projections: PASS.
+Backend compilation and targeted tests: PASS.
+Frontend six-module workspace: IMPLEMENTED.
+Frontend build and lint: PASS.
+Operational writes: DISABLED.
+Public ordering: DISABLED.
+Authenticated integration: PENDING.
+Git checkpoint: PENDING.
+
+Formal Phase 8 progress: 2/5.
+Restricted implementation steps 8.3 and 8.4 prepared.
+
+## Phase 8 - Restricted foundation checkpoint
+
+Migration 036: APPLIED AND VERIFIED.
+Migration SHA256: C1EE043CA4D1C27D44C417622A86E1AC19BBEFDEBD39CF61E6F17F80A52017EE
+Registered migrations: 36.
+Physical tables: 59.
+Restricted API resources: 22.
+Unauthenticated API checks: 22/22 PASS.
+Browser module checks: 6/6 PASS (user confirmed).
+Backend health and readiness: PASS.
+Frontend HTTP: PASS.
+Operational writes: DISABLED.
+Public ordering: DISABLED.
+Restricted foundation steps: 5/5.
+Formal Phase 8 progress: 2/5.
+Full operational and production verification: PENDING.
+Next phase: Phase 9 - Multi-branch, central kitchen and hotel integration.
