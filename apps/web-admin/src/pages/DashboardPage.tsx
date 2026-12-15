@@ -358,6 +358,30 @@ export function DashboardPage() {
     Open Control Modules
   </a>
 </section>
+<section style={{
+    background: "#ffffff",
+    border: "1px solid #dddddd",
+    borderRadius: "12px",
+    padding: "20px",
+    marginBottom: "16px"
+}}>
+    <h2>Integrations</h2>
+    <p>Inspect external providers, connections, webhooks and API resources.</p>
+    <a
+        href="/integrations"
+        style={{
+            display: "inline-block",
+            padding: "10px 16px",
+            background: "#f1f1f1",
+            color: "#222222",
+            border: "1px solid #dddddd",
+            borderRadius: "8px",
+            textDecoration: "none"
+        }}
+    >
+        Open integrations
+    </a>
+</section>
 <ManagementPanel />
         <SettingsPanel />
         <InvitationPanel />

@@ -1,3 +1,4 @@
+import IntegrationsWorkspace from "./pages/IntegrationsWorkspace";
 import ControlModulesWorkspace from "./pages/ControlModulesWorkspace";
 import CustomerChannelsWorkspace from "./pages/CustomerChannelsWorkspace";
 import EnterpriseOperationsWorkspace from "./pages/EnterpriseOperationsWorkspace";
@@ -58,6 +59,7 @@ function App() {
       <Route path="/customer-channels" element={<CustomerChannelsWorkspace />} />
         <Route path="/enterprise-operations" element={<EnterpriseOperationsWorkspace />} />
         <Route path="/control-modules" element={<ControlModulesWorkspace />} />
+      <Route path="/integrations" element={<IntegrationsWorkspace />} />
       </Routes>
     </BrowserRouter>
   );

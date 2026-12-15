@@ -1,0 +1,502 @@
+CREATE SCHEMA integrations AUTHORIZATION prime_press_owner;
+
+CREATE TABLE integrations.providers (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    company_id uuid NOT NULL REFERENCES organization.companies(id),
+    code varchar(64) NOT NULL CHECK (code ~ '^[A-Z][A-Z0-9_]{1,63}$'),
+    name varchar(160) NOT NULL CHECK (length(trim(name)) > 0),
+    category varchar(32) NOT NULL CHECK (
+        category IN (
+            'TAX','PAYMENT','WALLET','DELIVERY',
+            'COMMUNICATION','BIOMETRIC','PRINTER',
+            'PMS','ACCOUNTING','MAPS'
+        )
+    ),
+    status varchar(20) NOT NULL DEFAULT 'DISABLED'
+        CHECK (status IN ('DISABLED','ACTIVE','RETIRED')),
+    created_at timestamptz NOT NULL DEFAULT now(),
+    UNIQUE(company_id,id),
+    UNIQUE(company_id,code)
+);
+
+CREATE TABLE integrations.provider_capabilities (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    company_id uuid NOT NULL,
+    provider_id uuid NOT NULL,
+    operation_code varchar(100) NOT NULL
+        CHECK (operation_code ~ '^[a-z][a-z0-9_.]{1,99}$'),
+    direction varchar(10) NOT NULL
+        CHECK (direction IN ('INBOUND','OUTBOUND')),
+    status varchar(20) NOT NULL DEFAULT 'DISABLED'
+        CHECK (status IN ('DISABLED','ACTIVE','RETIRED')),
+    created_at timestamptz NOT NULL DEFAULT now(),
+    UNIQUE(company_id,id),
+    UNIQUE(company_id,provider_id,operation_code,direction),
+    UNIQUE(company_id,provider_id,id),
+    FOREIGN KEY(company_id,provider_id)
+        REFERENCES integrations.providers(company_id,id)
+);
+
+CREATE TABLE integrations.connections (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    company_id uuid NOT NULL,
+    branch_id uuid NOT NULL,
+    provider_id uuid NOT NULL,
+    connection_code varchar(80) NOT NULL,
+    environment varchar(12) NOT NULL
+        CHECK (environment IN ('SANDBOX','PRODUCTION')),
+    status varchar(20) NOT NULL DEFAULT 'DISABLED'
+        CHECK (status IN ('DISABLED','RETIRED')),
+    verification_status varchar(20) NOT NULL DEFAULT 'NOT_VERIFIED'
+        CHECK (verification_status = 'NOT_VERIFIED'),
+    version bigint NOT NULL DEFAULT 1 CHECK (version > 0),
+    created_at timestamptz NOT NULL DEFAULT now(),
+    updated_at timestamptz NOT NULL DEFAULT now(),
+    CHECK (updated_at >= created_at),
+    UNIQUE(company_id,id),
+    UNIQUE(company_id,branch_id,id),
+    UNIQUE(company_id,branch_id,id,provider_id),
+    UNIQUE(company_id,branch_id,id,environment),
+    UNIQUE(company_id,branch_id,connection_code,environment),
+    FOREIGN KEY(company_id,branch_id)
+        REFERENCES organization.branches(company_id,id),
+    FOREIGN KEY(company_id,provider_id)
+        REFERENCES integrations.providers(company_id,id)
+);
+
+CREATE TABLE integrations.credential_references (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    company_id uuid NOT NULL,
+    branch_id uuid NOT NULL,
+    connection_id uuid NOT NULL,
+    credential_kind varchar(32) NOT NULL CHECK (
+        credential_kind IN (
+            'API_KEY','CLIENT_SECRET','SIGNING_KEY',
+            'CERTIFICATE','ACCESS_TOKEN'
+        )
+    ),
+    secret_reference_id uuid NOT NULL,
+    credential_version integer NOT NULL CHECK (credential_version > 0),
+    status varchar(20) NOT NULL DEFAULT 'DISABLED'
+        CHECK (status IN ('DISABLED','REVOKED')),
+    created_at timestamptz NOT NULL DEFAULT now(),
+    expires_at timestamptz,
+    CHECK (expires_at IS NULL OR expires_at > created_at),
+    UNIQUE(company_id,branch_id,id),
+    UNIQUE(company_id,branch_id,connection_id,
+           credential_kind,credential_version),
+    FOREIGN KEY(company_id,branch_id,connection_id)
+        REFERENCES integrations.connections(company_id,branch_id,id)
+);
+
+CREATE TABLE integrations.connection_verifications (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    company_id uuid NOT NULL,
+    branch_id uuid NOT NULL,
+    connection_id uuid NOT NULL,
+    environment varchar(12) NOT NULL DEFAULT 'SANDBOX'
+        CHECK (environment = 'SANDBOX'),
+    verification_event_id uuid NOT NULL,
+    result varchar(20) NOT NULL
+        CHECK (result IN ('PASS','FAIL','BLOCKED')),
+    evidence_digest bytea,
+    verified_by uuid NOT NULL,
+    verified_at timestamptz NOT NULL DEFAULT now(),
+    CHECK (
+        evidence_digest IS NULL
+        OR octet_length(evidence_digest) = 32
+    ),
+    CHECK (result <> 'PASS' OR evidence_digest IS NOT NULL),
+    UNIQUE(company_id,verification_event_id),
+    UNIQUE(company_id,branch_id,id),
+    FOREIGN KEY(company_id,branch_id,connection_id,environment)
+        REFERENCES integrations.connections(
+            company_id,branch_id,id,environment
+        ),
+    FOREIGN KEY(company_id,verified_by)
+        REFERENCES identity.users(company_id,id)
+);
+
+CREATE TABLE integrations.connection_status_history (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    company_id uuid NOT NULL,
+    branch_id uuid NOT NULL,
+    connection_id uuid NOT NULL,
+    event_id uuid NOT NULL,
+    previous_status varchar(20) CHECK (
+        previous_status IN ('DISABLED','RETIRED')
+    ),
+    new_status varchar(20) NOT NULL CHECK (
+        new_status IN ('DISABLED','RETIRED')
+    ),
+    reason_code varchar(80) NOT NULL,
+    occurred_at timestamptz NOT NULL DEFAULT now(),
+    CHECK (previous_status IS DISTINCT FROM new_status),
+    UNIQUE(company_id,event_id),
+    UNIQUE(company_id,branch_id,id),
+    FOREIGN KEY(company_id,branch_id,connection_id)
+        REFERENCES integrations.connections(company_id,branch_id,id)
+);
+
+CREATE TABLE integrations.webhook_endpoints (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    company_id uuid NOT NULL,
+    branch_id uuid NOT NULL,
+    connection_id uuid NOT NULL,
+    endpoint_key uuid NOT NULL DEFAULT gen_random_uuid(),
+    signature_scheme varchar(30) NOT NULL CHECK (
+        signature_scheme IN (
+            'HMAC_SHA256','ASYMMETRIC','MTLS','UNCONFIGURED'
+        )
+    ),
+    replay_window_seconds integer NOT NULL DEFAULT 300
+        CHECK (replay_window_seconds BETWEEN 30 AND 900),
+    max_payload_bytes integer NOT NULL DEFAULT 262144
+        CHECK (max_payload_bytes BETWEEN 1024 AND 1048576),
+    status varchar(20) NOT NULL DEFAULT 'DISABLED'
+        CHECK (status IN ('DISABLED','RETIRED')),
+    created_at timestamptz NOT NULL DEFAULT now(),
+    UNIQUE(endpoint_key),
+    UNIQUE(company_id,branch_id,id),
+    UNIQUE(company_id,branch_id,connection_id,id),
+    FOREIGN KEY(company_id,branch_id,connection_id)
+        REFERENCES integrations.connections(company_id,branch_id,id)
+);
+
+CREATE TABLE integrations.webhook_receipts (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    company_id uuid NOT NULL,
+    branch_id uuid NOT NULL,
+    connection_id uuid NOT NULL,
+    endpoint_id uuid NOT NULL,
+    external_event_id varchar(200) NOT NULL
+        CHECK (length(trim(external_event_id)) > 0),
+    payload_digest bytea NOT NULL
+        CHECK (octet_length(payload_digest) = 32),
+    signature_verified boolean NOT NULL DEFAULT false,
+    processing_status varchar(20) NOT NULL DEFAULT 'REJECTED'
+        CHECK (processing_status IN ('REJECTED','QUARANTINED')),
+    received_at timestamptz NOT NULL DEFAULT now(),
+    UNIQUE(company_id,branch_id,id),
+    UNIQUE(company_id,branch_id,connection_id,external_event_id),
+    FOREIGN KEY(company_id,branch_id,connection_id,endpoint_id)
+        REFERENCES integrations.webhook_endpoints(
+            company_id,branch_id,connection_id,id
+        )
+);
+
+CREATE TABLE integrations.integration_requests (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    company_id uuid NOT NULL,
+    branch_id uuid NOT NULL,
+    connection_id uuid NOT NULL,
+    provider_id uuid NOT NULL,
+    capability_id uuid NOT NULL,
+    idempotency_key varchar(128) NOT NULL
+        CHECK (length(trim(idempotency_key)) > 0),
+    request_digest bytea NOT NULL
+        CHECK (octet_length(request_digest) = 32),
+    status varchar(20) NOT NULL DEFAULT 'BLOCKED'
+        CHECK (status IN ('BLOCKED','CANCELLED')),
+    max_attempts smallint NOT NULL DEFAULT 3
+        CHECK (max_attempts BETWEEN 1 AND 10),
+    timeout_ms integer NOT NULL DEFAULT 10000
+        CHECK (timeout_ms BETWEEN 1000 AND 60000),
+    created_at timestamptz NOT NULL DEFAULT now(),
+    UNIQUE(company_id,branch_id,id),
+    UNIQUE(company_id,branch_id,connection_id,id),
+    UNIQUE(company_id,branch_id,connection_id,idempotency_key),
+    FOREIGN KEY(company_id,branch_id,connection_id,provider_id)
+        REFERENCES integrations.connections(
+            company_id,branch_id,id,provider_id
+        ),
+    FOREIGN KEY(company_id,provider_id,capability_id)
+        REFERENCES integrations.provider_capabilities(
+            company_id,provider_id,id
+        )
+);
+
+CREATE TABLE integrations.integration_attempts (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    company_id uuid NOT NULL,
+    branch_id uuid NOT NULL,
+    request_id uuid NOT NULL,
+    attempt_number smallint NOT NULL
+        CHECK (attempt_number BETWEEN 1 AND 10),
+    result varchar(20) NOT NULL CHECK (
+        result IN ('BLOCKED','FAILED','TIMEOUT','SUCCEEDED')
+    ),
+    http_status smallint CHECK (http_status BETWEEN 100 AND 599),
+    safe_error_code varchar(80),
+    started_at timestamptz NOT NULL,
+    finished_at timestamptz NOT NULL,
+    CHECK (finished_at >= started_at),
+    UNIQUE(company_id,branch_id,id),
+    UNIQUE(company_id,branch_id,request_id,attempt_number),
+    FOREIGN KEY(company_id,branch_id,request_id)
+        REFERENCES integrations.integration_requests(
+            company_id,branch_id,id
+        )
+);
+
+CREATE TABLE integrations.dead_letter_records (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    company_id uuid NOT NULL,
+    branch_id uuid NOT NULL,
+    request_id uuid NOT NULL,
+    reason_code varchar(80) NOT NULL,
+    status varchar(20) NOT NULL DEFAULT 'OPEN'
+        CHECK (status IN ('OPEN','DISMISSED')),
+    created_at timestamptz NOT NULL DEFAULT now(),
+    UNIQUE(company_id,branch_id,id),
+    UNIQUE(company_id,branch_id,request_id),
+    FOREIGN KEY(company_id,branch_id,request_id)
+        REFERENCES integrations.integration_requests(
+            company_id,branch_id,id
+        )
+);
+
+CREATE TABLE integrations.fiscal_submissions (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    company_id uuid NOT NULL,
+    branch_id uuid NOT NULL,
+    connection_id uuid NOT NULL,
+    request_id uuid NOT NULL,
+    bill_id uuid NOT NULL,
+    submission_key uuid NOT NULL,
+    status varchar(20) NOT NULL DEFAULT 'BLOCKED'
+        CHECK (status IN ('BLOCKED','CANCELLED')),
+    created_at timestamptz NOT NULL DEFAULT now(),
+    UNIQUE(company_id,branch_id,id),
+    UNIQUE(company_id,submission_key),
+    UNIQUE(company_id,branch_id,request_id),
+    FOREIGN KEY(company_id,branch_id,connection_id,request_id)
+        REFERENCES integrations.integration_requests(
+            company_id,branch_id,connection_id,id
+        ),
+    FOREIGN KEY(company_id,branch_id,bill_id)
+        REFERENCES billing.bills(company_id,branch_id,id)
+);
+
+CREATE TABLE integrations.accounting_exports (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    company_id uuid NOT NULL,
+    branch_id uuid NOT NULL,
+    connection_id uuid NOT NULL,
+    request_id uuid NOT NULL,
+    export_key uuid NOT NULL,
+    export_format varchar(10) NOT NULL
+        CHECK (export_format IN ('CSV','API')),
+    period_start date NOT NULL,
+    period_end date NOT NULL,
+    status varchar(20) NOT NULL DEFAULT 'BLOCKED'
+        CHECK (status IN ('BLOCKED','CANCELLED')),
+    created_at timestamptz NOT NULL DEFAULT now(),
+    CHECK (period_end >= period_start),
+    UNIQUE(company_id,branch_id,id),
+    UNIQUE(company_id,export_key),
+    UNIQUE(company_id,branch_id,request_id),
+    FOREIGN KEY(company_id,branch_id,connection_id,request_id)
+        REFERENCES integrations.integration_requests(
+            company_id,branch_id,connection_id,id
+        )
+);
+
+CREATE TABLE integrations.api_clients (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    company_id uuid NOT NULL,
+    branch_id uuid NOT NULL,
+    client_code varchar(80) NOT NULL,
+    name varchar(160) NOT NULL,
+    status varchar(20) NOT NULL DEFAULT 'DISABLED'
+        CHECK (status IN ('DISABLED','REVOKED')),
+    created_at timestamptz NOT NULL DEFAULT now(),
+    UNIQUE(company_id,branch_id,id),
+    UNIQUE(company_id,branch_id,client_code),
+    FOREIGN KEY(company_id,branch_id)
+        REFERENCES organization.branches(company_id,id)
+);
+
+CREATE TABLE integrations.api_client_keys (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    company_id uuid NOT NULL,
+    branch_id uuid NOT NULL,
+    client_id uuid NOT NULL,
+    key_identifier uuid NOT NULL DEFAULT gen_random_uuid(),
+    key_digest bytea NOT NULL
+        CHECK (octet_length(key_digest) = 32),
+    status varchar(20) NOT NULL DEFAULT 'DISABLED'
+        CHECK (status IN ('DISABLED','REVOKED')),
+    created_at timestamptz NOT NULL DEFAULT now(),
+    expires_at timestamptz NOT NULL,
+    revoked_at timestamptz,
+    CHECK (expires_at > created_at),
+    CHECK (revoked_at IS NULL OR revoked_at >= created_at),
+    CHECK ((status = 'REVOKED') = (revoked_at IS NOT NULL)),
+    UNIQUE(key_identifier),
+    UNIQUE(key_digest),
+    UNIQUE(company_id,branch_id,id),
+    FOREIGN KEY(company_id,branch_id,client_id)
+        REFERENCES integrations.api_clients(company_id,branch_id,id)
+);
+
+-- Operational write protection.
+
+CREATE FUNCTION integrations.block_unverified_write()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    RAISE EXCEPTION 'Integration operation is disabled pending verification'
+        USING ERRCODE = '55000';
+END;
+$$;
+
+CREATE FUNCTION integrations.protect_history()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    RAISE EXCEPTION 'Integration history is immutable'
+        USING ERRCODE = '55000';
+END;
+$$;
+
+DO $$
+DECLARE
+    item record;
+    history_table text;
+    timestamp_column text;
+BEGIN
+    FOR item IN
+        SELECT table_name
+        FROM information_schema.tables
+        WHERE table_schema = 'integrations'
+          AND table_type = 'BASE TABLE'
+        ORDER BY table_name
+    LOOP
+        EXECUTE format(
+            'CREATE TRIGGER z_phase11_write_gate
+             BEFORE INSERT OR UPDATE OR DELETE
+             ON integrations.%I
+             FOR EACH ROW
+             EXECUTE FUNCTION integrations.block_unverified_write()',
+            item.table_name
+        );
+
+        EXECUTE format(
+            'CREATE TRIGGER z_phase11_truncate_gate
+             BEFORE TRUNCATE
+             ON integrations.%I
+             FOR EACH STATEMENT
+             EXECUTE FUNCTION integrations.block_unverified_write()',
+            item.table_name
+        );
+
+        timestamp_column := CASE item.table_name
+            WHEN 'connection_verifications' THEN 'verified_at'
+            WHEN 'connection_status_history' THEN 'occurred_at'
+            WHEN 'webhook_receipts' THEN 'received_at'
+            WHEN 'integration_attempts' THEN 'started_at'
+            ELSE 'created_at'
+        END;
+
+        IF NOT EXISTS (
+            SELECT 1
+            FROM information_schema.columns c
+            WHERE c.table_schema = 'integrations'
+              AND c.table_name = item.table_name
+              AND c.column_name = timestamp_column
+              AND c.data_type = 'timestamp with time zone'
+        ) THEN
+            RAISE EXCEPTION
+                'Missing timestamp column %.%',
+                item.table_name,
+                timestamp_column;
+        END IF;
+
+        IF item.table_name IN (
+            'providers',
+            'provider_capabilities'
+        ) THEN
+
+            EXECUTE format(
+                'CREATE INDEX %I ON integrations.%I
+                 (company_id,%I DESC,id)',
+                'ix_' || item.table_name || '_scope',
+                item.table_name,
+                timestamp_column
+            );
+
+        ELSE
+
+            EXECUTE format(
+                'CREATE INDEX %I ON integrations.%I
+                 (company_id,branch_id,%I DESC,id)',
+                'ix_' || item.table_name || '_scope',
+                item.table_name,
+                timestamp_column
+            );
+
+        END IF;
+
+        RAISE NOTICE 'SCOPE INDEX: % using %',
+            item.table_name,
+            timestamp_column;
+
+    END LOOP;
+
+    FOREACH history_table IN ARRAY ARRAY[
+        'connection_verifications',
+        'connection_status_history',
+        'webhook_receipts',
+        'integration_attempts'
+    ]
+    LOOP
+        EXECUTE format(
+            'CREATE TRIGGER a_phase11_immutable_history
+             BEFORE UPDATE OR DELETE
+             ON integrations.%I
+             FOR EACH ROW
+             EXECUTE FUNCTION integrations.protect_history()',
+            history_table
+        );
+    END LOOP;
+END;
+$$;
+
+REVOKE ALL ON SCHEMA integrations
+FROM PUBLIC, prime_press_runtime, prime_press_auth, prime_press_worker;
+
+REVOKE ALL ON ALL TABLES IN SCHEMA integrations
+FROM PUBLIC, prime_press_runtime, prime_press_auth, prime_press_worker;
+
+REVOKE ALL ON ALL FUNCTIONS IN SCHEMA integrations
+FROM PUBLIC, prime_press_runtime, prime_press_auth, prime_press_worker;
+
+INSERT INTO access.permissions (
+    code,module_code,name,description,
+    identity_domain,is_sensitive,requires_approval,status
+)
+SELECT
+    code,30,name,
+    'Phase 11 restricted integration permission',
+    'STAFF',true,requires_approval,'ACTIVE'
+FROM (VALUES
+    ('integrations.providers.read','Read integration providers',false),
+    ('integrations.connections.read','Read connections',false),
+    ('integrations.verifications.read','Read verification evidence',false),
+    ('integrations.webhooks.read','Read webhook metadata',false),
+    ('integrations.requests.read','Read integration requests',false),
+    ('integrations.fiscal.read','Read fiscal submissions',false),
+    ('integrations.exports.read','Read accounting exports',false),
+    ('integrations.clients.read','Read API clients',false),
+    ('integrations.providers.manage','Manage providers',true),
+    ('integrations.connections.manage','Manage connections',true),
+    ('integrations.credentials.rotate','Rotate credentials',true),
+    ('integrations.connections.activate','Activate connections',true),
+    ('integrations.webhooks.manage','Manage webhooks',true),
+    ('integrations.requests.retry','Retry integration requests',true),
+    ('integrations.exports.execute','Execute accounting exports',true),
+    ('integrations.clients.manage','Manage API clients',true)
+) AS p(code,name,requires_approval);
