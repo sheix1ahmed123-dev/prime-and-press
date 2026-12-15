@@ -1,0 +1,581 @@
+{
+  "phase": 6,
+  "title": "Procurement, Suppliers and Warehouse Management",
+  "status": "PENDING_SCHEMA_APPROVAL",
+  "specificationApproved": true,
+  "modules": [14, 15, 16],
+  "baselineCommit": "a9f0080",
+  "expectedBaselineMigration": 33,
+  "proposedMigration": 34,
+  "newTableCount": 32,
+  "schemas": {
+    "procurement": [
+      {
+        "name": "purchase_requisitions",
+        "scope": "BRANCH",
+        "fields": [
+          "id", "company_id", "branch_id",
+          "requisition_number", "requested_by",
+          "required_on", "status", "reason",
+          "approval_request_id", "version"
+        ],
+        "constraints": [
+          "Unique company and branch requisition number",
+          "Scoped requester and approval references",
+          "Controlled status transitions"
+        ]
+      },
+      {
+        "name": "purchase_requisition_lines",
+        "scope": "BRANCH",
+        "fields": [
+          "id", "company_id", "branch_id",
+          "requisition_id", "ingredient_id",
+          "unit_id", "requested_quantity",
+          "base_quantity", "notes"
+        ],
+        "constraints": [
+          "Positive requested and base quantities",
+          "Scoped requisition and ingredient references",
+          "Verified unit conversion"
+        ]
+      },
+      {
+        "name": "rfqs",
+        "scope": "BRANCH",
+        "fields": [
+          "id", "company_id", "branch_id",
+          "rfq_number", "requisition_id",
+          "currency_code", "submission_deadline",
+          "status", "created_by", "version"
+        ],
+        "constraints": [
+          "Unique scoped RFQ number",
+          "Valid currency",
+          "Controlled RFQ lifecycle"
+        ]
+      },
+      {
+        "name": "rfq_lines",
+        "scope": "BRANCH",
+        "fields": [
+          "id", "company_id", "branch_id",
+          "rfq_id", "requisition_line_id",
+          "ingredient_id", "unit_id",
+          "requested_quantity", "base_quantity"
+        ],
+        "constraints": [
+          "Positive quantities",
+          "Ingredient and unit consistency",
+          "Scoped RFQ reference"
+        ]
+      },
+      {
+        "name": "rfq_suppliers",
+        "scope": "BRANCH",
+        "fields": [
+          "id", "company_id", "branch_id",
+          "rfq_id", "supplier_id",
+          "invited_at", "response_status"
+        ],
+        "constraints": [
+          "Unique supplier per RFQ",
+          "Active and authorized supplier"
+        ]
+      },
+      {
+        "name": "supplier_quotations",
+        "scope": "BRANCH",
+        "fields": [
+          "id", "company_id", "branch_id",
+          "rfq_supplier_id", "supplier_id",
+          "quotation_number", "currency_code",
+          "valid_until", "delivery_days",
+          "status", "version"
+        ],
+        "constraints": [
+          "Supplier matches RFQ invitation",
+          "Nonnegative delivery days",
+          "Valid quotation expiry"
+        ]
+      },
+      {
+        "name": "supplier_quotation_lines",
+        "scope": "BRANCH",
+        "fields": [
+          "id", "company_id", "branch_id",
+          "quotation_id", "rfq_line_id",
+          "offered_quantity", "unit_price",
+          "discount_minor", "tax_minor",
+          "total_minor"
+        ],
+        "constraints": [
+          "Positive quantity",
+          "Nonnegative monetary values",
+          "Unique RFQ line per quotation",
+          "Server-calculated totals"
+        ]
+      },
+      {
+        "name": "purchase_orders",
+        "scope": "BRANCH",
+        "fields": [
+          "id", "company_id", "branch_id",
+          "supplier_id", "quotation_id",
+          "order_number", "currency_code",
+          "ordered_on", "expected_on",
+          "subtotal_minor", "discount_minor",
+          "tax_minor", "total_minor",
+          "status", "created_by",
+          "approval_request_id",
+          "idempotency_key", "version"
+        ],
+        "constraints": [
+          "Unique scoped purchase order number",
+          "Unique scoped idempotency key",
+          "Exact approval payload binding",
+          "Immutable approved commercial values",
+          "Server-calculated totals"
+        ]
+      },
+      {
+        "name": "purchase_order_lines",
+        "scope": "BRANCH",
+        "fields": [
+          "id", "company_id", "branch_id",
+          "purchase_order_id", "quotation_line_id",
+          "ingredient_id", "unit_id",
+          "ordered_quantity", "base_quantity",
+          "unit_price", "discount_minor",
+          "tax_minor", "total_minor"
+        ],
+        "constraints": [
+          "Positive ordered quantity",
+          "Verified conversion snapshot",
+          "Immutable approved line values",
+          "Nonnegative monetary values"
+        ]
+      },
+      {
+        "name": "goods_receipts",
+        "scope": "BRANCH",
+        "fields": [
+          "id", "company_id", "branch_id",
+          "purchase_order_id", "warehouse_id",
+          "receipt_number", "delivery_reference",
+          "received_by", "received_at",
+          "business_date", "status",
+          "idempotency_key", "version"
+        ],
+        "constraints": [
+          "Unique scoped receipt number",
+          "Unique scoped idempotency key",
+          "Authorized warehouse and purchase order",
+          "Posting disabled until verified"
+        ]
+      },
+      {
+        "name": "goods_receipt_lines",
+        "scope": "BRANCH",
+        "fields": [
+          "id", "company_id", "branch_id",
+          "receipt_id", "purchase_order_line_id",
+          "ingredient_id", "received_quantity",
+          "accepted_quantity", "rejected_quantity",
+          "base_accepted_quantity", "batch_id",
+          "stock_movement_id", "quality_notes"
+        ],
+        "constraints": [
+          "Accepted plus rejected equals received",
+          "Cumulative receiving cannot exceed approved quantity",
+          "Unique stock movement reference",
+          "Ingredient matches purchase order line"
+        ]
+      },
+      {
+        "name": "purchase_returns",
+        "scope": "BRANCH",
+        "fields": [
+          "id", "company_id", "branch_id",
+          "goods_receipt_id", "supplier_id",
+          "return_number", "reason", "status",
+          "requested_by", "approval_request_id",
+          "idempotency_key", "version"
+        ],
+        "constraints": [
+          "Return supplier matches original receipt",
+          "Unique scoped return number",
+          "Approved return required before posting"
+        ]
+      },
+      {
+        "name": "purchase_return_lines",
+        "scope": "BRANCH",
+        "fields": [
+          "id", "company_id", "branch_id",
+          "purchase_return_id",
+          "goods_receipt_line_id",
+          "ingredient_id", "batch_id",
+          "returned_quantity",
+          "base_returned_quantity",
+          "stock_movement_id"
+        ],
+        "constraints": [
+          "Positive returned quantity",
+          "Cumulative returns cannot exceed accepted quantity",
+          "Unique stock movement reference"
+        ]
+      },
+      {
+        "name": "invoice_matches",
+        "scope": "BRANCH",
+        "fields": [
+          "id", "company_id", "branch_id",
+          "supplier_id", "purchase_order_id",
+          "supplier_invoice_number",
+          "supplier_invoice_normalized",
+          "invoice_date", "currency_code",
+          "invoice_total_minor",
+          "matched_total_minor",
+          "difference_minor",
+          "match_details", "status",
+          "payable_id", "approval_request_id",
+          "idempotency_key", "version"
+        ],
+        "constraints": [
+          "Unique company supplier normalized invoice number",
+          "Unique payable reference",
+          "Three-way line-level quantity and value matching",
+          "Currency consistency",
+          "Liability posting disabled until verified"
+        ]
+      }
+    ],
+    "suppliers": [
+      {
+        "name": "supplier_categories",
+        "scope": "COMPANY",
+        "fields": [
+          "id", "company_id", "code",
+          "name", "status", "version"
+        ],
+        "constraints": [
+          "Unique company category code"
+        ]
+      },
+      {
+        "name": "supplier_category_assignments",
+        "scope": "COMPANY",
+        "fields": [
+          "id", "company_id", "supplier_id",
+          "category_id", "assigned_by"
+        ],
+        "constraints": [
+          "Unique supplier category assignment",
+          "Same-company references"
+        ]
+      },
+      {
+        "name": "supplier_contracts",
+        "scope": "COMPANY",
+        "fields": [
+          "id", "company_id", "supplier_id",
+          "contract_number", "currency_code",
+          "starts_on", "ends_on", "status",
+          "stored_file_id", "approval_request_id",
+          "version"
+        ],
+        "constraints": [
+          "Unique company contract number",
+          "Valid contract date range",
+          "Immutable approved contract terms"
+        ]
+      },
+      {
+        "name": "supplier_contract_lines",
+        "scope": "COMPANY",
+        "fields": [
+          "id", "company_id", "contract_id",
+          "ingredient_id", "unit_id",
+          "unit_price", "minimum_quantity",
+          "maximum_quantity"
+        ],
+        "constraints": [
+          "Nonnegative price",
+          "Valid minimum and maximum quantities",
+          "Immutable approved contract lines"
+        ]
+      },
+      {
+        "name": "supplier_payment_terms",
+        "scope": "COMPANY",
+        "fields": [
+          "id", "company_id", "supplier_id",
+          "effective_from", "effective_until",
+          "credit_days", "credit_limit_minor",
+          "currency_code", "status", "version"
+        ],
+        "constraints": [
+          "Nonnegative credit days and limit",
+          "Nonoverlapping effective periods per currency",
+          "Historical terms retained"
+        ]
+      },
+      {
+        "name": "supplier_evaluations",
+        "scope": "COMPANY",
+        "fields": [
+          "id", "company_id", "supplier_id",
+          "period_start", "period_end",
+          "evaluated_by", "score",
+          "status", "notes", "version"
+        ],
+        "constraints": [
+          "Valid evaluation period",
+          "Score between zero and one hundred",
+          "Final evaluations immutable"
+        ]
+      },
+      {
+        "name": "supplier_evaluation_metrics",
+        "scope": "COMPANY",
+        "fields": [
+          "id", "company_id", "evaluation_id",
+          "metric_code", "numerator",
+          "denominator", "weight",
+          "metric_score", "source_watermark"
+        ],
+        "constraints": [
+          "Unique metric per evaluation",
+          "Positive denominator when score available",
+          "Bounded weights and scores",
+          "Deterministic calculation"
+        ]
+      },
+      {
+        "name": "supplier_status_history",
+        "scope": "COMPANY",
+        "fields": [
+          "id", "company_id", "supplier_id",
+          "previous_status", "new_status",
+          "changed_by", "reason", "changed_at",
+          "approval_request_id"
+        ],
+        "constraints": [
+          "Append-only history",
+          "Valid status transition",
+          "Mandatory change reason"
+        ]
+      }
+    ],
+    "warehouse": [
+      {
+        "name": "warehouses",
+        "scope": "BRANCH",
+        "fields": [
+          "id", "company_id", "branch_id",
+          "stock_location_id", "code",
+          "name", "warehouse_type",
+          "status", "version"
+        ],
+        "constraints": [
+          "Unique scoped warehouse code",
+          "Unique stock location association",
+          "Same-branch stock location"
+        ]
+      },
+      {
+        "name": "warehouse_zones",
+        "scope": "BRANCH",
+        "fields": [
+          "id", "company_id", "branch_id",
+          "warehouse_id", "code", "name",
+          "storage_type", "status", "version"
+        ],
+        "constraints": [
+          "Unique zone code per warehouse",
+          "Scoped warehouse reference"
+        ]
+      },
+      {
+        "name": "warehouse_bins",
+        "scope": "BRANCH",
+        "fields": [
+          "id", "company_id", "branch_id",
+          "zone_id", "code", "name",
+          "status", "version"
+        ],
+        "constraints": [
+          "Unique bin code per zone",
+          "Scoped zone reference"
+        ]
+      },
+      {
+        "name": "stock_batches",
+        "scope": "COMPANY",
+        "fields": [
+          "id", "company_id", "ingredient_id",
+          "supplier_id", "batch_number",
+          "manufactured_on", "expires_on",
+          "status", "version"
+        ],
+        "constraints": [
+          "Unique internal batch identity",
+          "Valid manufacturing and expiry dates",
+          "Ingredient identity immutable",
+          "Expired and quarantined stock restricted"
+        ]
+      },
+      {
+        "name": "stock_batch_movements",
+        "scope": "BRANCH",
+        "fields": [
+          "id", "company_id", "branch_id",
+          "batch_id", "stock_movement_id",
+          "warehouse_bin_id", "base_quantity"
+        ],
+        "constraints": [
+          "Append-only batch allocation history",
+          "Ingredient and location match stock movement",
+          "Batch allocation totals equal ledger movement",
+          "No independent authoritative stock balance"
+        ]
+      },
+      {
+        "name": "stock_transfers",
+        "scope": "MULTI_BRANCH",
+        "fields": [
+          "id", "company_id",
+          "source_branch_id", "destination_branch_id",
+          "source_warehouse_id",
+          "destination_warehouse_id",
+          "transfer_number", "requested_by",
+          "approval_request_id", "status",
+          "idempotency_key", "version"
+        ],
+        "constraints": [
+          "Distinct source and destination warehouses",
+          "Same-company warehouse references",
+          "Source and destination authorization",
+          "Unique transfer number and idempotency key"
+        ]
+      },
+      {
+        "name": "stock_transfer_lines",
+        "scope": "MULTI_BRANCH",
+        "fields": [
+          "id", "company_id", "transfer_id",
+          "ingredient_id", "unit_id",
+          "batch_id", "requested_quantity",
+          "base_requested_quantity"
+        ],
+        "constraints": [
+          "Positive quantities",
+          "Ingredient and batch consistency",
+          "Verified conversion snapshot"
+        ]
+      },
+      {
+        "name": "transfer_dispatches",
+        "scope": "MULTI_BRANCH",
+        "fields": [
+          "id", "company_id", "transfer_id",
+          "transfer_line_id", "source_branch_id",
+          "dispatch_reference", "base_quantity",
+          "dispatched_by", "dispatched_at",
+          "stock_movement_id",
+          "idempotency_key"
+        ],
+        "constraints": [
+          "Cumulative dispatch within approved quantity",
+          "Unique source movement reference",
+          "Append-only confirmed dispatch",
+          "Durable in-transit stock accounting"
+        ]
+      },
+      {
+        "name": "transfer_receipts",
+        "scope": "MULTI_BRANCH",
+        "fields": [
+          "id", "company_id", "transfer_id",
+          "dispatch_id", "destination_branch_id",
+          "receipt_reference", "base_quantity",
+          "received_by", "received_at",
+          "stock_movement_id",
+          "idempotency_key"
+        ],
+        "constraints": [
+          "Cumulative receipts within dispatched quantity",
+          "Unique destination movement reference",
+          "Append-only confirmed receiving",
+          "Preserve transferred batch and cost identity"
+        ]
+      },
+      {
+        "name": "transfer_discrepancies",
+        "scope": "MULTI_BRANCH",
+        "fields": [
+          "id", "company_id", "transfer_id",
+          "dispatch_id", "receipt_id",
+          "discrepancy_type", "base_quantity",
+          "reason", "reported_by",
+          "approval_request_id", "status",
+          "resolution_reference", "version"
+        ],
+        "constraints": [
+          "Positive discrepancy quantity",
+          "Approved and audited resolution",
+          "No automatic stock creation or deletion"
+        ]
+      }
+    ]
+  },
+  "reuseExisting": [
+    "organization.companies",
+    "organization.branches",
+    "identity.users",
+    "configuration.currencies",
+    "access.permissions",
+    "access.roles",
+    "audit.approval_requests",
+    "audit.audit_events",
+    "platform.stored_files",
+    "suppliers.suppliers",
+    "suppliers.supplier_contacts",
+    "suppliers.supplier_addresses",
+    "suppliers.supplier_ingredients",
+    "suppliers.supplier_price_history",
+    "suppliers.supplier_branch_assignments",
+    "suppliers.supplier_documents",
+    "inventory.ingredients",
+    "inventory.units",
+    "inventory.unit_conversions",
+    "inventory.stock_locations",
+    "inventory.stock_balances",
+    "inventory.stock_movements",
+    "finance.payables",
+    "finance.journal_entries",
+    "finance.posting_events"
+  ],
+  "dataStandards": {
+    "primaryKeys": "UUID",
+    "monetaryTotals": "BIGINT minor units",
+    "quantities": "NUMERIC(20,6)",
+    "unitPrices": "Exact NUMERIC with currency-aware rounding",
+    "timestamps": "TIMESTAMPTZ UTC",
+    "businessDates": "Branch timezone and cutoff",
+    "paginationDefault": 25,
+    "paginationMaximum": 100,
+    "maximumDocumentLines": 100,
+    "defaultWriteAccess": "DENIED"
+  },
+  "featureGates": {
+    "stockPostingEnabled": false,
+    "financialPostingEnabled": false,
+    "supplierSettlementEnabled": false,
+    "transferPostingEnabled": false,
+    "automaticApprovalEnabled": false,
+    "externalSupplierIntegrationEnabled": false,
+    "aiEnabled": false
+  }
+}

@@ -226,6 +226,47 @@ export function DashboardPage() {
   </div>
 </section>
 
+<section
+  style={{
+    background: "#fff",
+    border: "1px solid #e2e2e2",
+    borderRadius: "12px",
+    padding: "22px",
+    marginBottom: "20px",
+  }}
+>
+  <h2 style={{
+    fontSize: "18px",
+    fontWeight: 650,
+    marginBottom: "8px",
+  }}>
+    Supply Chain Management
+  </h2>
+
+  <p style={{
+    fontSize: "13px",
+    color: "#666",
+    marginBottom: "16px",
+  }}>
+    Procurement, supplier contracts, warehouses,
+    batches and stock transfers.
+  </p>
+
+  <button
+    type="button"
+    onClick={() => navigate("/supply-chain")}
+    style={{
+      background: "#363636",
+      color: "#fff",
+      padding: "10px 18px",
+      borderRadius: "7px",
+      fontSize: "13px",
+    }}
+  >
+    Open Supply Chain
+  </button>
+</section>
+
 <ManagementPanel />
         <SettingsPanel />
         <InvitationPanel />

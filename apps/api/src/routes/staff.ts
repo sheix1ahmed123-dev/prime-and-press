@@ -1,3 +1,4 @@
+import { createSupplyChainRoutes } from "./supply-chain.js";
 import { createFinanceRoutes } from "./finance.js";
 import { createSellingMutationRoutes } from "./selling-mutations.js";
 import { createSellingRoutes } from "./selling.js";
@@ -190,7 +191,9 @@ export function createStaffRoutes(
     createFinanceRoutes(database, resources.signingKey, accessToken),
   );
 
-  router.use("/selling/mutations",
+  router.use("/supply-chain", createSupplyChainRoutes(database, resources.signingKey, accessToken));
+
+router.use("/selling/mutations",
     createSellingMutationRoutes(database, resources.signingKey, accessToken),
   );
 

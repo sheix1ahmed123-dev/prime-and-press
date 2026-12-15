@@ -1937,3 +1937,154 @@ No unverified functionality is declared production-ready.
 - Phase 5 completion gate: open.
 - Dependency-based parallel development: continue.
 - All 30 modules remain in scope.
+
+## Phase 6 - Combined supply chain design
+
+Modules:
+- 14 Procurement.
+- 15 Supplier and Vendor Management.
+- 16 Warehouse and Stock Transfers.
+
+Step 6.1: combined specification APPROVED.
+Step 6.2: logical schema proposed, approval pending.
+Step 6.3: migrations and backend pending.
+Step 6.4: frontend pending.
+Step 6.5: consolidated verification and checkpoint pending.
+
+Proposed new tables: 32.
+Procurement tables: 14.
+Supplier extension tables: 8.
+Warehouse tables: 10.
+Supply chain business rules: 48.
+
+Baseline Git commit: a9f0080.
+Expected database migration baseline: 33.
+Proposed next migration: 034.
+
+Existing supplier, inventory and finance foundations
+must be reused.
+
+No database changes performed by logical design batch.
+Stock posting and financial settlement remain disabled.
+All 30 modules retained.
+
+Phase 6 progress: 1/5.
+
+## Phase 6 - Corrected physical schema rehearsal
+
+Logical schema: APPROVED.
+Physical schema: structural rehearsal PASS.
+Physical tables: 36.
+
+Stock movement composite key compatibility: PASS.
+Payable branch and currency binding: PASS.
+Restricted role access: PASS.
+All new table writes blocked.
+Rollback: PASS.
+Migration ledger baseline: 33.
+Physical schema SHA256: 98BDA889B68DC9EC252CE5FA1556D6FB413D45BB44F9A7B29921105B67CF84E5.
+
+Permanent migration 034: PENDING.
+Physical schema approval: PENDING.
+Behavioral verification: PENDING.
+Stock and financial posting: DISABLED.
+
+Phase 6 progress: 1/5.
+All 30 modules retained.
+
+## Phase 6 - Restricted supply chain implementation
+
+Step 6.1: specification APPROVED.
+Step 6.2: physical schema APPROVED.
+
+Migration 034: APPLIED.
+Registered migrations: 34.
+Migration SHA256: E47789D422EF614ED630AA24ED90FC485BB95B224E57816E9DDE3993BA5B7872.
+
+New database tables: 36.
+Procurement read resources: 16.
+Supplier extension read resources: 8.
+Warehouse read resources: 12.
+
+Restricted RBAC: PASS.
+SQL resource projections: PASS.
+Backend build: PASS.
+Targeted supply chain tests: PASS.
+Purchase, receiving, returns, invoice and transfer calculations: CREATED.
+
+Authenticated API integration: PENDING.
+Frontend implementation: PENDING.
+Behavioral and concurrency testing: PENDING.
+
+Backup archive readability: PASS.
+Backup restoration: NOT VERIFIED.
+
+Stock, transfer and financial posting: DISABLED.
+Supplier settlement: DISABLED.
+
+Step 6.3: restricted implementation in progress.
+Phase 6 progress: 2/5.
+All 30 modules retained.
+
+## Phase 6 - Combined supply chain frontend
+
+Migration 034: APPLIED.
+Registered migrations: 34.
+Backend targeted tests: 49/49 PASS.
+Restricted SQL resource projections: 36/36 PASS.
+
+Frontend workspace: CREATED.
+Procurement views: 16.
+Supplier extension views: 8.
+Warehouse views: 12.
+Dashboard navigation: CREATED.
+Branch selection and pagination: CREATED.
+Read-only record details: CREATED.
+Responsive white and grey design: CREATED.
+
+Frontend build: PASS.
+Frontend lint: PASS.
+
+Authenticated browser integration: PENDING.
+Live API verification: PENDING.
+Operational transaction workflows: PENDING.
+Stock, transfer and financial posting: DISABLED.
+
+Step 6.3: restricted backend foundation implemented.
+Step 6.4: restricted frontend foundation implemented.
+Phase 6 formal completion progress: 2/5.
+
+All 30 modules retained.
+
+## Phase 6 - Restricted implementation checkpoint
+
+Migration 034: APPLIED AND CHECKSUM VERIFIED.
+Registered migrations: 34.
+New tables: 36.
+Backend read resources: 36.
+Frontend record views: 36.
+Backend targeted tests: 49/49 PASS.
+Frontend build and lint: PASS.
+Backend health and readiness: PASS.
+Unauthenticated supply chain access: BLOCKED.
+Frontend HTTP connectivity: PASS.
+
+Authenticated browser verification: PENDING.
+Operational procurement workflows: PENDING.
+Supplier transaction workflows: PENDING.
+Warehouse transaction workflows: PENDING.
+Behavioral and concurrency verification: PENDING.
+Backup restoration: NOT VERIFIED.
+
+Stock posting: DISABLED.
+Transfer posting: DISABLED.
+Financial posting: DISABLED.
+Supplier settlement: DISABLED.
+
+Phase 6 restricted implementation checkpoint reached.
+Formal completion remains 2/5.
+All 30 modules retained.
+
+Next development batch:
+Phase 7 - HR, Payroll, Attendance, Employee Self-Service,
+Training and Compliance.
