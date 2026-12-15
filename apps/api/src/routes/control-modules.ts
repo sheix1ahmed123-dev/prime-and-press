@@ -23,6 +23,24 @@ export function createControlModulesRoutes(
     next();
   });
 
+  // Restricted resources expose read-only HTTP methods.
+  router.use((req, res, next) => {
+    if (["GET", "HEAD", "OPTIONS"].includes(req.method)) {
+      return next();
+    }
+
+    res.setHeader("Allow", "GET, HEAD, OPTIONS");
+    res.setHeader("Cache-Control", "no-store");
+
+    return res.status(405).json({
+      success: false,
+      error: {
+        code: "METHOD_NOT_ALLOWED",
+        message: "This resource is read-only."
+      }
+    });
+  });
+
   router.get("/:resource", async (req, res, next) => {
     try {
       const token = accessToken(req);
