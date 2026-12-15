@@ -1,7 +1,10 @@
 [CmdletBinding()]
 param(
     [ValidateSet("Plan", "Apply")]
-    [string]$Mode = "Plan"
+    [string]$Mode = "Plan",
+
+    [ValidateSet(5432, 55432)]
+    [int]$Port = 5432
 )
 
 $ErrorActionPreference = "Stop"
@@ -286,7 +289,7 @@ $verify$;
 $arguments = @(
     "-X",
     "-h", "127.0.0.1",
-    "-p", "5432",
+    "-p", "$Port",
     "-U", "prime_press_migrator",
     "-d", $database,
     "-W",

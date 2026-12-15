@@ -57,12 +57,12 @@ let committed = false;
 try {
   if (
     process.env.DB_HOST !== '127.0.0.1' ||
-    process.env.DB_NAME !== 'prime_and_press'
+    process.env.DB_NAME !== 'prime_and_press' || !['5432', '55432'].includes(process.env.DB_PORT)
   ) {
     throw new Error('Unexpected database target');
   }
 
-  console.log('\n--- PERMANENT ADMIN BOOTSTRAP ---');
+  console.log('\n--- CONTROLLED ADMIN BOOTSTRAP ---');
 
   const password = readSecret('New website admin password');
   const confirmation = readSecret('Confirm website admin password');
@@ -89,19 +89,52 @@ try {
     process.env.AUTH_IDENTIFIER_KEY
   );
 
-  const postgresPassword = readSecret('PostgreSQL postgres password');
+  const bootstrapUser = process.env.DB_PORT === '55432'
+    ? 'pp_validation_admin'
+    : 'postgres';
+
+  const confirmationTarget = (
+    await rl.question(
+      `Type ${process.env.DB_NAME}:${process.env.DB_PORT} to confirm database target: `
+    )
+  ).trim();
+
+  if (
+    confirmationTarget !==
+    `${process.env.DB_NAME}:${process.env.DB_PORT}`
+  ) {
+    throw new Error('Database target confirmation failed');
+  }
+
+  const postgresPassword = readSecret('Database administrator password');
 
   db = new pg.Client({
     host: '127.0.0.1',
-    port: 5432,
+    port: Number(process.env.DB_PORT),
     database: 'prime_and_press',
-    user: 'postgres',
+    user: bootstrapUser,
     password: postgresPassword,
     connectionTimeoutMillis: 5000,
     application_name: 'prime-and-press-bootstrap'
   });
 
   await db.connect();
+
+  const targetCheck = await db.query(`
+    SELECT inet_server_port() AS port,
+           current_database() AS database,
+           session_user AS username
+  `);
+
+  const target = targetCheck.rows[0];
+
+  if (
+    target.port !== Number(process.env.DB_PORT) ||
+    target.database !== 'prime_and_press' ||
+    target.username !== bootstrapUser
+  ) {
+    throw new Error('Unsafe bootstrap database target');
+  }
 
   const company = await db.query(`
     SELECT id
@@ -139,7 +172,7 @@ try {
     `${companyId}:${userId}`
   );
 
-  console.log('\nConfigure the permanent KeePassXC entry.');
+  console.log('\nConfigure a dedicated KeePassXC entry.');
   console.log('TOTP setup key:', otpSecret.base32);
   console.log('Algorithm: SHA1');
   console.log('Digits: 6');
@@ -274,6 +307,7 @@ try {
         is_sensitive, requires_approval
       )
       VALUES ($1, 1, $2, 'STAFF', FALSE, FALSE)
+      ON CONFLICT (code) DO UPDATE SET code = EXCLUDED.code
       RETURNING id
     `, [permissionCode, name]);
 
@@ -282,7 +316,14 @@ try {
         company_id, role_id, permission_id,
         identity_domain
       )
-      VALUES ($1, $2, $3, 'STAFF')
+      SELECT $1::uuid, $2::uuid, $3::uuid, 'STAFF'
+      WHERE NOT EXISTS (
+        SELECT 1 FROM access.role_permissions
+        WHERE company_id = $1
+          AND role_id = $2
+          AND permission_id = $3
+          AND revoked_at IS NULL
+      )
     `, [
       companyId,
       roleId,
@@ -347,6 +388,16 @@ try {
         SELECT count(*)::int
         FROM access.role_permissions
         WHERE role_id = $3
+          AND permission_id IN (
+            SELECT id FROM access.permissions
+            WHERE code IN (
+              'organization.company.read',
+              'organization.brands.read',
+              'organization.branches.read'
+            )
+            AND identity_domain = 'STAFF'
+            AND status = 'ACTIVE'
+          )
           AND revoked_at IS NULL
       ) AS permissions
   `, [userId, authenticatorId, roleId]);

@@ -1,0 +1,338 @@
+{
+    "formatVersion":  1,
+    "product":  "Prime \u0026 Press",
+    "database":  "prime_and_press",
+    "migrationCount":  46,
+    "initialMigrationCount":  15,
+    "latestMigration":  46,
+    "checksumSource":  "Verified database migration registry",
+    "seed":  {
+                 "path":  "apps/api/seeds/001-initial-organization.sql",
+                 "sha256":  "B1F0D71B9C23000CE1A0A25191B25A26BF726951E6E7AF4754AE0217F74074C6",
+                 "applyAfterMigration":  15
+             },
+    "migrations":  [
+                       {
+                           "sequence":  1,
+                           "file":  "001-organization.sql",
+                           "path":  "docs/architecture/schema-drafts/001-organization.sql",
+                           "sha256":  "7FD2A964214EF1C7FBF6167DA110FC85E63265BD9A6EF1391D6AF6EE5BE975DD",
+                           "bytes":  6588
+                       },
+                       {
+                           "sequence":  2,
+                           "file":  "002-identity-devices.sql",
+                           "path":  "docs/architecture/schema-drafts/002-identity-devices.sql",
+                           "sha256":  "61F08420D6F9B5923B65B4612A60D45DCF1615B94E498E2249A51CBF2A062640",
+                           "bytes":  22377
+                       },
+                       {
+                           "sequence":  3,
+                           "file":  "003-access-control.sql",
+                           "path":  "docs/architecture/schema-drafts/003-access-control.sql",
+                           "sha256":  "A525EBCEF7BD39D38D44F4830C2D527FE8F47E478ADAF497E95A93EDD04AF6C2",
+                           "bytes":  13714
+                       },
+                       {
+                           "sequence":  4,
+                           "file":  "004-configuration-numbering.sql",
+                           "path":  "docs/architecture/schema-drafts/004-configuration-numbering.sql",
+                           "sha256":  "7FBF2C4C41EED6127A94921014E9F91E904FCFA13A58C30ADC8EDCCBCB3DCF40",
+                           "bytes":  20939
+                       },
+                       {
+                           "sequence":  5,
+                           "file":  "005-audit-approvals.sql",
+                           "path":  "docs/architecture/schema-drafts/005-audit-approvals.sql",
+                           "sha256":  "7A3BCE957987E5AFE10E892B5529DB1E3CB821C2EEC9BACFB23B3EB8A03B8077",
+                           "bytes":  23878
+                       },
+                       {
+                           "sequence":  6,
+                           "file":  "006-events-jobs-notifications.sql",
+                           "path":  "docs/architecture/schema-drafts/006-events-jobs-notifications.sql",
+                           "sha256":  "2259C66613CA7F7D4755C3049A5323181D520013BF0DCB1593BFD747B4A91CB5",
+                           "bytes":  24912
+                       },
+                       {
+                           "sequence":  7,
+                           "file":  "007-storage-recovery.sql",
+                           "path":  "docs/architecture/schema-drafts/007-storage-recovery.sql",
+                           "sha256":  "4754D4AE068DCB8B5D1414831C0C7A3A81F6A04E5F655288E3E9920DE44A4875",
+                           "bytes":  20412
+                       },
+                       {
+                           "sequence":  8,
+                           "file":  "008-identity-access-integrity.sql",
+                           "path":  "docs/architecture/schema-drafts/008-identity-access-integrity.sql",
+                           "sha256":  "E13A6FBE2FDCA02D71B8DC618E5B5B035948408C2E0BC948D5F54944BC8E628C",
+                           "bytes":  11344
+                       },
+                       {
+                           "sequence":  9,
+                           "file":  "009-configuration-approval-integrity.sql",
+                           "path":  "docs/architecture/schema-drafts/009-configuration-approval-integrity.sql",
+                           "sha256":  "4616A05EB0B17316ADFDC0B030C94193610B873B80A850B9A69115D46A57FCB5",
+                           "bytes":  11857
+                       },
+                       {
+                           "sequence":  10,
+                           "file":  "010-platform-recovery-integrity.sql",
+                           "path":  "docs/architecture/schema-drafts/010-platform-recovery-integrity.sql",
+                           "sha256":  "4001A356C7E12123FE92B7A57C411E46A5F683AC2E397411876EF3D50278EB32",
+                           "bytes":  16412
+                       },
+                       {
+                           "sequence":  11,
+                           "file":  "011-security-privileges-integrity.sql",
+                           "path":  "docs/architecture/schema-drafts/011-security-privileges-integrity.sql",
+                           "sha256":  "4A5CFA7D37F801CB3B5FCBC4F4985E381914D4F2C73B2D950CE3382E7D36C390",
+                           "bytes":  6007
+                       },
+                       {
+                           "sequence":  12,
+                           "file":  "012-final-integrity.sql",
+                           "path":  "docs/architecture/schema-drafts/012-final-integrity.sql",
+                           "sha256":  "047F0A8DF616F1C5B090424D8862FDDB3BB2172A4FCEB01B8796A8939B60C15D",
+                           "bytes":  7218
+                       },
+                       {
+                           "sequence":  13,
+                           "file":  "013-restricted-column-privileges.sql",
+                           "path":  "docs/architecture/schema-drafts/013-restricted-column-privileges.sql",
+                           "sha256":  "8287085C2186876A7B0531B758C21EA9C11B2E543AD1D72841444C20FD597B17",
+                           "bytes":  2918
+                       },
+                       {
+                           "sequence":  14,
+                           "file":  "014-history-protection.sql",
+                           "path":  "docs/architecture/schema-drafts/014-history-protection.sql",
+                           "sha256":  "2B1BBACF53440B115C5E1502532F1455D27909DE990C66E698D32FE53AEBC655",
+                           "bytes":  5794
+                       },
+                       {
+                           "sequence":  15,
+                           "file":  "015-version-history-protection.sql",
+                           "path":  "docs/architecture/schema-drafts/015-version-history-protection.sql",
+                           "sha256":  "A4BFFB07ED0502B45EC948B82DE28AA9D1F1BBEFED900E70EA27BC01BF283D05",
+                           "bytes":  4626
+                       },
+                       {
+                           "sequence":  16,
+                           "file":  "016-organization-write-permissions.sql",
+                           "path":  "apps/api/migrations/016-organization-write-permissions.sql",
+                           "sha256":  "D5ED25BD6A89031729A6953638990A08B867A4C8F3A37CF343AAD71519C09172",
+                           "bytes":  3734
+                       },
+                       {
+                           "sequence":  17,
+                           "file":  "017-staff-management-permissions.sql",
+                           "path":  "apps/api/migrations/017-staff-management-permissions.sql",
+                           "sha256":  "941BCC79AC3C6F2D52BB492A0C1E1F637982888E65A36D14D7773156891FD499",
+                           "bytes":  4375
+                       },
+                       {
+                           "sequence":  18,
+                           "file":  "018-system-settings-permissions.sql",
+                           "path":  "apps/api/migrations/018-system-settings-permissions.sql",
+                           "sha256":  "1502000C7FE72BBBC65640D40E00BD52FC6FE1717ED2DDF2BA73E1ED264BFA8C",
+                           "bytes":  2141
+                       },
+                       {
+                           "sequence":  19,
+                           "file":  "019-account-activation.sql",
+                           "path":  "apps/api/migrations/019-account-activation.sql",
+                           "sha256":  "694C8389B0C8117BA285E0090CA83E438CFE5628465DAE2EE7BF253DD5D59FA8",
+                           "bytes":  995
+                       },
+                       {
+                           "sequence":  20,
+                           "file":  "020-phase-03-menu-inventory-suppliers.sql",
+                           "path":  "apps/api/migrations/020-phase-03-menu-inventory-suppliers.sql",
+                           "sha256":  "3610A071EE38C77E085B5B119CEDFAB5585A6299C90F84AE01A7D32B75EF3000",
+                           "bytes":  47155
+                       },
+                       {
+                           "sequence":  21,
+                           "file":  "021-phase-03-catalog-read-access.sql",
+                           "path":  "apps/api/migrations/021-phase-03-catalog-read-access.sql",
+                           "sha256":  "AA1983B6866B1BCEE5033F78D13344B24868C27C8BB76F781D9678B684623C34",
+                           "bytes":  4507
+                       },
+                       {
+                           "sequence":  22,
+                           "file":  "022-phase-03-catalog-write-access.sql",
+                           "path":  "apps/api/migrations/022-phase-03-catalog-write-access.sql",
+                           "sha256":  "92A59711AECCECBDFE8E9B6A4C771BB4BCD8CE53E56B220CBD287D8ED273CE0E",
+                           "bytes":  3166
+                       },
+                       {
+                           "sequence":  23,
+                           "file":  "023-phase-03-specialized-catalog-access.sql",
+                           "path":  "apps/api/migrations/023-phase-03-specialized-catalog-access.sql",
+                           "sha256":  "1250FB075CBBE242EF64FFFE20086A2099CA076777F2AA79F22F04F581DD6EBE",
+                           "bytes":  1117
+                       },
+                       {
+                           "sequence":  24,
+                           "file":  "024-phase-03-availability-access.sql",
+                           "path":  "apps/api/migrations/024-phase-03-availability-access.sql",
+                           "sha256":  "2C288E1131E81C779E664176AF7398159B73664604AA5B2C9BA5598D788B721D",
+                           "bytes":  271
+                       },
+                       {
+                           "sequence":  25,
+                           "file":  "025-phase-03-pricing-conversion-access.sql",
+                           "path":  "apps/api/migrations/025-phase-03-pricing-conversion-access.sql",
+                           "sha256":  "42452B58450165E1E83D09B486DA82390702C4091D71739DF34D4E97B44384FD",
+                           "bytes":  582
+                       },
+                       {
+                           "sequence":  26,
+                           "file":  "026-phase-03-recipe-modifier-access.sql",
+                           "path":  "apps/api/migrations/026-phase-03-recipe-modifier-access.sql",
+                           "sha256":  "EF6A872BFA1A3E54B5466CAB3692E864FD68A17A397A23F24C75EA170687420F",
+                           "bytes":  635
+                       },
+                       {
+                           "sequence":  27,
+                           "file":  "027-phase-03-stock-draft-access.sql",
+                           "path":  "apps/api/migrations/027-phase-03-stock-draft-access.sql",
+                           "sha256":  "1DCD5B8A96FECCBA6B1AA7684420492EBB328EFFACD04A69140A43C7EBE016EF",
+                           "bytes":  752
+                       },
+                       {
+                           "sequence":  28,
+                           "file":  "028-phase-04-selling-core.sql",
+                           "path":  "apps/api/migrations/028-phase-04-selling-core.sql",
+                           "sha256":  "F94DCF86085639310D552100FF5B8ADF37039BBC2ECE72625F8367508BF5DC73",
+                           "bytes":  63818
+                       },
+                       {
+                           "sequence":  29,
+                           "file":  "029-phase-04-selling-resource-access.sql",
+                           "path":  "apps/api/migrations/029-phase-04-selling-resource-access.sql",
+                           "sha256":  "59D1E0D30BC8659F542818DEAA52A6D3B7D41FA85024C791FC5E7A5BE4603F31",
+                           "bytes":  2850
+                       },
+                       {
+                           "sequence":  30,
+                           "file":  "030-phase-04-operational-workflows.sql",
+                           "path":  "apps/api/migrations/030-phase-04-operational-workflows.sql",
+                           "sha256":  "6A0262C8EEB9A834A43A8508448ED0EA4CB903218EDF05B90C73DE3869ED1E42",
+                           "bytes":  2108
+                       },
+                       {
+                           "sequence":  31,
+                           "file":  "031-phase-04-selling-query-access.sql",
+                           "path":  "apps/api/migrations/031-phase-04-selling-query-access.sql",
+                           "sha256":  "E784EF7B08930A9B14B58D4EBEA8728448D0DBA17ECF69CD8DEDB3A631AD49C3",
+                           "bytes":  1170
+                       },
+                       {
+                           "sequence":  32,
+                           "file":  "032-phase-04-selling-mutation-access.sql",
+                           "path":  "apps/api/migrations/032-phase-04-selling-mutation-access.sql",
+                           "sha256":  "D276EC703B936F9DE7C0490B790152F8662C89996B5D76B4C08FAC2689F50DA8",
+                           "bytes":  3703
+                       },
+                       {
+                           "sequence":  33,
+                           "file":  "033-phase-05-finance-analytics-reporting.sql",
+                           "path":  "apps/api/migrations/033-phase-05-finance-analytics-reporting.sql",
+                           "sha256":  "22FB56EE7798FDDE507AB76E3B652999EE222220A94E54B32911B82420866057",
+                           "bytes":  50139
+                       },
+                       {
+                           "sequence":  34,
+                           "file":  "034-phase-06-supply-chain.sql",
+                           "path":  "apps/api/migrations/034-phase-06-supply-chain.sql",
+                           "sha256":  "E47789D422EF614ED630AA24ED90FC485BB95B224E57816E9DDE3993BA5B7872",
+                           "bytes":  96417
+                       },
+                       {
+                           "sequence":  35,
+                           "file":  "035-phase-07-hr-workforce.sql",
+                           "path":  "apps/api/migrations/035-phase-07-hr-workforce.sql",
+                           "sha256":  "0CF044F10095133B54ED54CF271E1ACEB4E9A7715F8DDD3CB4E6A2254A2ECD4F",
+                           "bytes":  78714
+                       },
+                       {
+                           "sequence":  36,
+                           "file":  "036-phase-08-customers-channels.sql",
+                           "path":  "apps/api/migrations/036-phase-08-customers-channels.sql",
+                           "sha256":  "C1EE043CA4D1C27D44C417622A86E1AC19BBEFDEBD39CF61E6F17F80A52017EE",
+                           "bytes":  84547
+                       },
+                       {
+                           "sequence":  37,
+                           "file":  "037-phase-09-branch-production-hospitality.sql",
+                           "path":  "apps/api/migrations/037-phase-09-branch-production-hospitality.sql",
+                           "sha256":  "9A73735C886DD2235F11E1A76DC67E035B7F3B1B653E3E8650D928833A56446D",
+                           "bytes":  52382
+                       },
+                       {
+                           "sequence":  38,
+                           "file":  "038-phase-09-restricted-read-access.sql",
+                           "path":  "apps/api/migrations/038-phase-09-restricted-read-access.sql",
+                           "sha256":  "1FE87A7857CE94C0AAD3E59607B3AF18243C0B2727D33BF45D2B3DF164DE3F1D",
+                           "bytes":  4882
+                       },
+                       {
+                           "sequence":  39,
+                           "file":  "039-phase-09-restricted-role-permissions.sql",
+                           "path":  "apps/api/migrations/039-phase-09-restricted-role-permissions.sql",
+                           "sha256":  "404AC5D8627283EAF192528392374963F4D676E01B0803F2EC80A536C4D251DB",
+                           "bytes":  3690
+                       },
+                       {
+                           "sequence":  40,
+                           "file":  "040-phase-10-control-modules.sql",
+                           "path":  "apps/api/migrations/040-phase-10-control-modules.sql",
+                           "sha256":  "E80D599509FB710C005BDE7C50E4EF406C0C29D8C7E784399BF83279396D7B69",
+                           "bytes":  61293
+                       },
+                       {
+                           "sequence":  41,
+                           "file":  "041-phase-10-restricted-read-access.sql",
+                           "path":  "apps/api/migrations/041-phase-10-restricted-read-access.sql",
+                           "sha256":  "2A6065246C956EF2F52715F7EA5BED7AD79B6B4DBDDD86D662FBC607EAD13B25",
+                           "bytes":  4876
+                       },
+                       {
+                           "sequence":  42,
+                           "file":  "042-phase-10-restricted-role-permissions.sql",
+                           "path":  "apps/api/migrations/042-phase-10-restricted-role-permissions.sql",
+                           "sha256":  "EC0DA3DCE755962AA09CDC2FBCF59082156A4C9A7297B56FA757F0031A5E775B",
+                           "bytes":  3827
+                       },
+                       {
+                           "sequence":  43,
+                           "file":  "043-phase-11-integrations.sql",
+                           "path":  "apps/api/migrations/043-phase-11-integrations.sql",
+                           "sha256":  "51D88CD77CEB93962ABE2BD36537AC706DE2AB5BFE87D1F5CA885021A55AAD1E",
+                           "bytes":  18419
+                       },
+                       {
+                           "sequence":  44,
+                           "file":  "044-phase-11-restricted-read-access.sql",
+                           "path":  "apps/api/migrations/044-phase-11-restricted-read-access.sql",
+                           "sha256":  "CFA86538552F70D34284CB07F997580F67D2E8F092D924F1458077944F461BEC",
+                           "bytes":  3280
+                       },
+                       {
+                           "sequence":  45,
+                           "file":  "045-phase-11-restricted-role-permissions.sql",
+                           "path":  "apps/api/migrations/045-phase-11-restricted-role-permissions.sql",
+                           "sha256":  "D859EE201D944F31CB35F6B32DB7FF648C793DB01F107C4AE5316415A96B1954",
+                           "bytes":  2434
+                       },
+                       {
+                           "sequence":  46,
+                           "file":  "046-phase-12-enterprise-truncate-protection.sql",
+                           "path":  "apps/api/migrations/046-phase-12-enterprise-truncate-protection.sql",
+                           "sha256":  "885F84CB951CDA8DC383CB0EA78F918C8D81C8E662F7B71B7E3031534A4017E1",
+                           "bytes":  2500
+                       }
+                   ]
+}
