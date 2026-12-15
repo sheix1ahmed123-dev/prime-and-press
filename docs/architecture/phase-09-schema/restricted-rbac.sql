@@ -1,0 +1,17 @@
+INSERT INTO access.permissions (code,module_code,name,identity_domain,is_sensitive,requires_approval) VALUES
+('branch_network.groups.read',2,'Read branch groups','STAFF',TRUE,FALSE),
+('branch_network.policies.read',2,'Read branch policies','STAFF',TRUE,FALSE),
+('branch_network.franchise.read',2,'Read franchise configuration','STAFF',TRUE,FALSE),
+('branch_network.performance.read',2,'Read branch performance','STAFF',TRUE,FALSE),
+('branch_network.policies.manage',2,'Manage branch policies','STAFF',TRUE,TRUE),
+('production.configuration.read',10,'Read production configuration','STAFF',TRUE,FALSE),
+('production.plans.read',10,'Read production plans','STAFF',TRUE,FALSE),
+('production.batches.read',10,'Read production batches','STAFF',TRUE,FALSE),
+('production.distribution.read',10,'Read production distribution','STAFF',TRUE,FALSE),
+('production.batches.finalize',10,'Finalize production batches','STAFF',TRUE,TRUE),
+('hospitality.properties.read',29,'Read hotel properties','STAFF',TRUE,FALSE),
+('hospitality.rooms.read',29,'Read hotel rooms','STAFF',TRUE,FALSE),
+('hospitality.stays.read',29,'Read restricted stay records','STAFF',TRUE,FALSE),
+('hospitality.room_service.read',29,'Read room service records','STAFF',TRUE,FALSE),
+('hospitality.reconciliation.read',29,'Read folio reconciliation','STAFF',TRUE,FALSE),
+('hospitality.folio.post',29,'Post external folio charges','STAFF',TRUE,TRUE);

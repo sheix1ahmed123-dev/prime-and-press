@@ -1,0 +1,46 @@
+{
+    "branch_network":  [
+                           "branch_groups",
+                           "branch_group_members",
+                           "branch_policy_versions",
+                           "branch_policy_assignments",
+                           "franchise_partners",
+                           "franchise_agreements",
+                           "franchise_fee_rules",
+                           "franchise_statements",
+                           "branch_performance_snapshots",
+                           "branch_configuration_history"
+                       ],
+    "production":  [
+                       "production_facilities",
+                       "production_lines",
+                       "production_plans",
+                       "production_plan_items",
+                       "production_batches",
+                       "batch_ingredients",
+                       "batch_outputs",
+                       "batch_wastage",
+                       "batch_quality_checks",
+                       "batch_status_history",
+                       "production_stock_events",
+                       "distribution_requests",
+                       "distribution_request_lines",
+                       "production_cost_snapshots"
+                   ],
+    "hospitality":  [
+                        "hotel_properties",
+                        "room_types",
+                        "hotel_rooms",
+                        "pms_connections",
+                        "guest_stays",
+                        "guest_stay_history",
+                        "meal_plans",
+                        "meal_plan_entitlements",
+                        "stay_meal_plans",
+                        "room_service_orders",
+                        "folio_posting_requests",
+                        "folio_posting_attempts",
+                        "folio_reconciliations",
+                        "pms_sync_checkpoints"
+                    ]
+}

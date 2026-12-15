@@ -1,0 +1,26 @@
+{
+    "phase":  9,
+    "modules":  [
+                    2,
+                    10,
+                    29
+                ],
+    "schemaCount":  3,
+    "tableCount":  38,
+    "physicalFile":  "phase-09-physical-schema.sql",
+    "sha256":  "9A73735C886DD2235F11E1A76DC67E035B7F3B1B653E3E8650D928833A56446D",
+    "structuralRehearsal":  "PASS",
+    "behavioralChecks":  6,
+    "writeGates":  38,
+    "immutableHistoryTriggers":  7,
+    "externalForeignKeys":  13,
+    "restrictedPermissions":  16,
+    "runtimeAccess":  "DENIED",
+    "operationalWrites":  "DISABLED",
+    "externalPmsIntegration":  "DISABLED",
+    "physicalApproval":  "APPROVED",
+    "permanentMigrationApplied":  true,
+    "migrationNumber":  37,
+    "migrationVerification":  "20/20 PASS",
+    "verifiedOn":  "2026-12-15"
+}

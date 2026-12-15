@@ -2314,3 +2314,124 @@ Restricted foundation steps: 5/5.
 Formal Phase 8 progress: 2/5.
 Full operational and production verification: PENDING.
 Next phase: Phase 9 - Multi-branch, central kitchen and hotel integration.
+
+## Phase 9 - Combined physical schema
+
+Combined module specification: APPROVED.
+Modules: 2, 10, 29.
+Physical schemas: 3.
+Physical tables: 38.
+Physical SHA256: 9A73735C886DD2235F11E1A76DC67E035B7F3B1B653E3E8650D928833A56446D
+Structural rehearsal: PASS.
+Essential behavioral checks: 6/6 PASS.
+External foreign keys: 13/13 PASS.
+Write gates: 38/38.
+Immutable history triggers: 7/7.
+Restricted permissions: 16 defined.
+Runtime access: DENIED.
+Operational writes: DISABLED.
+Migration 037: NOT APPLIED.
+Registered migrations: 36.
+Physical approval: PENDING.
+Formal Phase 9 progress: 1/5.
+
+## Phase 9 - Migration 037 verified checkpoint
+
+Combined module specification: APPROVED.
+Modules: 2, 10, 29.
+Physical schema: APPROVED.
+Migration 037: APPLIED AND VERIFIED.
+Registered migrations: 37.
+Migration SHA256: 9A73735C886DD2235F11E1A76DC67E035B7F3B1B653E3E8650D928833A56446D
+
+Physical schemas: 3/3 PASS.
+Physical tables: 38/38 PASS.
+Physical constraints: 749 PASS.
+Physical indexes: 194 PASS.
+Foreign keys: 122 PASS.
+Specialized cross-module foreign keys: 13/13 PASS.
+Write gates: 38/38 PASS.
+Immutable history protections: 7/7 PASS.
+Restricted permissions: 16 PASS.
+Unauthorized runtime privileges: DENIED.
+
+Essential behavioral checks: 6/6 PASS.
+Test transaction rollback: PASS.
+Deployed migration retained: PASS.
+Synthetic records remaining: NONE.
+Duplicate execution protection: PASS.
+
+Original table datasets preserved: 285/285.
+Original records preserved: 241/241.
+Unexpected database record changes: NONE.
+Previous migration registry records: UNCHANGED.
+Available previous migration SQL files: UNCHANGED.
+
+Database backup: PASS.
+Backup restore test: NOT PERFORMED.
+API health: PASS.
+API readiness: HTTP 200.
+PostgreSQL and Redis: UP.
+
+Migration 037 mandatory completion checks: 20/20 PASS.
+Operational writes: DISABLED.
+External integrations: NOT VERIFIED.
+Authenticated operational integration: PENDING.
+Full regression verification: NOT PERFORMED.
+Production release: NOT APPROVED.
+
+Completion report:
+docs/architecture/phase-09-schema/migration-037-completion-report.md
+
+Formal Phase 9 progress: 2/5.
+
+Next: Combined Phase 9 backend implementation,
+restricted services, authorization, API contracts,
+cross-module integration and targeted verification.
+
+## Phase 9 - Step 9.3 Completion Checkpoint
+
+- Combined specification: COMPLETE.
+- Combined database schema: COMPLETE.
+- Restricted backend implementation: COMPLETE.
+- Phase 9 formal progress: 3/5 (60%).
+- Migrations 037, 038 and 039: APPLIED.
+- Targeted backend tests: 115/115 PASS.
+- Authorized API endpoints: 27/27 PASS.
+- Request validation: 4/4 PASS.
+- Database write gates: 38/38 enabled.
+- Operational writes: DISABLED.
+- External PMS integration: DISABLED.
+- Next step: 9.4 Combined frontend implementation.
+- Final integration and Git commit: PENDING.
+- Full operational workflows remain pending.
+
+## Phase 9 - Restricted Foundation Final Checkpoint
+
+Date: 15 December 2026
+
+- Step 9.1: Combined specification - COMPLETE
+- Step 9.2: Restricted database schema - COMPLETE
+- Step 9.3: Restricted backend - COMPLETE
+- Step 9.4: Combined frontend - COMPLETE
+- Step 9.5: Final restricted integration - COMPLETE
+
+Restricted foundation progress: 5/5 (100%).
+
+Modules: 2, 10 and 29.
+
+Database migrations: 037, 038 and 039.
+
+Backend targeted tests: 115/115 PASS.
+Authorized read endpoints: 27/27 PASS.
+Frontend browser checks: 37/37 PASS.
+Frontend resources visited: 27/27.
+Frontend production build and targeted lint: PASS.
+
+Operational writes, production finalization,
+folio posting and external PMS integration remain disabled.
+
+Outstanding operational work is documented in:
+docs/architecture/phase-09-schema/phase-09-completion-report.md
+
+Next development phase: Phase 10.

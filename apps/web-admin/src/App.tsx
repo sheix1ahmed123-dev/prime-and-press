@@ -1,4 +1,5 @@
 import CustomerChannelsWorkspace from "./pages/CustomerChannelsWorkspace";
+import EnterpriseOperationsWorkspace from "./pages/EnterpriseOperationsWorkspace";
 import WorkforceWorkspace from "./pages/WorkforceWorkspace";
 import SupplyChainWorkspace from "./pages/SupplyChainWorkspace";
 import FinanceWorkspace from "./pages/FinanceWorkspace";
@@ -54,6 +55,7 @@ function App() {
         />
 
       <Route path="/customer-channels" element={<CustomerChannelsWorkspace />} />
+        <Route path="/enterprise-operations" element={<EnterpriseOperationsWorkspace />} />
       </Routes>
     </BrowserRouter>
   );

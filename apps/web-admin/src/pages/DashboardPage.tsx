@@ -313,6 +313,28 @@ export function DashboardPage() {
     Open Customers & Channels
   </a>
 </section>
+<section className="mb-5 rounded-xl border border-neutral-200 bg-white p-5">
+  <h2 className="text-lg font-semibold text-neutral-800">
+    Enterprise Operations
+  </h2>
+
+  <p className="mt-2 text-sm text-neutral-500">
+    Branch networks, franchise management, central kitchen,
+    production, hotels and hospitality.
+  </p>
+
+  <p className="mt-2 text-xs text-neutral-500">
+    27 restricted read-only resources.
+  </p>
+
+  <button
+    type="button"
+    onClick={() => navigate("/enterprise-operations")}
+    className="mt-4 rounded-lg bg-[#363636] px-5 py-3 text-sm text-white"
+  >
+    Open Enterprise Operations
+  </button>
+</section>
 <ManagementPanel />
         <SettingsPanel />
         <InvitationPanel />
