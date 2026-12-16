@@ -1,5 +1,28 @@
 # Prime & Press - Project State
 
+## Current verified status - 16 December 2026
+
+- Phases 0-12: scoped development checkpoints completed.
+- Complete administration UI refinement: verified.
+- Administration workspace routes: 13/13.
+- Frontend ESLint, build and regression: PASS.
+- Database migrations: 46 preserved.
+- Backup restoration: verified.
+- Highest passed simulated read workload: 250 concurrent users.
+- Phase 13: local release preparation and handover.
+- Actual production deployment and certification: pending.
+- Public customer ordering: pending.
+- Offline synchronization execution: pending.
+- External payment provider execution: pending.
+- Production operational activation: restricted.
+
+## Historical development records
+
+The records below preserve the original development history.
+Earlier status statements are historical snapshots, not the
+current verified status.
+
+
 ## Project overview
 
 - Product: Prime & Press
@@ -13,7 +36,7 @@
 - Business modules completed: 0
 - AI/ML features: Not included
 
-## Current progress
+## Historical progress snapshot
 
 - Last updated: 10 December 2026
 - Current phase: Phase 2 - Platform Core
@@ -2634,3 +2657,17 @@ Next phase: Phase 11 - External Integrations.
 
 See `docs/architecture/phase-12-completion-report.md`
 for the verified scope and remaining release limitations.
+
+
+## Phase 13 - Local Release Checkpoint
+
+- Local application availability: PASS.
+- Administration UI verification: 13/13.
+- Migration inventory: 46/46.
+- Targeted repository privacy checks: PASS.
+- Local installation and recovery procedures: documented.
+- Public repository publication: not performed.
+- Production release approval: pending.
+- Remaining operational implementation: customer ordering,
+  offline synchronization, external payment providers,
+  production authentication and controlled write activation.
