@@ -1,5 +1,5 @@
+import { RecordCell } from "../components/RecordStatus";
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 
 import { authService } from "../services/auth-service";
 
@@ -253,13 +253,9 @@ export function IntegrationsWorkspace() {
         <main className="ig-workspace">
             <header className="ig-header">
                 <div>
-                    <p>Prime &amp; Press</p>
                     <h1>Integrations</h1>
                     <p>External services and API administration</p>
                 </div>
-                <Link className="ig-back" to="/dashboard">
-                    Back to dashboard
-                </Link>
             </header>
 
             <section className="ig-notice" role="status">
@@ -287,12 +283,9 @@ export function IntegrationsWorkspace() {
                 </article>
             </section>
 
-            <section className="ig-panel">
-                <div className="ig-panel-heading">
-                    <h2>Integration resources</h2>
-                    <p>Select a category to inspect available records.</p>
-                </div>
-
+            <div className="pp-resource-layout">
+              <aside className="pp-panel pp-resource-sidebar">
+                <h2>Resource groups</h2>
                 <nav className="ig-modules" aria-label="Integration categories">
                     {groups.map((item, index) => (
                         <button
@@ -320,6 +313,8 @@ export function IntegrationsWorkspace() {
                     ))}
                 </nav>
 
+              </aside>
+              <section className="ig-panel">
                 <div className="ig-toolbar">
                     <div>
                         <h3>{label(resource)}</h3>
@@ -413,7 +408,7 @@ export function IntegrationsWorkspace() {
                                         <tr key={String(row.id ?? index)}>
                                             {config.columns.map((column) => (
                                                 <td key={column}>
-                                                    {displayValue(row[column])}
+                                                    <RecordCell column={column} value={displayValue(row[column])} />
                                                 </td>
                                             ))}
                                         </tr>
@@ -454,12 +449,8 @@ export function IntegrationsWorkspace() {
                         Next
                     </button>
                 </div>
-            </section>
-
-            <footer>
-                Integration execution is disabled until
-                provider-specific verification is complete.
-            </footer>
+              </section>
+            </div>
         </main>
     );
 }

@@ -1,7 +1,7 @@
+import { RecordCell } from "../components/RecordStatus";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-  ArrowLeft,
   Calculator,
   ChartColumn,
   FileText,
@@ -297,15 +297,9 @@ export default function FinanceWorkspace() {
     <main className="finance-workspace">
       <header className="finance-header">
         <div>
-          <button
-            className="finance-back"
-            onClick={() => navigate("/dashboard")}
-          >
-            <ArrowLeft size={16}/> Dashboard
-          </button>
 
           <h1>Finance & Analytics</h1>
-          <p>Prime & Press restaurant management</p>
+          <p>Review accounting records and operational analytics.</p>
         </div>
 
         <div className="finance-security">
@@ -454,7 +448,7 @@ export default function FinanceWorkspace() {
                     <tr key={String(row.id ?? index)}>
                       {resource.columns.map((column) => (
                         <td key={column}>
-                          {formatCell(row,column)}
+                          <RecordCell column={column} value={formatCell(row,column)} />
                         </td>
                       ))}
                     </tr>

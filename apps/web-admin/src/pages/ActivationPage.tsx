@@ -8,7 +8,7 @@ export function ActivationPage() {
   const [error, setError] = useState("");
 
   return (
-    <main className="min-h-screen bg-neutral-50 flex items-center justify-center p-6">
+    <main className="pp-public min-h-screen bg-neutral-50 flex items-center justify-center p-6">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
           <img
@@ -24,7 +24,7 @@ export function ActivationPage() {
           </p>
         </div>
 
-        <section className="rounded-xl border border-neutral-200 bg-white p-7">
+        <section className="pp-public-card rounded-xl border border-neutral-200 bg-white p-7">
           {completed ? (
             <div className="grid gap-4">
               <h2 className="text-xl font-semibold">

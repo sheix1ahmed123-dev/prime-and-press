@@ -52,13 +52,13 @@ export function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-surface px-4 py-8">
+    <main className="pp-public flex min-h-dvh items-center justify-center bg-surface px-4 py-8">
 
       <div className="w-full max-w-[420px]">
 
         <Brand />
 
-        <Card className="mt-7 p-6 sm:p-8">
+        <Card className="pp-public-card mt-7 p-6 sm:p-8">
 
           <div className="mb-7 text-center">
             <h2 className="text-2xl font-semibold tracking-tight text-ink">

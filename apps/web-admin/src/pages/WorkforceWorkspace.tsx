@@ -1,5 +1,5 @@
+import { RecordCell } from "../components/RecordStatus";
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 
 import { authService } from "../services/auth-service";
 import { workforceService } from "../services/workforce-service";
@@ -141,9 +141,8 @@ export default function WorkforceWorkspace() {
         <main className="wf-workspace">
             <header className="wf-header">
                 <div>
-                    <Link to="/dashboard">Back to dashboard</Link>
                     <h1>HR & Workforce</h1>
-                    <p>Prime & Press employee management</p>
+                    <p>Manage employees, payroll, attendance and training.</p>
                 </div>
                 <span className="wf-status">Restricted access</span>
             </header>
@@ -252,7 +251,7 @@ export default function WorkforceWorkspace() {
                                         <tr key={String(row.id ?? index)}>
                                             {columns.map(column => (
                                                 <td key={column}>
-                                                    {formatValue(row[column])}
+                                                    <RecordCell column={column} value={formatValue(row[column])} />
                                                 </td>
                                             ))}
                                             <td>

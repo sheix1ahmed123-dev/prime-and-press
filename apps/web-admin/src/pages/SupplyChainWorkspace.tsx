@@ -1,7 +1,7 @@
+import { RecordCell } from "../components/RecordStatus";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-  ArrowLeft,
   ChevronLeft,
   ChevronRight,
   ShoppingCart,
@@ -252,15 +252,7 @@ export default function SupplyChainWorkspace() {
     <main className="sc-page">
       <header className="sc-header">
         <div>
-          <button
-            className="sc-back"
-            onClick={() => navigate("/dashboard")}
-          >
-            <ArrowLeft size={16} />
-            Dashboard
-          </button>
 
-          <div className="sc-eyebrow">PRIME & PRESS</div>
 
           <h1>Supply Chain Management</h1>
 
@@ -433,7 +425,7 @@ export default function SupplyChainWorkspace() {
                             key={field}
                             title={displayValue(record[field])}
                           >
-                            {displayValue(record[field])}
+                            <RecordCell column={field} value={displayValue(record[field])} />
                           </td>
                         ))}
 
@@ -517,9 +509,6 @@ export default function SupplyChainWorkspace() {
         </section>
       </div>
 
-      <footer className="sc-footer">
-        Prime & Press · Supply Chain Management
-      </footer>
     </main>
   );
 }

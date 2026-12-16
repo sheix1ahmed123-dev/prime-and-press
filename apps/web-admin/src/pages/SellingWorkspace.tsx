@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import {
   ShoppingCart,
   LayoutGrid,
@@ -7,13 +7,13 @@ import {
   ChefHat,
   Receipt,
   RefreshCw,
-  ArrowLeft,
   Plus,
   Minus,
   LockKeyhole,
   Search,
 } from "lucide-react";
 
+import { RecordStatus } from "../components/RecordStatus";
 import { ApiError } from "../lib/api-client";
 import {
   sellingService,
@@ -97,11 +97,7 @@ function Empty({ message }: { message: string }) {
 }
 
 function Status({ value }: { value: string }) {
-  return (
-    <span className="sell-status">
-      {value.replaceAll("_", " ") || "Unknown"}
-    </span>
-  );
+  return <RecordStatus value={value} />;
 }
 
 function RecordList({
@@ -115,41 +111,36 @@ function RecordList({
 }) {
   return (
     <section className="sell-panel">
-      <h3>{title}</h3>
-
-      {!rows.length && <Empty message="No records available." />}
-
-      <div className="sell-record-list">
-        {rows.map(row => (
-          <div className="sell-record" key={field(row, "id")}>
-            <div>
-              <strong>
-                {field(row, "order_number") ||
-                  field(row, "name") ||
-                  field(row, "code") ||
-                  field(row, "id").slice(0, 8)}
-              </strong>
-
-              <p>
-                {field(row, "order_type") ||
-                  field(row, "channel") ||
-                  field(row, "created_at")}
-              </p>
-            </div>
-
-            <Status value={field(row, "status")} />
-
-            {onSelect && (
-              <button
-                className="sell-button"
-                onClick={() => onSelect(field(row, "id"))}
-              >
-                Details
-              </button>
-            )}
-          </div>
-        ))}
+      <div className="pp-section-heading">
+        <h2>{title}</h2>
+        <span className="pp-muted">{rows.length} records</span>
       </div>
+      {!rows.length ? <Empty message="No records available." /> : (
+        <div className="pp-table-wrap">
+          <table aria-label={title}>
+            <thead><tr>
+              <th scope="col">Order</th><th scope="col">Channel</th><th scope="col">Type</th>
+              <th scope="col">Status</th><th scope="col">Payment</th><th scope="col" className="pp-numeric">Subtotal</th>
+              {onSelect && <th scope="col">Action</th>}
+            </tr></thead>
+            <tbody>{rows.map(row => {
+              const value = field(row, "subtotal_minor");
+              const currency = field(row, "currency_code");
+              return (
+                <tr key={field(row, "id")}>
+                  <td>{field(row, "order_number") || field(row, "id").slice(0, 8)}</td>
+                  <td>{field(row, "channel") || "-"}</td>
+                  <td>{field(row, "order_type").replaceAll("_", " ") || "-"}</td>
+                  <td><Status value={field(row, "status")} /></td>
+                  <td><Status value={field(row, "payment_status")} /></td>
+                  <td className="pp-numeric">{currency && /^\d{1,19}$/.test(value) ? amount(minor(value), currency) : "-"}</td>
+                  {onSelect && <td><button className="sell-button" onClick={() => onSelect(field(row, "id"))}>Details</button></td>}
+                </tr>
+              );
+            })}</tbody>
+          </table>
+        </div>
+      )}
     </section>
   );
 }
@@ -360,7 +351,6 @@ export function SellingWorkspace() {
     return (
       <main className="sell-loading">
         <p role="status">{error || "Authorizing workspace..."}</p>
-        <Link to="/dashboard">Return to dashboard</Link>
       </main>
     );
   }
@@ -369,11 +359,8 @@ export function SellingWorkspace() {
     <main className="sell-shell">
       <header className="sell-header">
         <div>
-          <Link to="/dashboard" className="sell-back">
-            <ArrowLeft size={16} /> Administration
-          </Link>
-          <h1>Prime &amp; Press</h1>
-          <p>Restaurant selling workspace</p>
+          <h1>Restaurant operations</h1>
+          <p>Manage POS, tables, waiter orders, kitchen and billing.</p>
         </div>
 
         <div className="sell-header-controls">

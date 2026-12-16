@@ -156,8 +156,11 @@ const inputStyle =
 const buttonStyle =
   "rounded-lg border border-neutral-300 px-4 py-2 text-sm disabled:opacity-50";
 
-export default function CatalogWorkflowPanel() {
-  const [selected,setSelected] = useState(operations[0]!.key);
+export default function CatalogWorkflowPanel({ mode = "catalog" }: { mode?: "catalog" | "inventory" }) {
+  const availableOperations = operations.filter(item =>
+    mode === "inventory" ? ["stock-draft", "unit-conversion"].includes(item.key) : !["stock-draft", "unit-conversion"].includes(item.key),
+  );
+  const [selected,setSelected] = useState(availableOperations[0]!.key);
   const [values,setValues] = useState<Record<string,string>>({});
   const [lines,setLines] = useState<DraftLine[]>([emptyLine()]);
   const [busy,setBusy] = useState(false);
@@ -259,7 +262,7 @@ export default function CatalogWorkflowPanel() {
   }
 
   return (
-    <section className="rounded-xl border border-neutral-200 bg-white p-5">
+    <section className="pp-panel pp-workflow-panel">
       <h2 className="text-lg font-semibold text-neutral-900">
         Catalog workflows
       </h2>
@@ -269,7 +272,7 @@ export default function CatalogWorkflowPanel() {
         unit conversions and inventory adjustment drafts.
       </p>
 
-      <div className="mt-4 rounded-lg bg-neutral-100 p-3 text-sm">
+      <div className="pp-notice">
         Use record IDs from the catalog tables.
         Decimal quantities and prices are submitted without
         floating-point conversion. Stock drafts do not
@@ -285,7 +288,7 @@ export default function CatalogWorkflowPanel() {
               value={selected}
               onChange={event => changeOperation(event.target.value)}
             >
-              {operations.map(item => (
+              {availableOperations.map(item => (
                 <option key={item.key} value={item.key}>
                   {item.label}
                 </option>

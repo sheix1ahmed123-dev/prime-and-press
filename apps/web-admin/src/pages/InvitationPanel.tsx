@@ -85,9 +85,9 @@ export function InvitationPanel() {
   }
 
   return (
-    <section className="mt-6 rounded-xl border border-neutral-200 bg-white p-5">
+    <section className="pp-panel pp-invitation-panel">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-semibold">Staff invitations</h2>
+        <h2>Staff invitations</h2>
 
         <button
           disabled={busy}

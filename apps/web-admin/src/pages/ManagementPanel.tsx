@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { apiRequest, ApiError } from "../lib/api-client";
+import { RecordStatus } from "../components/RecordStatus";
 
 type Resource =
   | "company"
@@ -275,26 +276,21 @@ export function ManagementPanel() {
   }
 
   return (
-    <section className="mt-6 rounded-xl border border-gray-200 bg-white p-5">
-      <h2 className="text-lg font-semibold">
-        Administration
-      </h2>
+    <section className="pp-panel pp-management-panel">
+      <h2>Organization and staff</h2>
 
       <p className="mt-1 text-sm text-gray-500">
         Organization and access management
       </p>
 
-      <nav className="mt-5 flex flex-wrap gap-2">
+      <nav className="pp-tabs" aria-label="Administration sections">
         {tabs.map((tab) => (
           <button
             key={tab.id}
             disabled={saving}
             onClick={() => changeResource(tab.id)}
-            className={`${buttonClass} ${
-              resource === tab.id
-                ? "bg-neutral-800 text-white"
-                : "bg-gray-100"
-            }`}
+            className={resource === tab.id ? "pp-tab is-active" : "pp-tab"}
+            aria-pressed={resource === tab.id}
           >
             {tab.label}
           </button>
@@ -514,7 +510,7 @@ export function ManagementPanel() {
                   </td>
 
                   <td className="p-3">
-                    {record.status ?? record.result ?? "-"}
+                    <RecordStatus value={record.status ?? record.result ?? "-"} />
                   </td>
 
                   {editable && (

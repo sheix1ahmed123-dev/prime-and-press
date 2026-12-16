@@ -8,6 +8,7 @@ import { catalogService } from "../services/catalog-service";
 import type { CatalogRow } from "../services/catalog-service";
 import { catalogResources } from "../services/catalog-config";
 import type { Field } from "../services/catalog-config";
+import { RecordCell } from "../components/RecordStatus";
 
 const control =
   "w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm";
@@ -36,9 +37,11 @@ function display(value: unknown): string {
   return String(value);
 }
 
-export function CatalogPanel() {
-  const [group, setGroup] = useState("Menu");
-  const [resourceKey, setResourceKey] = useState("categories");
+export function CatalogPanel({ mode = "catalog" }: { mode?: "catalog" | "inventory" }) {
+  const availableGroups = mode === "inventory" ? ["Inventory"] : ["Menu", "Recipes", "Suppliers"];
+  const initialGroup = availableGroups[0];
+  const [group, setGroup] = useState(initialGroup);
+  const [resourceKey, setResourceKey] = useState(() => catalogResources.find(r => r.group === initialGroup)!.key);
   const [branches, setBranches] = useState<{id: string; name: string}[]>([]);
   const [branchId, setBranchId] = useState("");
   const [rows, setRows] = useState<CatalogRow[]>([]);
@@ -322,20 +325,21 @@ export function CatalogPanel() {
   const locked = saving || referenceLoading;
 
   return (
-    <section className="mt-6 rounded-xl border border-gray-200 bg-white p-5 text-[#202020]">
+    <section className="pp-panel pp-catalog-panel">
       <div className="mb-5">
-        <h2 className="text-xl font-semibold">Restaurant catalog</h2>
+        <h2>{mode === "inventory" ? "Inventory records" : "Restaurant catalog"}</h2>
         <p className="mt-1 text-sm text-gray-500">
-          Manage menu, recipes, inventory and suppliers.
+          {mode === "inventory" ? "Manage ingredient and stock records." : "Manage menu, recipes and suppliers."}
         </p>
       </div>
 
-      <nav className="mb-4 flex flex-wrap gap-2" aria-label="Catalog sections">
-        {["Menu", "Recipes", "Inventory", "Suppliers"].map(item => (
+      <nav className="pp-tabs" aria-label="Catalog sections" hidden={availableGroups.length < 2}>
+        {availableGroups.map(item => (
           <button
             key={item}
             disabled={locked}
-            className={group === item ? primary : button}
+            className={group === item ? "pp-tab is-active" : "pp-tab"}
+            aria-pressed={group === item}
             onClick={() => {
               setGroup(item);
               selectResource(catalogResources.find(r => r.group === item)!.key);
@@ -346,12 +350,13 @@ export function CatalogPanel() {
         ))}
       </nav>
 
-      <div className="mb-4 flex flex-wrap gap-2 border-b border-gray-200 pb-4">
+      <div className="pp-resource-tabs" role="group" aria-label="Record types">
         {catalogResources.filter(r => r.group === group).map(item => (
           <button
             key={item.key}
             disabled={locked}
-            className={`${button} ${resourceKey === item.key ? "bg-gray-200 font-semibold" : ""}`}
+            className={resourceKey === item.key ? "pp-tab is-active" : "pp-tab"}
+            aria-pressed={resourceKey === item.key}
             onClick={() => selectResource(item.key)}
           >
             {item.label}
@@ -392,7 +397,7 @@ export function CatalogPanel() {
             disabled={loading || locked}
             onClick={() => setRevision(value => value + 1)}
           >
-            <RefreshCw size={16} className="inline" /> Reload
+            <RefreshCw size={16} className="inline" /> Refresh
           </button>
 
           {resource.fields && (
@@ -512,8 +517,8 @@ export function CatalogPanel() {
               {rows.map(row => (
                 <tr key={row.id} className="border-t border-gray-200">
                   {columns.map(column => (
-                    <td key={column} className="max-w-64 truncate px-3 py-3">
-                      {display(row[column])}
+                    <td key={column} className="max-w-64 px-3 py-3" title={display(row[column])}>
+                      <RecordCell column={column} value={display(row[column])} />
                     </td>
                   ))}
 

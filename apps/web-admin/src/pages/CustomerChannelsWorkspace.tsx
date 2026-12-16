@@ -1,3 +1,4 @@
+import { RecordCell } from "../components/RecordStatus";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { authService } from "../services/auth-service";
@@ -164,13 +165,9 @@ export function CustomerChannelsWorkspace() {
     <main className="cc-workspace">
       <header className="cc-header">
         <div>
-          <span className="cc-eyebrow">PRIME & PRESS</span>
           <h1>Customers & Channels</h1>
           <p>Manage customer and ordering channel records.</p>
         </div>
-        <Link to="/dashboard" className="cc-button">
-          Back to dashboard
-        </Link>
       </header>
 
       <div className="cc-notice">
@@ -272,7 +269,7 @@ export function CustomerChannelsWorkspace() {
                     {data.items.map((item, index) => (
                       <tr key={String(item.id ?? index)}>
                         {config.columns.map((column) => (
-                          <td key={column}>{display(item[column])}</td>
+                          <td key={column}><RecordCell column={column} value={display(item[column])} /></td>
                         ))}
                       </tr>
                     ))}

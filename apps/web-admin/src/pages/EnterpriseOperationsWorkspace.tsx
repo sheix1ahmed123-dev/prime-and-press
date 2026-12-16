@@ -1,3 +1,4 @@
+import { RecordCell } from "../components/RecordStatus";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { authService } from "../services/auth-service";
@@ -243,16 +244,12 @@ export function EnterpriseOperationsWorkspace() {
     <main className="eo-workspace">
       <header className="eo-header">
         <div>
-          <span className="eo-eyebrow">PRIME &amp; PRESS</span>
           <h1>Enterprise Operations</h1>
           <p>
             Multi-branch management, central production and hospitality.
           </p>
         </div>
 
-        <Link to="/dashboard" className="eo-button">
-          Back to dashboard
-        </Link>
       </header>
 
       <div className="eo-notice">
@@ -424,7 +421,7 @@ export function EnterpriseOperationsWorkspace() {
                         <tr key={String(item.id ?? index)}>
                           {config.columns.map(column => (
                             <td key={column}>
-                              {display(item[column])}
+                              <RecordCell column={column} value={display(item[column])} />
                             </td>
                           ))}
                         </tr>

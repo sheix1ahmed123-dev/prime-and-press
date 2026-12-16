@@ -1,3 +1,4 @@
+import { RecordCell } from "../components/RecordStatus";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { authService } from "../services/auth-service";
@@ -250,16 +251,12 @@ export function ControlModulesWorkspace() {
 
         <header className="cm-header">
           <div>
-            <p className="cm-eyebrow">PRIME & PRESS</p>
             <h1>Control Modules</h1>
             <p className="cm-subtitle">
               Feedback, quality assurance and asset maintenance.
             </p>
           </div>
 
-          <Link className="cm-back" to="/dashboard">
-            Back to dashboard
-          </Link>
         </header>
 
         <section className="cm-notice" aria-label="Access mode">
@@ -312,9 +309,6 @@ export function ControlModulesWorkspace() {
                   aria-pressed={activeModule === index}
                   onClick={() => selectModule(index)}
                 >
-                  <span className="cm-module-number">
-                    Module {module.number}
-                  </span>
                   <strong>{module.name}</strong>
                   <span>{module.description}</span>
                   <small>{module.resources.length} resources</small>
@@ -322,15 +316,9 @@ export function ControlModulesWorkspace() {
               ))}
             </nav>
 
-            <section className="cm-panel">
-              <div className="cm-panel-heading">
-                <div>
-                  <h2>{selectedModule.name}</h2>
-                  <p>{selectedModule.description}</p>
-                </div>
-                <span className="cm-mode">Read only</span>
-              </div>
-
+            <div className="pp-resource-layout">
+              <aside className="pp-panel pp-resource-sidebar">
+                <h2>Resources</h2>
               <nav
                 className="cm-resources"
                 aria-label="Module resources"
@@ -349,6 +337,16 @@ export function ControlModulesWorkspace() {
                   </button>
                 ))}
               </nav>
+
+              </aside>
+              <section className="cm-panel">
+              <div className="cm-panel-heading">
+                <div>
+                  <h2>{selectedModule.name}</h2>
+                  <p>{selectedModule.description}</p>
+                </div>
+                <span className="cm-mode">Read only</span>
+              </div>
 
               <div className="cm-toolbar">
                 <div>
@@ -433,7 +431,7 @@ export function ControlModulesWorkspace() {
                         <tr key={String(item.id ?? index)}>
                           {config.columns.map(column => (
                             <td key={column}>
-                              {display(item[column])}
+                              <RecordCell column={column} value={display(item[column])} />
                             </td>
                           ))}
                         </tr>
@@ -474,13 +472,11 @@ export function ControlModulesWorkspace() {
                   </button>
                 </div>
               </footer>
-            </section>
+              </section>
+            </div>
           </>
         )}
 
-        <footer className="cm-footer">
-          Prime & Press | Restricted control operations
-        </footer>
       </div>
     </main>
   );

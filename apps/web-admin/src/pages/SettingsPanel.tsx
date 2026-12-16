@@ -36,7 +36,7 @@ const fields = [
 ];
 
 export function SettingsPanel() {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   const [records, setRecords] = useState<Setting[]>([]);
   const [values, setValues] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
@@ -132,16 +132,16 @@ export function SettingsPanel() {
   }
 
   return (
-    <section className="mt-6 rounded-xl border border-gray-200 bg-white p-5">
+    <section className="pp-panel pp-settings-panel">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-semibold">General settings</h2>
+        <h2>Contact and receipt details</h2>
 
         <button
           disabled={Boolean(saving)}
           className="rounded-lg border border-gray-300 px-4 py-2 text-sm"
           onClick={() => setOpen(value => !value)}
         >
-          {open ? "Close" : "Manage settings"}
+          {open ? "Hide settings" : "Show settings"}
         </button>
       </div>
 

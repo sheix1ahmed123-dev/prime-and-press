@@ -3,7 +3,7 @@ import { Card } from "../components/ui";
 
 export function NotFoundPage() {
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-surface p-4">
+    <main className="pp-public flex min-h-dvh items-center justify-center bg-surface p-4">
       <Card className="w-full max-w-md text-center">
 
         <p className="text-5xl font-bold text-ink">

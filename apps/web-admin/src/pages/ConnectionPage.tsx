@@ -52,7 +52,7 @@ export function ConnectionPage() {
   }
 
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-surface p-4">
+    <main className="pp-public flex min-h-dvh items-center justify-center bg-surface p-4">
       <Card className="w-full max-w-md space-y-5">
 
         <div>
