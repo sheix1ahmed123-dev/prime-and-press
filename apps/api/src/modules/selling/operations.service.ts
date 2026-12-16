@@ -445,7 +445,7 @@ export class OperationsService {
          )`,
         [
           companyId, actor,
-          `selling.${input.operation}`,
+          `selling.${input.operation.replace(/-/g, "_")}`,
           resourceType, resourceId,
           requestId ?? null,
           JSON.stringify(result),

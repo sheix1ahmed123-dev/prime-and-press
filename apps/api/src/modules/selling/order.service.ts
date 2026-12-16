@@ -253,7 +253,7 @@ export class OrderService {
       // Persist all order lines in one SQL statement.
 
       const snapshots = pricing.items.map(item => ({
-        id: item.orderLineId,
+        id: randomUUID(),
         variant_id: item.variantId,
         recipe_version_id:
           recipeMap.get(item.variantId) ?? null,

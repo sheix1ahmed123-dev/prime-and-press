@@ -25,7 +25,12 @@ type SigningKey =
   ConstructorParameters<typeof AuthorizationService>[1];
 
 // Fail closed until authenticated integration verification.
-const mutationAccessEnabled: boolean = false;
+const mutationAccessEnabled: boolean =
+  process.env.NODE_ENV === "development" &&
+  process.env.DB_HOST === "127.0.0.1" &&
+  process.env.DB_PORT === "55432" &&
+  process.env.DB_NAME === "prime_and_press" &&
+  process.env.ENABLE_VALIDATION_SELLING === "true";
 
 export function createSellingMutationRoutes(
   db: Pool,
@@ -66,6 +71,18 @@ export function createSellingMutationRoutes(
         data,
       });
     } catch (error) {
+      if (error instanceof SellingError) {
+        res.status(error.status).json({
+          success: false,
+          error: {
+            code: error.code,
+            message: error.message,
+          },
+          requestId: res.locals.requestId,
+        });
+        return;
+      }
+
       next(error);
     }
   });
@@ -86,6 +103,18 @@ export function createSellingMutationRoutes(
         data,
       });
     } catch (error) {
+      if (error instanceof SellingError) {
+        res.status(error.status).json({
+          success: false,
+          error: {
+            code: error.code,
+            message: error.message,
+          },
+          requestId: res.locals.requestId,
+        });
+        return;
+      }
+
       next(error);
     }
   });
@@ -106,6 +135,18 @@ export function createSellingMutationRoutes(
         data,
       });
     } catch (error) {
+      if (error instanceof SellingError) {
+        res.status(error.status).json({
+          success: false,
+          error: {
+            code: error.code,
+            message: error.message,
+          },
+          requestId: res.locals.requestId,
+        });
+        return;
+      }
+
       next(error);
     }
   });
