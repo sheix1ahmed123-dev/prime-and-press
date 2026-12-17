@@ -46,3 +46,12 @@ Thumbs.db
 
 # Generated Prisma Client
 /apps/api/src/generated/prisma/
+
+table-qr-links.txt
+
+customer-step15c-backup/
+*.bak
+*.security-backup
+*.broken-recovery-copy
+*.step15e-backup.ts
+*.before-*

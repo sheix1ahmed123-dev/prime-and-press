@@ -1,4 +1,4 @@
-.sell-shell {
+﻿.sell-shell {
   min-height: 100dvh;
   background: #f7f7f5;
   color: #202020;
@@ -300,13 +300,111 @@
   justify-content: space-between;
 }
 
-.sell-detail {
-  overflow: auto;
-  max-height: 420px;
+.sell-human-detail {
+  display: grid;
+  gap: 20px;
+}
+
+.sell-detail-summary {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(150px, 1fr)
+  );
+  gap: 12px;
+}
+
+.sell-detail-card {
+  min-width: 0;
+  border: 1px solid #e4e4e1;
+  border-radius: 10px;
+  background: #fafaf8;
+  padding: 14px;
+  display: grid;
+  gap: 7px;
+}
+
+.sell-detail-card strong {
+  color: #242424;
+  font-size: 14px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.sell-detail-label {
+  color: #777772;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sell-detail-items {
+  display: grid;
+  gap: 12px;
+}
+
+.sell-detail-items-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sell-detail-items-heading h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.sell-detail-items-heading p {
+  margin: 3px 0 0;
+}
+
+.sell-detail-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+}
+
+.sell-detail-table th {
+  color: #6d6d68;
   background: #f7f7f5;
-  padding: 16px;
-  border-radius: 8px;
-  font-size: 12px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.sell-detail-table th,
+.sell-detail-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #ececea;
+  vertical-align: middle;
+}
+
+.sell-detail-table td {
+  color: #3d3d3a;
+  font-size: 13px;
+}
+
+.sell-detail-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.sell-detail-table td:nth-child(3) {
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .sell-detail-summary {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .sell-detail-card {
+    padding: 12px;
+  }
 }
 
 .sell-loading {

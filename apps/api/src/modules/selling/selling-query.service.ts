@@ -1,4 +1,4 @@
-import { z } from "zod";
+﻿import { z } from "zod";
 import type { Pool } from "pg";
 import { AuthorizationService } from "../access/authorization.js";
 import { SellingError } from "./selling.service.js";
@@ -98,7 +98,7 @@ export class SellingQueryService {
         FROM kitchen.tickets
         WHERE company_id = $1
           AND branch_id = $2
-          AND status IN ('QUEUED','PREPARING','READY')
+          AND status IN ('QUEUED','PREPARING','READY','SERVED')
           ${stationFilter}
         ORDER BY created_at ASC,id ASC
         LIMIT $3 OFFSET $4

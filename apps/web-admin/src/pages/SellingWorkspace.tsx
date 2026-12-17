@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ShoppingCart,
@@ -9,12 +9,13 @@ import {
   RefreshCw,
   Plus,
   Minus,
-  LockKeyhole,
   Search,
+  Inbox,
 } from "lucide-react";
 
 import { RecordStatus } from "../components/RecordStatus";
 import { ApiError } from "../lib/api-client";
+import { IncomingOrdersPanel } from "../components/IncomingOrdersPanel";
 import {
   sellingService,
   type SellingRow,
@@ -24,8 +25,9 @@ import type {
 } from "../services/auth-service";
 
 import "../styles/selling.css";
+import "../styles/incoming-orders.css";
 
-type Tab = "pos" | "tables" | "waiter" | "kds" | "billing";
+type Tab = "incoming" | "pos" | "tables" | "waiter" | "kds" | "billing";
 
 interface CartLine {
   id: string;
@@ -61,6 +63,7 @@ const emptyData: WorkspaceData = {
 };
 
 const tabs = [
+  { id: "incoming", label: "Incoming orders", icon: Inbox },
   { id: "pos", label: "Point of sale", icon: ShoppingCart },
   { id: "tables", label: "Tables & floors", icon: LayoutGrid },
   { id: "waiter", label: "Waiter orders", icon: ClipboardList },
@@ -92,6 +95,308 @@ function amount(value: bigint, currency: string) {
   return `PKR ${whole.toLocaleString("en-PK")}.${fraction}`;
 }
 
+function detailValue(
+  record: Record<string, unknown>,
+  key: string,
+) {
+  const value = record[key];
+
+  if (
+    typeof value === "string" ||
+    typeof value === "number"
+  ) {
+    return String(value);
+  }
+
+  return "";
+}
+
+function detailArray(
+  record: Record<string, unknown>,
+  key: string,
+) {
+  const value = record[key];
+
+  return Array.isArray(value)
+    ? value.filter(
+        (entry): entry is Record<string, unknown> =>
+          Boolean(entry) &&
+          typeof entry === "object" &&
+          !Array.isArray(entry),
+      )
+    : [];
+}
+
+function humanDate(value: string) {
+  if (!value) return "-";
+
+  const date = new Date(value);
+
+  return Number.isNaN(date.getTime())
+    ? value
+    : date.toLocaleString("en-PK", {
+        dateStyle: "medium",
+        timeStyle: "short",
+      });
+}
+
+function humanLabel(value: string) {
+  return value
+    ? value.replaceAll("_", " ")
+    : "-";
+}
+
+function shortReference(value: string) {
+  return value ? value.slice(0, 8).toUpperCase() : "-";
+}
+
+function HumanRecordDetail({
+  detail,
+}: {
+  detail: Record<string, unknown>;
+}) {
+  const items = detailArray(detail, "items");
+
+  const isTicket =
+    Boolean(detailValue(detail, "station_id")) ||
+    items.some(item =>
+      Boolean(detailValue(item, "preparation_snapshot")),
+    );
+
+  const currency =
+    detailValue(detail, "currency_code") || "PKR";
+
+  const subtotal = detailValue(detail, "subtotal_minor");
+  const total = detailValue(detail, "total_minor");
+
+  return (
+    <div className="sell-human-detail">
+      <div className="sell-detail-summary">
+        <div className="sell-detail-card">
+          <span className="sell-detail-label">
+            {isTicket ? "Ticket" : "Order"}
+          </span>
+          <strong>
+            {shortReference(
+              detailValue(
+                detail,
+                isTicket ? "id" : "order_number",
+              ) ||
+              detailValue(detail, "id"),
+            )}
+          </strong>
+        </div>
+
+        <div className="sell-detail-card">
+          <span className="sell-detail-label">Status</span>
+          <Status value={detailValue(detail, "status")} />
+        </div>
+
+        {detailValue(detail, "channel") && (
+          <div className="sell-detail-card">
+            <span className="sell-detail-label">Source</span>
+            <strong>
+              {humanLabel(detailValue(detail, "channel"))}
+            </strong>
+          </div>
+        )}
+
+        {detailValue(detail, "order_type") && (
+          <div className="sell-detail-card">
+            <span className="sell-detail-label">
+              Order type
+            </span>
+            <strong>
+              {humanLabel(
+                detailValue(detail, "order_type"),
+              )}
+            </strong>
+          </div>
+        )}
+
+        {detailValue(detail, "payment_status") && (
+          <div className="sell-detail-card">
+            <span className="sell-detail-label">
+              Payment
+            </span>
+            <Status
+              value={detailValue(
+                detail,
+                "payment_status",
+              )}
+            />
+          </div>
+        )}
+
+        {detailValue(detail, "created_at") && (
+          <div className="sell-detail-card">
+            <span className="sell-detail-label">
+              Created
+            </span>
+            <strong>
+              {humanDate(
+                detailValue(detail, "created_at"),
+              )}
+            </strong>
+          </div>
+        )}
+
+        {subtotal && /^\d{1,19}$/.test(subtotal) && (
+          <div className="sell-detail-card">
+            <span className="sell-detail-label">
+              Subtotal
+            </span>
+            <strong>
+              {amount(minor(subtotal), currency)}
+            </strong>
+          </div>
+        )}
+
+        {total && /^\d{1,19}$/.test(total) && (
+          <div className="sell-detail-card">
+            <span className="sell-detail-label">
+              Total
+            </span>
+            <strong>
+              {amount(minor(total), currency)}
+            </strong>
+          </div>
+        )}
+      </div>
+
+      <div className="sell-detail-items">
+        <div className="sell-detail-items-heading">
+          <div>
+            <h3>
+              {isTicket
+                ? "Kitchen items"
+                : "Order items"}
+            </h3>
+            <p className="sell-muted">
+              {items.length}{" "}
+              {items.length === 1 ? "item" : "items"}
+            </p>
+          </div>
+        </div>
+
+        {!items.length ? (
+          <div className="sell-empty">
+            No item details available.
+          </div>
+        ) : (
+          <div className="pp-table-wrap">
+            <table className="sell-detail-table">
+              <thead>
+                <tr>
+                  <th scope="col">Item</th>
+                  <th scope="col">Variant</th>
+                  <th scope="col">Qty</th>
+                  <th scope="col">Instructions</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {items.map((item, index) => {
+                  const snapshot =
+                    item.preparation_snapshot &&
+                    typeof item.preparation_snapshot ===
+                      "object" &&
+                    !Array.isArray(
+                      item.preparation_snapshot,
+                    )
+                      ? item.preparation_snapshot as
+                          Record<string, unknown>
+                      : undefined;
+
+                  const itemName =
+                    detailValue(item, "item_name") ||
+                    detailValue(item, "name") ||
+                    (snapshot
+                      ? detailValue(
+                          snapshot,
+                          "itemName",
+                        )
+                      : "") ||
+                    `Item ${index + 1}`;
+
+                  const variant =
+                    detailValue(item, "variant_name") ||
+                    (snapshot
+                      ? detailValue(
+                          snapshot,
+                          "variantName",
+                        )
+                      : "");
+
+                  const instructions =
+                    detailValue(item, "instructions") ||
+                    (snapshot
+                      ? detailValue(
+                          snapshot,
+                          "instructions",
+                        )
+                      : "");
+
+                  return (
+                    <tr
+                      key={
+                        detailValue(item, "id") ||
+                        `${itemName}-${index}`
+                      }
+                    >
+                      <td>
+                        <strong>{itemName}</strong>
+                      </td>
+                      <td>{variant || "-"}</td>
+                      <td>
+                        {(() => {
+                          const quantity = detailValue(
+                            item,
+                            "quantity",
+                          );
+
+                          if (!quantity) return "-";
+
+                          const numericQuantity =
+                            Number(quantity);
+
+                          return Number.isFinite(
+                            numericQuantity,
+                          )
+                            ? numericQuantity.toString()
+                            : quantity;
+                        })()}
+                      </td>
+                      <td>
+                        {instructions || "None"}
+                      </td>
+                      <td>
+                        {detailValue(
+                          item,
+                          "status",
+                        ) ? (
+                          <Status
+                            value={detailValue(
+                              item,
+                              "status",
+                            )}
+                          />
+                        ) : (
+                          "-"
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
 function Empty({ message }: { message: string }) {
   return <div className="sell-empty">{message}</div>;
 }
@@ -153,7 +458,7 @@ export function SellingWorkspace() {
   const [branchId, setBranchId] = useState("");
   const [currency, setCurrency] = useState("PKR");
 
-  const [tab, setTab] = useState<Tab>("pos");
+  const [tab, setTab] = useState<Tab>("incoming");
   const [data, setData] = useState<WorkspaceData>(emptyData);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -168,6 +473,7 @@ export function SellingWorkspace() {
   const [cart, setCart] = useState<CartLine[]>([]);
   const [detail, setDetail] = useState<Record<string, unknown>>();
   const [detailLoading, setDetailLoading] = useState(false);
+  const [kdsBusy, setKdsBusy] = useState("");
 
   useEffect(() => {
     let cancelled = false;
@@ -336,6 +642,46 @@ export function SellingWorkspace() {
     }
   }
 
+  async function progressKitchenTicket(
+    row: SellingRow,
+    status: "PREPARING" | "READY" | "SERVED",
+  ) {
+    const ticketId = field(row, "id");
+    const version = Number(field(row, "version"));
+
+    if (!ticketId || !Number.isInteger(version) || version < 1) {
+      setError("Kitchen ticket version is invalid.");
+      return;
+    }
+
+    setKdsBusy(ticketId);
+    setError("");
+
+    try {
+      await sellingService.kdsProgress(
+        branchId,
+        ticketId,
+        version,
+        status,
+      );
+
+      setDetail(undefined);
+      setRefresh(value => value + 1);
+    } catch (reason: unknown) {
+      if (reason instanceof ApiError && reason.status === 401) {
+        navigate("/login", { replace: true });
+        return;
+      }
+
+      setError(
+        reason instanceof ApiError
+          ? `Kitchen update failed (${reason.code}).`
+          : "Kitchen update failed.",
+      );
+    } finally {
+      setKdsBusy("");
+    }
+  }
   const total = cart.reduce(
     (sum, line) => sum + minor(line.price) * BigInt(line.quantity),
     0n,
@@ -409,13 +755,7 @@ export function SellingWorkspace() {
       </nav>
 
       <div className="sell-content">
-        <div className="sell-notice">
-          <LockKeyhole size={18} />
-          <span>
-            Restricted workspace. Live order mutations, settlement
-            and stock posting are disabled.
-          </span>
-        </div>
+
 
         {error && <p className="sell-error" role="alert">{error}</p>}
         {loading && <p role="status">Loading branch records...</p>}
@@ -427,6 +767,15 @@ export function SellingWorkspace() {
         )}
 
         {!branchId && <Empty message="Select an active branch." />}
+
+        {branchId && !loading && !error && tab === "incoming" && (
+          <IncomingOrdersPanel
+            branchId={branchId}
+            onUnauthorized={() =>
+              navigate("/login", { replace: true })
+            }
+          />
+        )}
 
         {branchId && !loading && !error && tab === "pos" && (
           <div className="sell-pos-layout">
@@ -578,7 +927,7 @@ export function SellingWorkspace() {
               </button>
 
               <button className="sell-primary" disabled>
-                Send order — unavailable
+                Send order Ã¢â‚¬â€ unavailable
               </button>
             </aside>
           </div>
@@ -648,7 +997,7 @@ export function SellingWorkspace() {
             </div>
 
             <div className="sell-kitchen-grid">
-              {["QUEUED", "PREPARING", "READY"].map(status => (
+              {["QUEUED", "PREPARING", "READY", "SERVED"].map(status => (
                 <section className="sell-kitchen-column" key={status}>
                   <h3>{status}</h3>
 
@@ -665,9 +1014,28 @@ export function SellingWorkspace() {
                       >
                         View items
                       </button>
-                      <button className="sell-button" disabled>
-                        Update status
-                      </button>
+                      {status !== "SERVED" && (
+                        <button
+                          className="sell-button"
+                          disabled={kdsBusy === field(row, "id")}
+                          onClick={() => void progressKitchenTicket(
+                            row,
+                            status === "QUEUED"
+                              ? "PREPARING"
+                              : status === "PREPARING"
+                                ? "READY"
+                                : "SERVED",
+                          )}
+                        >
+                          {kdsBusy === field(row, "id")
+                            ? "Updating..."
+                            : status === "QUEUED"
+                              ? "Start preparing"
+                              : status === "PREPARING"
+                                ? "Mark ready"
+                                : "Mark served"}
+                        </button>
+                      )}
                     </article>
                   ))}
                 </section>
@@ -717,12 +1085,16 @@ export function SellingWorkspace() {
               </button>
             </div>
 
-            <pre className="sell-detail">
-              {JSON.stringify(detail, null, 2)}
-            </pre>
+            <HumanRecordDetail detail={detail} />
           </section>
         )}
       </div>
     </main>
   );
 }
+
+
+
+
+
+

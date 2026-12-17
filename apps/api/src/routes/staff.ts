@@ -1,4 +1,4 @@
-import { createControlModulesRoutes } from "./control-modules.js";
+﻿import { createControlModulesRoutes } from "./control-modules.js";
 import { createIntegrationsRoutes } from "./integrations.js";
 import { createEnterpriseOperationsRoutes } from "./enterprise-operations.js";
 import { createCustomerChannelsRoutes } from "./customer-channels.js";
@@ -7,6 +7,8 @@ import { createSupplyChainRoutes } from "./supply-chain.js";
 import { createFinanceRoutes } from "./finance.js";
 import { createSellingMutationRoutes } from "./selling-mutations.js";
 import { createSellingRoutes } from "./selling.js";
+import { createPublicOrderReceptionRoutes } from "./public-order-reception.js";
+import { createKdsOperationalRoutes } from "./kds-operations.js";
 import { createCatalogRoutes } from "./catalog.js";
 import { ActivationService } from "../modules/auth/activation.service.js";
 import { createHash } from "node:crypto";
@@ -203,11 +205,27 @@ export function createStaffRoutes(
   router.use("/workforce", createWorkforceRoutes(database, resources.signingKey, accessToken));
     router.use("/supply-chain", createSupplyChainRoutes(database, resources.signingKey, accessToken));
 
+router.use(
+  "/selling/kds",
+  createKdsOperationalRoutes(
+    database,
+    resources.signingKey,
+    accessToken,
+  ),
+);
 router.use("/selling/mutations",
     createSellingMutationRoutes(database, resources.signingKey, accessToken),
   );
 
-  router.use(
+    router.use(
+    "/selling/incoming-orders",
+    createPublicOrderReceptionRoutes(
+      database,
+      resources.signingKey,
+      accessToken
+    )
+  );
+router.use(
   "/selling",
   createSellingRoutes(database, resources.signingKey, accessToken),
 );
@@ -590,3 +608,4 @@ async function activeIdentity(req: Request) {
 
   return router;
 }
+

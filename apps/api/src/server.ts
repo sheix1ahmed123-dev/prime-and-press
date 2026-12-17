@@ -1,11 +1,17 @@
-import { createApp } from "./app.js";
+﻿import { createApp } from "./app.js";
 import { env } from "./config/env.js";
 import { logger } from "./config/logger.js";
-import { closeDatabase } from "./config/database.js";
+import {
+  database,
+  closeDatabase,
+} from "./config/database.js";
 import { closeRedis } from "./config/redis.js";
 
 import { createAuthResources } from "./config/auth.js";
 import { createStaffRoutes } from "./routes/staff.js";
+import {
+  createPublicOrderingRoutes,
+} from "./routes/public-ordering.js";
 
 // Development integration only.
 // Production activation requires security release approval.
@@ -13,11 +19,14 @@ const authResources = env.NODE_ENV === "development"
   ? createAuthResources()
   : undefined;
 
-const app = createApp(
-  authResources
+const app = createApp({
+  staff: authResources
     ? createStaffRoutes(authResources)
-    : undefined
-);
+    : undefined,
+
+  publicOrdering:
+    createPublicOrderingRoutes(database),
+});
 
 const server = app.listen(
   env.PORT,
@@ -28,7 +37,7 @@ const server = app.listen(
       port: env.PORT,
       environment: env.NODE_ENV,
     }, "Prime & Press API started");
-  }
+  },
 );
 
 server.on("error", (error: NodeJS.ErrnoException) => {
@@ -55,9 +64,7 @@ function shutdown(signal: string) {
 
   timeout.unref();
 
-  server.close(async (error) => {
-
-
+  server.close(async error => {
     if (error) {
       logger.error("Server shutdown failed");
       process.exit(1);

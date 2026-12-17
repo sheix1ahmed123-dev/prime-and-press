@@ -1,4 +1,4 @@
-import express from "express";
+﻿import express from "express";
 import helmet from "helmet";
 import cors from "cors";
 
@@ -15,7 +15,12 @@ import {
 import { healthRouter } from "./routes/health.js";
 import { readinessRouter } from "./routes/readiness.js";
 
-export function createApp(staffRouter?: express.Router) {
+type AppRouters = {
+  staff?: express.Router;
+  publicOrdering?: express.Router;
+};
+
+export function createApp(routers: AppRouters = {}) {
   const app = express();
 
   app.disable("x-powered-by");
@@ -81,8 +86,18 @@ export function createApp(staffRouter?: express.Router) {
   app.use("/api/v1/health", healthRouter);
   app.use("/api/v1/ready", readinessRouter);
 
-  if (staffRouter) {
-    app.use("/api/v1/staff", staffRouter);
+  if (routers.publicOrdering) {
+    app.use(
+      "/api/v1/public",
+      routers.publicOrdering,
+    );
+  }
+
+  if (routers.staff) {
+    app.use(
+      "/api/v1/staff",
+      routers.staff,
+    );
   }
 
   app.use(notFound);

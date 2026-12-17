@@ -1,4 +1,4 @@
-import { apiRequest } from "../lib/api-client";
+﻿import { apiRequest } from "../lib/api-client";
 import { authService } from "./auth-service";
 
 export type SellingRow = Record<string, unknown>;
@@ -66,6 +66,47 @@ export const sellingService = {
     );
   },
 
+  kdsDispatch(branchId: string, orderId: string, version: number) {
+    return apiRequest<Record<string, unknown>>(
+      "/staff/selling/kds/dispatch",
+      {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          branchId,
+          orderId,
+          version,
+        }),
+      },
+    );
+  },
+
+  kdsProgress(
+    branchId: string,
+    ticketId: string,
+    version: number,
+    status: "PREPARING" | "READY" | "SERVED",
+  ) {
+    return apiRequest<Record<string, unknown>>(
+      "/staff/selling/kds/progress",
+      {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          branchId,
+          ticketId,
+          version,
+          status,
+        }),
+      },
+    );
+  },
   operations(resource: "sessions" | "shifts", branchId: string) {
     return read("/staff/selling/operations/list", {
       resource,
